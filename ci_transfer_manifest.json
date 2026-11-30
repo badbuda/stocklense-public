@@ -13,7 +13,7 @@
     ".github/workflows/portal-decisions-deployment.yml": "5202433063b977b08a07b4b5fba93bcb36a31aff",
     ".github/workflows/portal-history-build.yml": "2d731559dde6f3116cc349379190e74417a1ece9",
     ".github/workflows/portal-operational-readiness.yml": "881394c9961fde642ed8641e66ed9fe1e50f3c7b",
-    ".github/workflows/shadow.yml": "e6b54a726a4de255b3fb5bc7a38f08e69b9c3909",
+    ".github/workflows/shadow.yml": "03cafbd201f4864379efc1e0eaeb3fa92ce905ed",
     ".github/workflows/st-3x-amplify-acceptance.yml": "8f1f5e33aeef673c373996e0ba9c1d64ce61a356",
     ".github/workflows/st-combo-amplify-acceptance.yml": "e40a54512ab00b52d8d4f56beb0a7b4d8349368c",
     ".github/workflows/st-paper-daily-readonly.yml": "229860babb62606127b67b3f2c464594c033a162",
@@ -390,7 +390,7 @@
     "stocklens/epoch2_store.py": "adffd3313e4da71785b4e0d31c5c21f87581ca57",
     "stocklens/paper_epoch.py": "2e4ffd092d6dfde2766aa8a047dca54dd799c9ff",
     "stocklens/paper.py": "ea8427b32899f713468f072dee80ee71216289bf",
-    "stocklens/shadow.py": "1f0a0ddb6883219aab14376a8d6380853070e83e",
+    "stocklens/shadow.py": "fea466773bfed26c7eed247bb29d864d011ab315",
     "stocklens/tax_research.py": "698209b5b9ceb0e18abd7dd93c038da8975acbe5",
     "stocklens8_falsification_report.py": "11cd389e8a194aec5c9db26ddfd724db00e47e08",
     "stress_scenarios.py": "70c27a967122c9acdfbe61ded5e82a7278f7d568",
@@ -616,6 +616,7 @@
     "research/no_change_cost_audit.py": "e08fcad8fa885636d2a1b3c6cfbc39f473db6131",
     ".github/workflows/epoch5-daily-audit.yml": "95a90b93694bf1ef2083d1b2cb0fbff03f7a7db6",
     "infra/aws/epoch5_daily_audit.py": "662974d8d7521a9a186712cb5899828ce3a7d5b2",
-    "tests/test_epoch5_daily_accounting.py": "3a0ce5329a6252b6c2aa3f980bea14ba8d49034b"
+    "tests/test_epoch5_daily_accounting.py": "3a0ce5329a6252b6c2aa3f980bea14ba8d49034b",
+    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15"
   }
 }

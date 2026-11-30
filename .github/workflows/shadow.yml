@@ -229,6 +229,17 @@ jobs:
           echo "::error::Provider daily bar remained stale after bounded retries; refusing stale signal."
           exit 1
 
+      - name: Archive exact inputs alongside this run's generated signal
+        uses: actions/upload-artifact@v7
+        with:
+          name: signal-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            output/signal_inputs.json
+            output/signal_input_manifest.json
+            output/latest_signal.json
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Reconcile observed ETF research after the canonical completed Shadow signal
         env:
           PYTHONPATH: ${{ github.workspace }}

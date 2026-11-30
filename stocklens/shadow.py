@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +16,10 @@ def fmt_pct(x: float) -> str:
 
 def build_report(csv_path: str | None = None) -> dict:
     df, completion_audit = load_qqq_history(csv_path=csv_path)
+    return _report_from_history(df, completion_audit)
+
+
+def _report_from_history(df, completion_audit):
     dates = [d.date().isoformat() for d in df["Date"]]
     closes = [float(x) for x in df["Close"]]
 
@@ -116,13 +121,30 @@ def main() -> int:
     ap.add_argument("--out-dir", default="output")
     args = ap.parse_args()
 
-    report = build_report(csv_path=args.csv)
+    df, audit = load_qqq_history(csv_path=args.csv)
+    report = _report_from_history(df, audit)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    (out / "latest_signal.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8"
-    )
+    report_bytes = json.dumps(report, indent=2).encode("utf-8")
+    (out / "latest_signal.json").write_bytes(report_bytes)
+    # JSON preserves the floats supplied to replay_levels without CSV parser rounding.
+    source = [[d.date().isoformat(), float(c)] for d, c in zip(df["Date"], df["Close"])]
+    source_bytes = json.dumps(source, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    (out / "signal_inputs.json").write_bytes(source_bytes)
+    sma = report["latest"]["features"]["sma200"]
+    evidence = {
+        "asof_date": report["latest"]["asof_date"],
+        "generated_at_utc": report["generated_at_utc"],
+        "source": audit["source"],
+        "input_rows": len(source),
+        "input_sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "signal_sha256": hashlib.sha256(report_bytes).hexdigest(),
+        "feature_window_sha256": audit["feature_window_sha256"],
+        "sma200_lower": sma * 0.99,
+        "sma200_upper": sma * 1.01,
+    }
+    (out / "signal_input_manifest.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
     (out / "latest_signal.md").write_text(
         render_markdown(report), encoding="utf-8"
     )
