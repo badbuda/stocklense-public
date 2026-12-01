@@ -24,9 +24,17 @@ def test_reconstructs_genesis_fills():
     reconcile(sample())
 
 
-@pytest.mark.parametrize("field", ["equity", "cash", "qqq_shares", "cumulative_fees", "cumulative_slippage_cost"])
+@pytest.mark.parametrize("field", ["equity", "cash", "qqq_shares", "cumulative_fees", "cumulative_slippage_cost",
+                                    "turnover_notional", "trade_count_session", "slippage_bps", "fee_bps"])
 def test_drift_fails_closed(field):
     p = sample()
     p["row"][field] += 1
     with pytest.raises(ValueError):
         reconcile(p)
+
+def test_fill_on_wrong_side_of_reference_fails():
+    receipt = sample()
+    trade = receipt["trades"][0]
+    trade["reference_price"] = trade["modeled_fill_price"] / 0.999
+    with pytest.raises(ValueError, match="FILL_DIRECTION"):
+        reconcile(receipt)
