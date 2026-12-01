@@ -1,0 +1,320 @@
+{
+  "book": "NEW_AWS_INDEPENDENT_STAGING_BOOK_EPOCH5_20261124",
+  "generated_at_utc": "2026-12-01T10:35:33.602682+00:00",
+  "opening_cash": 100000,
+  "sources": {
+    "model": {
+      "url": "https://c2r39dbwkg.execute-api.eu-central-1.amazonaws.com/v1/public-model",
+      "response_sha256": "8f72b98438280b2c0f9b15520bde8e65198b6f10d09475e137298072862fdf3e"
+    },
+    "boi": {
+      "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS.D?startperiod=2026-11-23&endperiod=2026-11-30&format=csv",
+      "response_sha256": "7f8ee00a25d199072c0f802aea50c116b08a60920b0f338167297b944295ee72"
+    },
+    "yhQQQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?range=5d&interval=1m",
+      "response_sha256": "1715ffe24d1cdf4dde5ab6870210f8c6e74c50ef30cb12d878208d07f0f92f51"
+    },
+    "dayQQQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?range=1mo&interval=1d",
+      "response_sha256": "0ac181707dddf1b51d6943cbf4d4cae8e839ba30acea8f88b08bf2a823e91213"
+    },
+    "nasQQQ": {
+      "url": "https://api.nasdaq.com/api/quote/QQQ/historical?assetclass=etf&fromdate=2026-11-24&todate=2026-11-30&limit=10",
+      "response_sha256": "53a4d26e99680bf215a1175268d764d0a5c15d7f075696390b1e31d269dc5d34"
+    },
+    "yhTQQQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?range=5d&interval=1m",
+      "response_sha256": "1f03c46dbb6dd7c93d7c36d81a152c168ba883b70a33422058598f09646b5e21"
+    },
+    "dayTQQQ": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?range=1mo&interval=1d",
+      "response_sha256": "fd25c75415a8d455a35392f33c41340d1a070d8dc0aed14fcce97144a960a95b"
+    },
+    "nasTQQQ": {
+      "url": "https://api.nasdaq.com/api/quote/TQQQ/historical?assetclass=etf&fromdate=2026-11-24&todate=2026-11-30&limit=10",
+      "response_sha256": "e15149e9dfe900316fd4aca34d36d0001c632ef4bb18a7d1f476f53ec135ced0"
+    }
+  },
+  "sessions": [
+    {
+      "date": "2026-11-24",
+      "boi_ils_per_usd": "3.345",
+      "prices": {
+        "QQQ": {
+          "daily_yahoo": {
+            "open": 640.0399780273438,
+            "close": 638.0999755859375
+          },
+          "daily_nasdaq": {
+            "open": "640.04",
+            "close": "638.10"
+          },
+          "last_minute_et": "15:59",
+          "last_minute_close": 638.0900268554688,
+          "execution_minute_opens": {
+            "09:32": 637.969970703125
+          }
+        },
+        "TQQQ": {
+          "daily_yahoo": {
+            "open": 46.61000061035156,
+            "close": 46.189998626708984
+          },
+          "daily_nasdaq": {
+            "open": "46.61",
+            "close": "46.19"
+          },
+          "last_minute_et": "15:59",
+          "last_minute_close": 46.18000030517578,
+          "execution_minute_opens": {
+            "09:32": 46.15999984741211
+          }
+        }
+      },
+      "published_paper": {
+        "equity": 99903.42261422516,
+        "cash": 1477.38890756012,
+        "qqq_shares": 135,
+        "tqqq_shares": 266,
+        "cumulative_fees": 19.700582102067564,
+        "cumulative_slippage_cost": 98.40450600431606,
+        "trade_count": 2,
+        "continuity_status": "MODELLED_RECEIPT_NOT_INDEPENDENTLY_QUALIFIED",
+        "execution_signal": {
+          "session_date": "2026-11-23",
+          "level": 1,
+          "target_leverage": 1.25,
+          "action": "NO_CHANGE"
+        },
+        "paper_action": "BOOTSTRAP_TO_TARGET",
+        "trades": [
+          {
+            "symbol": "QQQ",
+            "side": "BUY",
+            "qty": 135,
+            "modeled_fill_price": 638.607940673828,
+            "time_et": "09:32"
+          },
+          {
+            "symbol": "TQQQ",
+            "side": "BUY",
+            "qty": 266,
+            "modeled_fill_price": 46.206159847259514,
+            "time_et": "09:32"
+          }
+        ],
+        "return_from_demo_start": -0.0009657738577484309
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "boi_ils_per_usd": "3.38",
+      "prices": {
+        "QQQ": {
+          "daily_yahoo": {
+            "open": 617.0999755859375,
+            "close": 633.9299926757812
+          },
+          "daily_nasdaq": {
+            "open": "617.10",
+            "close": "633.93"
+          },
+          "last_minute_et": "15:59",
+          "last_minute_close": 633.8099975585938,
+          "execution_minute_opens": {
+            "09:31": 616.2349853515625
+          }
+        },
+        "TQQQ": {
+          "daily_yahoo": {
+            "open": 41.61000061035156,
+            "close": 45.279998779296875
+          },
+          "daily_nasdaq": {
+            "open": "41.605",
+            "close": "45.28"
+          },
+          "last_minute_et": "15:59",
+          "last_minute_close": 45.2400016784668,
+          "execution_minute_opens": {
+            "09:32": 41.0088996887207
+          }
+        }
+      },
+      "published_paper": {
+        "equity": 99122.58794472432,
+        "cash": 1887.2177893898534,
+        "qqq_shares": 133,
+        "tqqq_shares": 286,
+        "cumulative_fees": 20.111029236567685,
+        "cumulative_slippage_cost": 100.4571539687935,
+        "trade_count": 2,
+        "continuity_status": "MODELLED_RECEIPT_NOT_INDEPENDENTLY_QUALIFIED",
+        "execution_signal": {
+          "session_date": "2026-11-24",
+          "level": 1,
+          "target_leverage": 1.25,
+          "action": "NO_CHANGE"
+        },
+        "paper_action": "RECONCILE_ACTUAL_HOLDINGS",
+        "trades": [
+          {
+            "symbol": "QQQ",
+            "side": "SELL",
+            "qty": 2,
+            "modeled_fill_price": 615.618750366211,
+            "time_et": "09:31"
+          },
+          {
+            "symbol": "TQQQ",
+            "side": "BUY",
+            "qty": 20,
+            "modeled_fill_price": 41.04990858840942,
+            "time_et": "09:32"
+          }
+        ],
+        "return_from_demo_start": -0.008774120552756837
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "boi_ils_per_usd": "3.293",
+      "prices": {
+        "QQQ": {
+          "daily_yahoo": {
+            "open": 645.719970703125,
+            "close": 650.989990234375
+          },
+          "daily_nasdaq": {
+            "open": "645.72",
+            "close": "650.99"
+          },
+          "last_minute_et": "12:59",
+          "last_minute_close": 650.760009765625,
+          "execution_minute_opens": {
+            "09:32": 643.5700073242188
+          }
+        },
+        "TQQQ": {
+          "daily_yahoo": {
+            "open": 47.7400016784668,
+            "close": 48.849998474121094
+          },
+          "daily_nasdaq": {
+            "open": "47.735",
+            "close": "48.85"
+          },
+          "last_minute_et": "12:59",
+          "last_minute_close": 48.84000015258789,
+          "execution_minute_opens": {
+            "09:31": 47.45100021362305,
+            "09:32": 47.275001525878906
+          }
+        }
+      },
+      "published_paper": {
+        "equity": 102386.18021088872,
+        "cash": 1688.6588523987264,
+        "qqq_shares": 135,
+        "tqqq_shares": 263,
+        "cumulative_fees": 20.60571615903015,
+        "cumulative_slippage_cost": 102.93039299009449,
+        "trade_count": 3,
+        "continuity_status": "MODELLED_RECEIPT_NOT_INDEPENDENTLY_QUALIFIED",
+        "execution_signal": {
+          "session_date": "2026-11-25",
+          "level": 1,
+          "target_leverage": 1.25,
+          "action": "NO_CHANGE"
+        },
+        "paper_action": "RECONCILE_ACTUAL_HOLDINGS",
+        "trades": [
+          {
+            "symbol": "TQQQ",
+            "side": "SELL",
+            "qty": 24,
+            "modeled_fill_price": 47.40354921340943,
+            "time_et": "09:31"
+          },
+          {
+            "symbol": "QQQ",
+            "side": "BUY",
+            "qty": 2,
+            "modeled_fill_price": 644.2135773315429,
+            "time_et": "09:32"
+          },
+          {
+            "symbol": "TQQQ",
+            "side": "BUY",
+            "qty": 1,
+            "modeled_fill_price": 47.32227652740478,
+            "time_et": "09:32"
+          }
+        ],
+        "return_from_demo_start": 0.02386180210888722
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "boi_ils_per_usd": "3.315",
+      "prices": {
+        "QQQ": {
+          "daily_yahoo": {
+            "open": 655.7899780273438,
+            "close": 658.1500244140625
+          },
+          "daily_nasdaq": {
+            "open": "655.79",
+            "close": "658.15"
+          },
+          "last_minute_et": "15:59",
+          "last_minute_close": 657.969970703125,
+          "execution_minute_opens": {}
+        },
+        "TQQQ": {
+          "daily_yahoo": {
+            "open": 49.959999084472656,
+            "close": 50.369998931884766
+          },
+          "daily_nasdaq": {
+            "open": "49.955",
+            "close": "50.37"
+          },
+          "last_minute_et": "15:59",
+          "last_minute_close": 50.439998626708984,
+          "execution_minute_opens": {
+            "09:31": 49.926700592041016
+          }
+        }
+      },
+      "published_paper": {
+        "equity": 103779.21969041285,
+        "cash": 2137.4600392287625,
+        "qqq_shares": 135,
+        "tqqq_shares": 254,
+        "cumulative_fees": 20.695494352034757,
+        "cumulative_slippage_cost": 103.37973329542284,
+        "trade_count": 1,
+        "continuity_status": "MODELLED_RECEIPT_NOT_INDEPENDENTLY_QUALIFIED",
+        "execution_signal": {
+          "session_date": "2026-11-27",
+          "level": 1,
+          "target_leverage": 1.25,
+          "action": "NO_CHANGE"
+        },
+        "paper_action": "RECONCILE_ACTUAL_HOLDINGS",
+        "trades": [
+          {
+            "symbol": "TQQQ",
+            "side": "SELL",
+            "qty": 9,
+            "modeled_fill_price": 49.87677389144898,
+            "time_et": "09:31"
+          }
+        ],
+        "return_from_demo_start": 0.037792196904128605
+      }
+    }
+  ]
+}

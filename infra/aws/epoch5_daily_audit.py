@@ -22,6 +22,8 @@ def reconcile(paper):
     cash = start["cash"] + row["dividends_credited_session"]
     shares = dict(start["shares"])
     fees, slippage = start["cumulative_fees"], start["cumulative_slippage_cost"]
+    turnover = 0.
+    check(row["fee_bps"] == 2 and row["slippage_bps"] == 10, "RECEIPT_COST_POLICY")
     for trade in paper["trades"]:
         side, symbol, qty = trade["side"], trade["symbol"], trade["qty"]
         check(symbol in ("QQQ", "TQQQ") and side in ("BUY", "SELL")
@@ -29,7 +31,13 @@ def reconcile(paper):
         check(trade["execution_session"] == paper["session"] and trade["signal_date"] == row["signal_date"]
               and trade["time_et"] == ("09:31" if side == "SELL" else "09:32"), "TRADE_TIMING")
         sign = 1 if side == "BUY" else -1
+        check(trade["fee_bps"] == row["fee_bps"] and trade["slippage_bps"] == row["slippage_bps"],
+              "TRADE_COST_POLICY")
+        ref = trade["reference_price"]
+        check(math.isfinite(ref) and ref > 0, "TRADE_REFERENCE_PRICE")
+        money(trade["modeled_fill_price"], ref * (1 + sign * row["slippage_bps"] / 10000), "FILL_DIRECTION")
         gross = qty * trade["modeled_fill_price"]
+        turnover += gross
         money(trade["gross_notional"], gross, "TRADE_NOTIONAL")
         fee = gross * row["fee_bps"] / 10000
         money(trade["fee"], fee, "TRADE_FEE")
@@ -43,6 +51,8 @@ def reconcile(paper):
     # needs raw corporate-action evidence and cannot be inferred from ending shares.
     check(shares == end["shares"] == {"QQQ": row["qqq_shares"], "TQQQ": row["tqqq_shares"]},
           "SHARES_REQUIRE_RECONCILIATION")
+    check(row["trade_count_session"] == len(paper["trades"]), "SESSION_TRADE_COUNT")
+    money(turnover, row["turnover_notional"], "SESSION_TURNOVER")
     money(cash, row["cash"], "CASH")
     money(cash, end["cash"], "END_CASH")
     money(fees, row["cumulative_fees"], "FEES")
@@ -80,7 +90,10 @@ def audit(s3, now):
         else:
             check(prior_payload["state"] == p["start_state"], "STATE_HANDOFF:" + day)
         reconcile(p)
-        print(day, "MODELED_ACCOUNTING_AND_PREDECESSOR_VERIFIED")
+        row = p["row"]
+        print(day, "MODELED_ACCOUNTING_AND_PREDECESSOR_VERIFIED",
+              "QQQ close", row["qqq_close"], "TQQQ close", row["tqqq_close"],
+              "modeled NAV", row["equity"])
         prior_payload, prior_meta, prior_cont = p, pm, cm
 
 
