@@ -4,18 +4,18 @@
   "status": "BLOCKED_FOR_LIVE_TRADING",
   "model": "StockLens 8.0 FROZEN",
   "evidence_class": "OBSERVED_ETF_DAILY_OPEN_PROXY_NOT_BROKER_LIVE",
-  "generated_at_utc": "2026-11-28T04:57:34.786661+00:00",
+  "generated_at_utc": "2026-12-01T12:11:54.018587+00:00",
   "backtest_window": {
     "start": "2010-02-11",
-    "end": "2026-11-27",
-    "sessions": 4225
+    "end": "2026-11-30",
+    "sessions": 4226
   },
-  "historical_observed_etf_cagr": 0.3580735933151844,
-  "historical_qqq_cagr": 0.18562761992663868,
-  "historical_max_drawdown": -0.4907567736497378,
+  "historical_observed_etf_cagr": 0.35892827210214695,
+  "historical_qqq_cagr": 0.18630109079603852,
+  "historical_max_drawdown": -0.4907571368504192,
   "statistical_significance_not_proven": true,
   "observed_daily_open_not_true_fills": true,
-  "prospective_challenger_sessions": 44,
+  "prospective_challenger_sessions": 45,
   "prospective_frozen_paper_sessions": 2,
   "paired_forward_paper_sessions": 0,
   "review_floors_are_not_proof": true,
@@ -28,11 +28,11 @@
       "evidence": {
         "period": {
           "start": "2010-02-11",
-          "end": "2026-11-27",
-          "sessions": 4225
+          "end": "2026-11-30",
+          "sessions": 4226
         },
         "source": "YFINANCE_AUTO_ADJUSTED_DAILY_OPEN_AND_CLOSE",
-        "data_sha256": "f67a0e7668dcc5157d0d7bbe0abdecfbf98c313cb2a3ed70850fbb184158e31a"
+        "data_sha256": "0d12db02d233594f14fe148c1c5bd7111ee5cde955fcc01a11a5af8f732e18a8"
       },
       "severity": "REQUIRED"
     },
@@ -42,8 +42,8 @@
       "status": "PASS",
       "description": "Both strategies require identical market dates and external cashflows.",
       "evidence": {
-        "stocklens": 17060540.82742,
-        "qqq": 1744653.555406,
+        "stocklens": 17285215.032436,
+        "qqq": 1763842.436922,
         "contribution_matched": true
       },
       "severity": "REQUIRED"
@@ -55,8 +55,8 @@
       "description": "Every observed QQQ/TQQQ backtest session must align with the XNYS exchange calendar and same-run price snapshot.",
       "evidence": {
         "status": "PASS",
-        "expected": 4225,
-        "observed": 4225,
+        "expected": 4226,
+        "observed": 4226,
         "missing": [],
         "suspicious_large_moves": 0
       },
@@ -80,7 +80,7 @@
       "description": "Identical StockLens 8.0 target from the observed ETF backtest and the published shadow signal, for the same completed QQQ date.",
       "evidence": {
         "status": "PASS",
-        "date": "2026-11-27",
+        "date": "2026-11-30",
         "errors": []
       },
       "severity": "REQUIRED"
@@ -93,7 +93,7 @@
       "evidence": {
         "verified_completed_sessions": 17,
         "review_floor": 63,
-        "journal_status": "CAPTURED_NEW_VERIFIED_SESSION",
+        "journal_status": "WAITING_FOR_COMPLETED_SESSION",
         "broker_fill_parity": false
       },
       "severity": "REQUIRED"
@@ -152,7 +152,7 @@
       "status": "BLOCKED",
       "description": "Prospective frozen StockLens 8.0, tracked AFTER registration, must be independently reviewed before live deployment.",
       "evidence": {
-        "sl9_challenger_sessions_not_baseline_proof": 44,
+        "sl9_challenger_sessions_not_baseline_proof": 45,
         "prospective_baseline_verified_sessions": 2,
         "requested_review_checkpoints": [
           63,
@@ -223,7 +223,7 @@
       "status": "BLOCKED",
       "description": "Human-approved loss budget, position sizing, concentration, volatility gap limits, kill switch and response playbook must be validated.",
       "evidence": {
-        "historical_max_drawdown": -0.4907567736497378,
+        "historical_max_drawdown": -0.4907571368504192,
         "stress_loss_guarantee": false,
         "policy": "NOT_YET_APPROVED"
       },
@@ -271,7 +271,7 @@
     "prospective_paper_capture": {
       "status": "MISSED_EXECUTION_REVIEW",
       "paper_sessions": 2,
-      "missed_sessions": 34,
+      "missed_sessions": 35,
       "error_count": 0
     },
     "selection_bias_inventory": {
@@ -288,7 +288,7 @@
     },
     "observed_intraday_price_gap": {
       "status": "OBSERVED_SAMPLE_NOT_FILL_PARITY",
-      "observed_etf_minute_sessions": 4,
+      "observed_etf_minute_sessions": 5,
       "source": "YFINANCE_1MIN_UNADJUSTED_OBSERVED_OPEN",
       "broker_fill_parity": false,
       "execution_time_parity_proven": false,

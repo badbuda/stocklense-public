@@ -2,6 +2,41 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "36acb66",
+      "date": "2026-12-01T12:41:08+02:00",
+      "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "c3a56bb",
+      "date": "2026-11-30T12:32:45+02:00",
+      "title": "SL-29 archive exact price inputs with each generated Shadow decision (#230)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "bf56ee3",
+      "date": "2026-11-28T09:57:34+02:00",
+      "title": "SL-30 SL-32 audit the active ST receipt chain and reconstruct modeled NAV (#229)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "a5c6b7a",
+      "date": "2026-11-28T09:51:22+02:00",
+      "title": "SL-51 measure unchanged-target drift with Paper sizing; document SL-21, SL-22, SL-42 and SL-45 controls (#228)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "398d599",
+      "date": "2026-11-28T04:57:36Z",
+      "title": "shadow: record prospective evidence 2026-11-27",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "e5aba83",
       "date": "2026-11-27T10:52:04+02:00",
       "title": "Refresh the three reviewed Paper readiness source hashes (#227)",
@@ -47,47 +82,47 @@
       "short_sha": "14518d3",
       "date": "2026-11-24T21:46:41+02:00",
       "title": "Merge pull request #225 from badbuda/fix/public-gap-replay-panel",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "874ee5f",
-      "date": "2026-11-24T21:16:27+02:00",
-      "title": "Show separately labeled normalized historical gap replay on main dashboard",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "324cbaa",
-      "date": "2026-11-24T19:15:59Z",
-      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "b89dd45",
-      "date": "2026-11-24T21:15:28+02:00",
-      "title": "Merge pull request #224 from badbuda/fix/public-epoch5-dashboard",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "87a61b4",
-      "date": "2026-11-24T20:57:42+02:00",
-      "title": "Respect generated cloud configuration exclusion in transfer manifest",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "d80e8c3",
-      "date": "2026-11-24T20:54:50+02:00",
-      "title": "Load public demo on main dashboard automatically; prove no-login display",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "36acb66",
+      "date": "2026-12-01T12:41:08+02:00",
+      "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "c3a56bb",
+      "date": "2026-11-30T12:32:45+02:00",
+      "title": "SL-29 archive exact price inputs with each generated Shadow decision (#230)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "bf56ee3",
+      "date": "2026-11-28T09:57:34+02:00",
+      "title": "SL-30 SL-32 audit the active ST receipt chain and reconstruct modeled NAV (#229)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "a5c6b7a",
+      "date": "2026-11-28T09:51:22+02:00",
+      "title": "SL-51 measure unchanged-target drift with Paper sizing; document SL-21, SL-22, SL-42 and SL-45 controls (#228)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "398d599",
+      "date": "2026-11-28T04:57:36Z",
+      "title": "shadow: record prospective evidence 2026-11-27",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "e5aba83",
       "date": "2026-11-27T10:52:04+02:00",
       "title": "Refresh the three reviewed Paper readiness source hashes (#227)",
@@ -135,62 +170,27 @@
       "title": "Merge pull request #225 from badbuda/fix/public-gap-replay-panel",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "874ee5f",
-      "date": "2026-11-24T21:16:27+02:00",
-      "title": "Show separately labeled normalized historical gap replay on main dashboard",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "324cbaa",
-      "date": "2026-11-24T19:15:59Z",
-      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "b89dd45",
-      "date": "2026-11-24T21:15:28+02:00",
-      "title": "Merge pull request #224 from badbuda/fix/public-epoch5-dashboard",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "87a61b4",
-      "date": "2026-11-24T20:57:42+02:00",
-      "title": "Respect generated cloud configuration exclusion in transfer manifest",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "d80e8c3",
-      "date": "2026-11-24T20:54:50+02:00",
-      "title": "Load public demo on main dashboard automatically; prove no-login display",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
-      "short_sha": "e5aba83",
-      "date": "2026-11-27T10:52:04+02:00",
-      "title": "Refresh the three reviewed Paper readiness source hashes (#227)",
+      "short_sha": "36acb66",
+      "date": "2026-12-01T12:41:08+02:00",
+      "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "9d42717",
-      "date": "2026-11-27T09:17:15+02:00",
-      "title": "Check active public Paper receipts against completed exchange sessions (#226)",
+      "short_sha": "c3a56bb",
+      "date": "2026-11-30T12:32:45+02:00",
+      "title": "SL-29 archive exact price inputs with each generated Shadow decision (#230)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "b31a771",
-      "date": "2026-11-27T05:24:03Z",
-      "title": "shadow: record prospective evidence 2026-11-25",
+      "short_sha": "bf56ee3",
+      "date": "2026-11-28T09:57:34+02:00",
+      "title": "SL-30 SL-32 audit the active ST receipt chain and reconstruct modeled NAV (#229)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }

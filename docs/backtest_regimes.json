@@ -2,12 +2,12 @@
   "schema_version": 1,
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "e5aba839f507bbb3f9cfa6506e48967b013b6f36",
+    "git_sha": "36acb660372e28d71aa64036945f66704f716d55",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "9b2106ba7ccb7013b97dc5139715ca5ca19f99904326f0d94b3a295cba4278fb",
+    "replay_rows_sha256": "d7a763828ad91416d0210a1a5bdc05f524b76f29b1bf7c8d0eb7095a498233b0",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "8e98c0a134c9fe3cc80e5356e969e21d908766d64707015c7a72b4b47d9b44f0"
+    "generation_id": "4aa409bee6bffda392af19109cba31140632ce4be1c83e92b7d28332f184839e"
   },
   "status": "PASS",
   "regime_definition": {
@@ -16,46 +16,46 @@
   },
   "regimes": {
     "BULL_MID_VOL": {
-      "sessions": 87,
-      "strategy_gross_sum": 0.25184933324811354,
-      "qqq_sum": 0.08394977774937118,
-      "positive_strategy_sessions": 47,
-      "positive_strategy_session_share": 0.5402298850574713
+      "sessions": 85,
+      "strategy_gross_sum": 0.2010211957814405,
+      "qqq_sum": 0.06700706526048017,
+      "positive_strategy_sessions": 45,
+      "positive_strategy_session_share": 0.5294117647058824
     },
     "MIXED_MID_VOL": {
       "sessions": 73,
-      "strategy_gross_sum": -0.0028184265852774226,
-      "qqq_sum": 0.024392357468727255,
+      "strategy_gross_sum": -0.0028187290712728963,
+      "qqq_sum": 0.024392254742255592,
       "positive_strategy_sessions": 41,
       "positive_strategy_session_share": 0.5616438356164384
     },
     "BULL_LOW_VOL": {
       "sessions": 34,
-      "strategy_gross_sum": -0.11630827595472737,
-      "qqq_sum": -0.038769425318242456,
+      "strategy_gross_sum": -0.11630910534510241,
+      "qqq_sum": -0.038769701781700805,
       "positive_strategy_sessions": 16,
       "positive_strategy_session_share": 0.47058823529411764
     },
     "MIXED_LOW_VOL": {
       "sessions": 10,
-      "strategy_gross_sum": 0.10788276670621177,
-      "qqq_sum": 0.035960922235403925,
+      "strategy_gross_sum": 0.1078836626368681,
+      "qqq_sum": 0.035961220878956035,
       "positive_strategy_sessions": 7,
       "positive_strategy_session_share": 0.7
     },
     "BULL_HIGH_VOL": {
       "sessions": 27,
-      "strategy_gross_sum": -0.06805624595253879,
-      "qqq_sum": -0.030487997057109917,
+      "strategy_gross_sum": -0.06805651875749275,
+      "qqq_sum": -0.03048808799209457,
       "positive_strategy_sessions": 11,
       "positive_strategy_session_share": 0.4074074074074074
     },
     "MIXED_HIGH_VOL": {
-      "sessions": 20,
-      "strategy_gross_sum": -0.04557070810173633,
-      "qqq_sum": -0.0029754981874784425,
-      "positive_strategy_sessions": 9,
-      "positive_strategy_session_share": 0.45
+      "sessions": 21,
+      "strategy_gross_sum": -0.01193135171439999,
+      "qqq_sum": 0.02393598692239063,
+      "positive_strategy_sessions": 10,
+      "positive_strategy_session_share": 0.47619047619047616
     }
   },
   "semantics": "Descriptive predeclared mechanical regime decomposition of gross replay returns. The volatility bins are reporting thresholds only, not frozen-model thresholds. Sums are diagnostics, not compounded CAGR or alpha.",
