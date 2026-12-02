@@ -1,5 +1,7 @@
 """Read-only accounting and continuity audit for the active modeled ST book."""
 from datetime import datetime, timedelta, timezone
+import hashlib
+import json
 import math
 
 from infra.aws import epoch5_portal_reader as reader
@@ -68,7 +70,7 @@ def audit(s3, now):
         slot -= timedelta(days=1)
     due = latest_completed_contract(slot)["session"]
     cal = calendar()
-    sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)[-3:]]
+    sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)[-5:]]
     check(bool(sessions), "NO_DUE_SESSION")
     prior_payload = prior_meta = prior_cont = None
     for day in sessions:
@@ -90,18 +92,39 @@ def audit(s3, now):
         else:
             check(prior_payload["state"] == p["start_state"], "STATE_HANDOFF:" + day)
         reconcile(p)
+        pin = p["signal"]
+        signal, signal_meta = reader.read(s3, pin["key"], version=pin["version_id"])
+        check(signal_meta["sha256"] == pin["sha256"], "PINNED_SIGNAL_CHANGED")
+        decision = {k: signal[k] for k in ("latest", "previous", "action")}
+        decision_bytes = json.dumps(decision, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        print(prev, "PINNED_EXECUTION_SIGNAL", hashlib.sha256(decision_bytes).hexdigest(),
+              "window", signal["data_audit"].get("feature_window_sha256"),
+              "source", signal_meta["sha256"])
         row = p["row"]
         print(day, "MODELED_ACCOUNTING_AND_PREDECESSOR_VERIFIED",
               "QQQ close", row["qqq_close"], "TQQQ close", row["tqqq_close"],
               "modeled NAV", row["equity"])
         prior_payload, prior_meta, prior_cont = p, pm, cm
+    return cal.session_open(sessions[0]).to_pydatetime()
+
+
+def alarm_coverage(alarms, start, now):
+    states = {a["AlarmName"]: a["StateValue"] for a in alarms}
+    check(states == dict.fromkeys(ALARMS, "OK"), "ACTIVE_ALARMS_MISSING_OR_NON_OK")
+    covered = True
+    for alarm in alarms:
+        since = alarm.get("StateTransitionedTimestamp")
+        stable = isinstance(since, datetime) and since.tzinfo is not None and since <= start <= now
+        print(alarm["AlarmName"], "OK since", since, "covers window", stable)
+        covered = covered and stable
+    return covered
 
 
 if __name__ == "__main__":
     import boto3
     aws = boto3.Session(region_name="eu-central-1")
-    audit(aws.client("s3"), datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    window_start = audit(aws.client("s3"), now)
     alarms = aws.client("cloudwatch").describe_alarms(AlarmNames=list(ALARMS))["MetricAlarms"]
-    states = {a["AlarmName"]: a["StateValue"] for a in alarms}
-    print("Current Epoch5 alarms", states)
-    check(states == dict.fromkeys(ALARMS, "OK"), "ACTIVE_ALARMS_MISSING_OR_NON_OK")
+    print("Alarm coverage from", window_start, "through", now,
+          "continuous OK", alarm_coverage(alarms, window_start, now))
