@@ -38,3 +38,20 @@ def test_fill_on_wrong_side_of_reference_fails():
     trade["reference_price"] = trade["modeled_fill_price"] / 0.999
     with pytest.raises(ValueError, match="FILL_DIRECTION"):
         reconcile(receipt)
+
+
+def test_soak_requires_last_state_transition_before_first_open():
+    from datetime import datetime, timedelta, timezone
+    from infra.aws.epoch5_daily_audit import ALARMS, alarm_coverage
+
+    start = datetime(2026, 11, 24, 14, 30, tzinfo=timezone.utc)
+    now = start + timedelta(days=8)
+    alarms = [{"AlarmName": name, "StateValue": "OK", "StateTransitionedTimestamp": start}
+              for name in ALARMS]
+    assert alarm_coverage(alarms, start, now)
+    alarms[0]["StateTransitionedTimestamp"] = start + timedelta(minutes=1)
+    assert not alarm_coverage(alarms, start, now)
+    del alarms[0]["StateTransitionedTimestamp"]
+    assert not alarm_coverage(alarms, start, now)
+    with pytest.raises(ValueError, match="ACTIVE_ALARMS"):
+        alarm_coverage(alarms[:1], start, now)
