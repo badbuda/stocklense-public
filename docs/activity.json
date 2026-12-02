@@ -2,6 +2,27 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "8cb8746",
+      "date": "2026-12-02T12:38:25+02:00",
+      "title": "Match five ST Paper sessions against frozen research execution with equal starting capital (#233)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "85f2f1b",
+      "date": "2026-12-02T12:35:35+02:00",
+      "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "281f83b",
+      "date": "2026-12-01T12:11:56Z",
+      "title": "shadow: record prospective evidence 2026-11-30",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "36acb66",
       "date": "2026-12-01T12:41:08+02:00",
       "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
@@ -61,33 +82,33 @@
       "short_sha": "9008df7",
       "date": "2026-11-26T05:19:06Z",
       "title": "shadow: record prospective evidence 2026-11-25",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "dcb1417",
-      "date": "2026-11-25T05:42:23Z",
-      "title": "shadow: record prospective evidence 2026-11-24",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "6ced2e1",
-      "date": "2026-11-24T19:46:56Z",
-      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "14518d3",
-      "date": "2026-11-24T21:46:41+02:00",
-      "title": "Merge pull request #225 from badbuda/fix/public-gap-replay-panel",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "8cb8746",
+      "date": "2026-12-02T12:38:25+02:00",
+      "title": "Match five ST Paper sessions against frozen research execution with equal starting capital (#233)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "85f2f1b",
+      "date": "2026-12-02T12:35:35+02:00",
+      "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "281f83b",
+      "date": "2026-12-01T12:11:56Z",
+      "title": "shadow: record prospective evidence 2026-11-30",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "36acb66",
       "date": "2026-12-01T12:41:08+02:00",
       "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
@@ -149,48 +170,27 @@
       "title": "shadow: record prospective evidence 2026-11-25",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "dcb1417",
-      "date": "2026-11-25T05:42:23Z",
-      "title": "shadow: record prospective evidence 2026-11-24",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "6ced2e1",
-      "date": "2026-11-24T19:46:56Z",
-      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "14518d3",
-      "date": "2026-11-24T21:46:41+02:00",
-      "title": "Merge pull request #225 from badbuda/fix/public-gap-replay-panel",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
-      "short_sha": "36acb66",
-      "date": "2026-12-01T12:41:08+02:00",
-      "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
+      "short_sha": "8cb8746",
+      "date": "2026-12-02T12:38:25+02:00",
+      "title": "Match five ST Paper sessions against frozen research execution with equal starting capital (#233)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "c3a56bb",
-      "date": "2026-11-30T12:32:45+02:00",
-      "title": "SL-29 archive exact price inputs with each generated Shadow decision (#230)",
+      "short_sha": "85f2f1b",
+      "date": "2026-12-02T12:35:35+02:00",
+      "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "bf56ee3",
-      "date": "2026-11-28T09:57:34+02:00",
-      "title": "SL-30 SL-32 audit the active ST receipt chain and reconstruct modeled NAV (#229)",
+      "short_sha": "281f83b",
+      "date": "2026-12-01T12:11:56Z",
+      "title": "shadow: record prospective evidence 2026-11-30",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
