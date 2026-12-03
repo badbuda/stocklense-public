@@ -31,12 +31,12 @@
     "evidence_class": "RETROACTIVE_RESEARCH_EXTENSION_NOT_FROZEN_BASELINE",
     "baseline_mutated": false,
     "start": "2008-12-31",
-    "end": "2026-12-01",
-    "sessions": 4507,
-    "strategy_cagr": 0.4334595129350194,
-    "strategy_max_drawdown": -0.5053234756765962,
-    "qqq_cagr": 0.19982804677115995,
-    "qqq_max_drawdown": -0.3511872767702515,
+    "end": "2026-12-02",
+    "sessions": 4508,
+    "strategy_cagr": 0.4328192770522641,
+    "strategy_max_drawdown": -0.505323653838641,
+    "qqq_cagr": 0.19941891288819003,
+    "qqq_max_drawdown": -0.3511871641921379,
     "warning": "Applies frozen decision rules before their canonical 2009 trading start. Research only; not LEAN parity or original StockLens 8.0 evidence."
   },
   "retroactive_subperiods": [],
@@ -45,25 +45,25 @@
     "actual_start": "2008-12-31",
     "partial_initial_period": true
   },
-  "sessions": 4339,
+  "sessions": 4340,
   "start": "2009-09-01",
-  "end": "2026-12-01",
+  "end": "2026-12-02",
   "strategy_no_contributions": {
-    "end_equity": 51710144.52317807,
-    "cagr": 0.43654605621252984,
-    "max_drawdown": -0.5053234756765963,
-    "estimated_cost": 378570.5436688486
+    "end_equity": 51348324.515621506,
+    "cagr": 0.435878926181132,
+    "max_drawdown": -0.5053236538386414,
+    "estimated_cost": 378570.19601804775
   },
   "qqq_buy_hold_no_contributions": {
-    "end_equity": 1974616.5813326177,
-    "cagr": 0.1887912891596737,
-    "max_drawdown": -0.3511872767702525
+    "end_equity": 1963563.242697791,
+    "cagr": 0.18837191776324058,
+    "max_drawdown": -0.3511871641921377
   },
   "qqq_with_monthly_3500": {
-    "end_equity": 6336852.940982111,
+    "end_equity": 6301384.4048899915,
     "paid_capital": 824500.0,
-    "profit_loss": 5512352.940982111,
-    "max_drawdown": -0.35118727677025097,
+    "profit_loss": 5476884.4048899915,
+    "max_drawdown": -0.35118716419213836,
     "cagr": null,
     "cagr_reason": "Monthly external contributions make endpoint CAGR misleading; intentionally omitted."
   },
@@ -71,52 +71,52 @@
     "strategy_cost_bps": 5,
     "qqq_cost_bps": 5,
     "matched_cost_assumption": true,
-    "strategy_minus_qqq_end_equity": 107442029.25259882,
-    "strategy_to_qqq_end_equity_ratio": 17.955108514155768
+    "strategy_minus_qqq_end_equity": 106681505.2104716,
+    "strategy_to_qqq_end_equity_ratio": 17.929851974700156
   },
   "strategy_with_monthly_3500": {
-    "end_equity": 113778882.19358093,
+    "end_equity": 112982889.61536159,
     "paid_capital": 824500.0,
-    "profit_loss": 112954382.19358093,
-    "max_drawdown": -0.5053234756765961,
+    "profit_loss": 112158389.61536159,
+    "max_drawdown": -0.5053236538386414,
     "cagr": null,
     "cagr_reason": "Monthly external contributions make endpoint CAGR misleading; intentionally omitted."
   },
   "source_audit": {
     "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
-    "raw_rows": 4760,
-    "completed_rows": 4759,
+    "raw_rows": 4761,
+    "completed_rows": 4760,
     "feature_window_sessions": 253,
-    "feature_window_sha256": "7ca45811ad9824b00f9935a21bac2f9e06469d09956d0416947c3528dca0e153",
-    "raw_last_date": "2026-12-02",
-    "last_completed_date": "2026-12-01",
+    "feature_window_sha256": "c15c995c115161a2621d88cdad2935a94edc1bde70ac7bf2c09c83d6df20546e",
+    "raw_last_date": "2026-12-03",
+    "last_completed_date": "2026-12-02",
     "dropped_incomplete_current_session": true,
-    "ny_time_at_validation": "2026-12-02T13:15:40.966567-05:00",
+    "ny_time_at_validation": "2026-12-03T17:08:37.911519-05:00",
     "safe_after_ny_time": "18:00"
   },
   "provenance": {
     "adapter": "STOCKLENS_8_FROZEN_REPLAY",
     "evidence_class": "REPLAY_APPROXIMATION",
-    "pure_ledger_sha256": "0a57c4270e52331a7674318b99edc5fc0a5b8a5169662dbfe86fdad576841dd6",
-    "contributed_ledger_sha256": "e775b3cf7597832ba034d2e83643937110f64a9fa0527f1d5822a3c6a5c6cc37",
-    "qqq_ledger_sha256": "c9be49825fd4edd36686818865df0ace18484725fd0a90088499f7b4bb8a339a"
+    "pure_ledger_sha256": "8ee3328cd2bbe1c449b0822a70b1a5f1003703aedff7a5c2fef4f448517c7ae3",
+    "contributed_ledger_sha256": "1c158fd1399dc90e82333c7a48b59e06c3b6b9144630bfe1ccf63cabf1ed336f",
+    "qqq_ledger_sha256": "7aca3279d42e2b9e7d6da5e6dfcb1363d626aa23067324f2844819d5e9f693c9"
   },
   "comparison": {
-    "strategy_minus_qqq_cagr": 0.24775476705285615,
-    "strategy_minus_qqq_max_drawdown": -0.15413619890634378,
-    "strategy_to_qqq_ending_equity_ratio": 26.18743558219299
+    "strategy_minus_qqq_cagr": 0.24750700841789142,
+    "strategy_minus_qqq_max_drawdown": -0.15413648964650373,
+    "strategy_to_qqq_ending_equity_ratio": 26.150583489774792
   },
   "transition_count": 77,
   "drawdown_profile": {
     "strategy": {
-      "max_drawdown": -0.5053234756765963,
+      "max_drawdown": -0.5053236538386414,
       "trough_date": "2020-03-16",
       "recovery_date": "2020-07-06",
       "recovered": true,
       "underwater_sessions_after_trough": 77
     },
     "qqq": {
-      "max_drawdown": -0.3511872767702525,
+      "max_drawdown": -0.3511871641921377,
       "trough_date": "2022-11-03",
       "recovery_date": "2023-12-13",
       "recovered": true,
@@ -126,25 +126,25 @@
   "downside_windows": {
     "strategy": {
       "1m": {
-        "return": -0.48651177767769715,
+        "return": -0.48651194763367145,
         "start": "2020-02-20",
         "end": "2020-03-20",
         "sessions": 21
       },
       "3m": {
-        "return": -0.4223861886266569,
+        "return": -0.4223857988053368,
         "start": "2018-10-03",
         "end": "2019-01-04",
         "sessions": 63
       },
       "6m": {
-        "return": -0.457400884983605,
+        "return": -0.4574005752069823,
         "start": "2021-11-19",
         "end": "2022-05-23",
         "sessions": 126
       },
       "12m": {
-        "return": -0.457400884983605,
+        "return": -0.4574005752069823,
         "start": "2021-11-19",
         "end": "2022-11-21",
         "sessions": 252
@@ -152,25 +152,25 @@
     },
     "qqq": {
       "1m": {
-        "return": -0.2764028932908762,
+        "return": -0.2764028442186772,
         "start": "2020-02-13",
         "end": "2020-03-16",
         "sessions": 21
       },
       "3m": {
-        "return": -0.23501382052768915,
+        "return": -0.23501388588895666,
         "start": "2022-03-30",
         "end": "2022-06-30",
         "sessions": 63
       },
       "6m": {
-        "return": -0.3147648574059809,
+        "return": -0.3147648075518167,
         "start": "2021-12-15",
         "end": "2022-06-16",
         "sessions": 126
       },
       "12m": {
-        "return": -0.34758376477342323,
+        "return": -0.3475839960114976,
         "start": "2021-12-28",
         "end": "2022-12-28",
         "sessions": 252
@@ -179,13 +179,13 @@
   },
   "underwater": {
     "strategy": {
-      "underwater_sessions": 3877,
-      "underwater_fraction": 0.8935238534224476,
+      "underwater_sessions": 3878,
+      "underwater_fraction": 0.8935483870967742,
       "longest_underwater_run_sessions": 393
     },
     "qqq": {
-      "underwater_sessions": 3684,
-      "underwater_fraction": 0.8490435584235999,
+      "underwater_sessions": 3685,
+      "underwater_fraction": 0.8490783410138248,
       "longest_underwater_run_sessions": 493
     }
   },
@@ -194,41 +194,41 @@
       "start": "2009-09-01",
       "end": "2014-12-31",
       "sessions": 1343,
-      "strategy_cagr": 0.47364522051535607,
-      "strategy_max_drawdown": -0.4603624836831598,
-      "qqq_cagr": 0.21243982381537174,
-      "qqq_max_drawdown": -0.16099308331737683,
-      "excess_cagr": 0.2612053966999843
+      "strategy_cagr": 0.47364498901670826,
+      "strategy_max_drawdown": -0.46036318006297483,
+      "qqq_cagr": 0.21243964482282518,
+      "qqq_max_drawdown": -0.16099276569240362,
+      "excess_cagr": 0.2612053441938831
     },
     {
       "start": "2015-01-02",
       "end": "2019-12-31",
       "sessions": 1258,
-      "strategy_cagr": 0.3044503588002123,
-      "strategy_max_drawdown": -0.4752913775547616,
-      "qqq_cagr": 0.16721343671880784,
-      "qqq_max_drawdown": -0.2279664953517928,
-      "excess_cagr": 0.13723692208140448
+      "strategy_cagr": 0.30445013025587997,
+      "strategy_max_drawdown": -0.47529204217124865,
+      "qqq_cagr": 0.16721341067103412,
+      "qqq_max_drawdown": -0.22796652255828376,
+      "excess_cagr": 0.13723671958484585
     },
     {
       "start": "2020-01-02",
       "end": "2024-12-31",
       "sessions": 1258,
-      "strategy_cagr": 0.6386965184086149,
-      "strategy_max_drawdown": -0.5053234756765961,
-      "qqq_cagr": 0.19531040506466746,
-      "qqq_max_drawdown": -0.35118727677025097,
-      "excess_cagr": 0.4433861133439474
+      "strategy_cagr": 0.6386966512728922,
+      "strategy_max_drawdown": -0.5053236538386409,
+      "qqq_cagr": 0.19531037626175296,
+      "qqq_max_drawdown": -0.351187164192138,
+      "excess_cagr": 0.44338627501113925
     },
     {
       "start": "2025-01-02",
-      "end": "2026-12-01",
-      "sessions": 480,
-      "strategy_cagr": 0.20237698112079028,
-      "strategy_max_drawdown": -0.46349631049296225,
-      "qqq_cagr": 0.1583321521421004,
-      "qqq_max_drawdown": -0.22768295725780574,
-      "excess_cagr": 0.04404482897868989
+      "end": "2026-12-02",
+      "sessions": 481,
+      "strategy_cagr": 0.1976582206426465,
+      "strategy_max_drawdown": -0.46349631049296236,
+      "qqq_cagr": 0.15469726004549367,
+      "qqq_max_drawdown": -0.22768322159779697,
+      "excess_cagr": 0.04296096059715282
     }
   ],
   "calendar_years": [
@@ -238,11 +238,11 @@
       "start": "2009-09-01",
       "end": "2009-12-31",
       "sessions": 85,
-      "strategy_cagr": 2.772138232366158,
-      "strategy_max_drawdown": -0.15879133129868772,
-      "qqq_cagr": 0.5971301432422513,
-      "qqq_max_drawdown": -0.05425970291895077,
-      "excess_cagr": 2.1750080891239065
+      "strategy_cagr": 2.772111023080483,
+      "strategy_max_drawdown": -0.1587927992766328,
+      "qqq_cagr": 0.597126349261156,
+      "qqq_max_drawdown": -0.054260264363813815,
+      "excess_cagr": 2.174984673819327
     },
     {
       "year": 2010,
@@ -250,11 +250,11 @@
       "start": "2010-01-04",
       "end": "2010-12-31",
       "sessions": 252,
-      "strategy_cagr": 0.20386930049158591,
-      "strategy_max_drawdown": -0.46036248368316024,
-      "qqq_cagr": 0.18645001873547273,
-      "qqq_max_drawdown": -0.15609319124395693,
-      "excess_cagr": 0.01741928175611318
+      "strategy_cagr": 0.2038692124691346,
+      "strategy_max_drawdown": -0.46036318006297394,
+      "qqq_cagr": 0.18645048196681313,
+      "qqq_max_drawdown": -0.15609342532227177,
+      "excess_cagr": 0.017418730502321456
     },
     {
       "year": 2011,
@@ -262,11 +262,11 @@
       "start": "2011-01-03",
       "end": "2011-12-30",
       "sessions": 252,
-      "strategy_cagr": -0.2390120150972571,
-      "strategy_max_drawdown": -0.38922885925088935,
-      "qqq_cagr": 0.01907964108560356,
-      "qqq_max_drawdown": -0.16099308331737683,
-      "excess_cagr": -0.2580916561828607
+      "strategy_cagr": -0.2390103229473528,
+      "strategy_max_drawdown": -0.3892274235691928,
+      "qqq_cagr": 0.01908028133954165,
+      "qqq_max_drawdown": -0.16099276569240406,
+      "excess_cagr": -0.25809060428689445
     },
     {
       "year": 2012,
@@ -274,11 +274,11 @@
       "start": "2012-01-03",
       "end": "2012-12-31",
       "sessions": 250,
-      "strategy_cagr": 0.34683328613546305,
-      "strategy_max_drawdown": -0.31872477233156893,
-      "qqq_cagr": 0.15997064894694968,
-      "qqq_max_drawdown": -0.11637981075596171,
-      "excess_cagr": 0.18686263718851337
+      "strategy_cagr": 0.3468344019998779,
+      "strategy_max_drawdown": -0.3187251148018828,
+      "qqq_cagr": 0.15997083847099125,
+      "qqq_max_drawdown": -0.11637907964936767,
+      "excess_cagr": 0.18686356352888667
     },
     {
       "year": 2013,
@@ -286,11 +286,11 @@
       "start": "2013-01-02",
       "end": "2013-12-31",
       "sessions": 252,
-      "strategy_cagr": 1.2355756994936762,
-      "strategy_max_drawdown": -0.17085946410993325,
-      "qqq_cagr": 0.3265532099017965,
-      "qqq_max_drawdown": -0.05853793409045249,
-      "excess_cagr": 0.9090224895918797
+      "strategy_cagr": 1.2355776568556336,
+      "strategy_max_drawdown": -0.17086035408530464,
+      "qqq_cagr": 0.3265536772568318,
+      "qqq_max_drawdown": -0.05853822078533222,
+      "excess_cagr": 0.9090239795988018
     },
     {
       "year": 2014,
@@ -298,11 +298,11 @@
       "start": "2014-01-02",
       "end": "2014-12-31",
       "sessions": 252,
-      "strategy_cagr": 0.641155077676808,
-      "strategy_max_drawdown": -0.23454140156958847,
-      "qqq_cagr": 0.2025986509021962,
-      "qqq_max_drawdown": -0.08248507425772089,
-      "excess_cagr": 0.4385564267746118
+      "strategy_cagr": 0.6411555319466631,
+      "strategy_max_drawdown": -0.23454194447619792,
+      "qqq_cagr": 0.2025985338585352,
+      "qqq_max_drawdown": -0.08248533826530313,
+      "excess_cagr": 0.43855699808812787
     },
     {
       "year": 2015,
@@ -310,11 +310,11 @@
       "start": "2015-01-02",
       "end": "2015-12-31",
       "sessions": 252,
-      "strategy_cagr": 0.12837425049778917,
-      "strategy_max_drawdown": -0.3222010552578337,
-      "qqq_cagr": 0.09828710440404254,
-      "qqq_max_drawdown": -0.13941037804690526,
-      "excess_cagr": 0.03008714609374663
+      "strategy_cagr": 0.12837246570955108,
+      "strategy_max_drawdown": -0.3222012868184564,
+      "qqq_cagr": 0.09828648757737102,
+      "qqq_max_drawdown": -0.13941063811511367,
+      "excess_cagr": 0.030085978132180058
     },
     {
       "year": 2016,
@@ -322,11 +322,11 @@
       "start": "2016-01-04",
       "end": "2016-12-30",
       "sessions": 252,
-      "strategy_cagr": 0.035203339453739435,
-      "strategy_max_drawdown": -0.2619773347333981,
-      "qqq_cagr": 0.0952177740155018,
-      "qqq_max_drawdown": -0.1203653244676891,
-      "excess_cagr": -0.060014434561762364
+      "strategy_cagr": 0.035203177944640895,
+      "strategy_max_drawdown": -0.2619780844844436,
+      "qqq_cagr": 0.09521775969367208,
+      "qqq_max_drawdown": -0.12036530637279863,
+      "excess_cagr": -0.06001458174903118
     },
     {
       "year": 2017,
@@ -334,11 +334,11 @@
       "start": "2017-01-03",
       "end": "2017-12-29",
       "sessions": 251,
-      "strategy_cagr": 1.225915939407702,
-      "strategy_max_drawdown": -0.14523916692718253,
-      "qqq_cagr": 0.3201237710642657,
-      "qqq_max_drawdown": -0.048819483751733506,
-      "excess_cagr": 0.9057921683434362
+      "strategy_cagr": 1.225913396577457,
+      "strategy_max_drawdown": -0.1452404549530808,
+      "qqq_cagr": 0.3201234936142452,
+      "qqq_max_drawdown": -0.048819930866202954,
+      "excess_cagr": 0.9057899029632117
     },
     {
       "year": 2018,
@@ -346,11 +346,11 @@
       "start": "2018-01-02",
       "end": "2018-12-31",
       "sessions": 251,
-      "strategy_cagr": -0.08195694016471322,
-      "strategy_max_drawdown": -0.40325715043116417,
-      "qqq_cagr": -0.018578458230575134,
-      "qqq_max_drawdown": -0.22796649535179225,
-      "excess_cagr": -0.06337848193413809
+      "strategy_cagr": -0.081956769369395,
+      "strategy_max_drawdown": -0.40325707981100023,
+      "qqq_cagr": -0.018578657376347896,
+      "qqq_max_drawdown": -0.22796652255828476,
+      "excess_cagr": -0.0633781119930471
     },
     {
       "year": 2019,
@@ -358,11 +358,11 @@
       "start": "2019-01-02",
       "end": "2019-12-31",
       "sessions": 252,
-      "strategy_cagr": 0.5848278419998947,
-      "strategy_max_drawdown": -0.30337716111088675,
-      "qqq_cagr": 0.38683423669230277,
-      "qqq_max_drawdown": -0.10983173930383638,
-      "excess_cagr": 0.1979936053075919
+      "strategy_cagr": 0.5848278563612823,
+      "strategy_max_drawdown": -0.30337816849268295,
+      "qqq_cagr": 0.3868350456570755,
+      "qqq_max_drawdown": -0.1098321570957913,
+      "excess_cagr": 0.19799281070420682
     },
     {
       "year": 2020,
@@ -370,11 +370,11 @@
       "start": "2020-01-02",
       "end": "2020-12-31",
       "sessions": 253,
-      "strategy_cagr": 1.2925399700417617,
-      "strategy_max_drawdown": -0.5053234756765961,
-      "qqq_cagr": 0.4615739704102444,
-      "qqq_max_drawdown": -0.28559365078429777,
-      "excess_cagr": 0.8309659996315173
+      "strategy_cagr": 1.2925403078483848,
+      "strategy_max_drawdown": -0.5053236538386409,
+      "qqq_cagr": 0.46157411791096803,
+      "qqq_max_drawdown": -0.2855937464513515,
+      "excess_cagr": 0.8309661899374168
     },
     {
       "year": 2021,
@@ -382,11 +382,11 @@
       "start": "2021-01-04",
       "end": "2021-12-31",
       "sessions": 252,
-      "strategy_cagr": 0.9253376155185871,
-      "strategy_max_drawdown": -0.3033116513913251,
-      "qqq_cagr": 0.2963490913744027,
-      "qqq_max_drawdown": -0.10851525281935537,
-      "excess_cagr": 0.6289885241441844
+      "strategy_cagr": 0.9253371542562003,
+      "strategy_max_drawdown": -0.30331210025399835,
+      "qqq_cagr": 0.2963489878476129,
+      "qqq_max_drawdown": -0.10851543021607768,
+      "excess_cagr": 0.6289881664085875
     },
     {
       "year": 2022,
@@ -394,11 +394,11 @@
       "start": "2022-01-03",
       "end": "2022-12-30",
       "sessions": 251,
-      "strategy_cagr": -0.44408979503949364,
-      "strategy_max_drawdown": -0.44028549338482725,
-      "qqq_cagr": -0.3353600975408382,
-      "qqq_max_drawdown": -0.34827976567880836,
-      "excess_cagr": -0.10872969749865546
+      "strategy_cagr": -0.4440891900266847,
+      "strategy_max_drawdown": -0.4402848913073546,
+      "qqq_cagr": -0.33536007112075217,
+      "qqq_max_drawdown": -0.3482797028657978,
+      "excess_cagr": -0.10872911890593251
     },
     {
       "year": 2023,
@@ -406,11 +406,11 @@
       "start": "2023-01-03",
       "end": "2023-12-29",
       "sessions": 250,
-      "strategy_cagr": 1.768699150829169,
-      "strategy_max_drawdown": -0.3075587487739663,
-      "qqq_cagr": 0.5692106971270556,
-      "qqq_max_drawdown": -0.10779921581494945,
-      "excess_cagr": 1.1994884537021133
+      "strategy_cagr": 1.7686996383097502,
+      "strategy_max_drawdown": -0.3075592561904359,
+      "qqq_cagr": 0.569210509474563,
+      "qqq_max_drawdown": -0.10779937697425168,
+      "excess_cagr": 1.1994891288351872
     },
     {
       "year": 2024,
@@ -418,11 +418,11 @@
       "start": "2024-01-02",
       "end": "2024-12-31",
       "sessions": 252,
-      "strategy_cagr": 0.8949479546732004,
-      "strategy_max_drawdown": -0.36727356327851324,
-      "qqq_cagr": 0.2784672699821422,
-      "qqq_max_drawdown": -0.13557738528670737,
-      "excess_cagr": 0.6164806846910582
+      "strategy_cagr": 0.8949466361247977,
+      "strategy_max_drawdown": -0.36727365584480975,
+      "qqq_cagr": 0.2784669182225856,
+      "qqq_max_drawdown": -0.1355774466628792,
+      "excess_cagr": 0.6164797179022121
     },
     {
       "year": 2025,
@@ -430,23 +430,23 @@
       "start": "2025-01-02",
       "end": "2025-12-31",
       "sessions": 250,
-      "strategy_cagr": 0.44998069020724474,
-      "strategy_max_drawdown": -0.4356417017644325,
-      "qqq_cagr": 0.2115188704718629,
-      "qqq_max_drawdown": -0.22768295725780574,
-      "excess_cagr": 0.23846181973538183
+      "strategy_cagr": 0.44998057147197024,
+      "strategy_max_drawdown": -0.4356424344060943,
+      "qqq_cagr": 0.21151894400151394,
+      "qqq_max_drawdown": -0.22768322159779697,
+      "excess_cagr": 0.2384616274704563
     },
     {
       "year": 2026,
       "full_year": false,
       "start": "2026-01-02",
-      "end": "2026-12-01",
-      "sessions": 230,
-      "strategy_cagr": -0.012243861918325383,
-      "strategy_max_drawdown": -0.463496310492962,
-      "qqq_cagr": 0.10633468771584753,
-      "qqq_max_drawdown": -0.19904953042554296,
-      "excess_cagr": -0.11857854963417291
+      "end": "2026-12-02",
+      "sessions": 231,
+      "strategy_cagr": -0.01976192194829829,
+      "strategy_max_drawdown": -0.46349631049296225,
+      "qqq_cagr": 0.0992326687189824,
+      "qqq_max_drawdown": -0.19904953042554363,
+      "excess_cagr": -0.11899459066728069
     }
   ],
   "annual_summary": {
@@ -461,11 +461,11 @@
       "start": "2023-01-03",
       "end": "2023-12-29",
       "sessions": 250,
-      "strategy_cagr": 1.768699150829169,
-      "strategy_max_drawdown": -0.3075587487739663,
-      "qqq_cagr": 0.5692106971270556,
-      "qqq_max_drawdown": -0.10779921581494945,
-      "excess_cagr": 1.1994884537021133
+      "strategy_cagr": 1.7686996383097502,
+      "strategy_max_drawdown": -0.3075592561904359,
+      "qqq_cagr": 0.569210509474563,
+      "qqq_max_drawdown": -0.10779937697425168,
+      "excess_cagr": 1.1994891288351872
     },
     "worst_strategy_year": {
       "year": 2022,
@@ -473,27 +473,27 @@
       "start": "2022-01-03",
       "end": "2022-12-30",
       "sessions": 251,
-      "strategy_cagr": -0.44408979503949364,
-      "strategy_max_drawdown": -0.44028549338482725,
-      "qqq_cagr": -0.3353600975408382,
-      "qqq_max_drawdown": -0.34827976567880836,
-      "excess_cagr": -0.10872969749865546
+      "strategy_cagr": -0.4440891900266847,
+      "strategy_max_drawdown": -0.4402848913073546,
+      "qqq_cagr": -0.33536007112075217,
+      "qqq_max_drawdown": -0.3482797028657978,
+      "excess_cagr": -0.10872911890593251
     },
     "best_worst_excludes_partial_years": true
   },
   "exposure_mix": {
-    "sessions": 4339,
+    "sessions": 4340,
     "counts": {
       "3.0": 3514,
       "2.0": 94,
-      "1.25": 457,
+      "1.25": 458,
       "0.0": 274
     },
     "fractions": {
-      "3.0": 0.8098640239686564,
-      "2.0": 0.021663977875086424,
-      "1.25": 0.10532380732887762,
-      "0.0": 0.06314819082737957
+      "3.0": 0.8096774193548387,
+      "2.0": 0.02165898617511521,
+      "1.25": 0.1055299539170507,
+      "0.0": 0.06313364055299539
     }
   },
   "exposure_attribution": {
@@ -502,73 +502,73 @@
       "compounded_market_return": 0.0
     },
     "1.25": {
-      "sessions": 456,
-      "compounded_market_return": 1.1192296899379817
+      "sessions": 457,
+      "compounded_market_return": 1.104398216261964
     },
     "2.0": {
       "sessions": 94,
-      "compounded_market_return": -0.2948223500498135
+      "compounded_market_return": -0.29481891563183915
     },
     "3.0": {
       "sessions": 3514,
-      "compounded_market_return": 364.4532291556667
+      "compounded_market_return": 364.4519797361625
     }
   },
   "cost_stress": [
     {
       "cost_bps": 0,
-      "end_equity": 54614551.63398472,
-      "cagr": 0.44110442896088986,
-      "max_drawdown": -0.5048903475637743,
+      "end_equity": 54232409.2581107,
+      "cagr": 0.44043445778110435,
+      "max_drawdown": -0.5048905258818139,
       "estimated_cost": 0.0
     },
     {
       "cost_bps": 5,
-      "end_equity": 51710144.52317807,
-      "cagr": 0.43654605621252984,
-      "max_drawdown": -0.5053234756765963,
-      "estimated_cost": 378570.5436688486
+      "end_equity": 51348324.515621506,
+      "cagr": 0.435878926181132,
+      "max_drawdown": -0.5053236538386414,
+      "estimated_cost": 378570.19601804775
     },
     {
       "cost_bps": 10,
-      "end_equity": 48958098.231892265,
-      "cagr": 0.43199854819408,
-      "max_drawdown": -0.5057564181232985,
-      "estimated_cost": 721170.6888923666
+      "end_equity": 48615534.51184148,
+      "cagr": 0.43133425025334504,
+      "max_drawdown": -0.5057565961294155,
+      "estimated_cost": 721170.0263546415
     },
     {
       "cost_bps": 25,
-      "end_equity": 41539286.82103634,
-      "cagr": 0.41842103316472556,
-      "max_drawdown": -0.5070541314666872,
-      "estimated_cost": 1558096.8927162439
+      "end_equity": 41248633.11642857,
+      "cagr": 0.41776517735249286,
+      "max_drawdown": -0.5070543090054214,
+      "estimated_cost": 1558095.4593795035
     },
     {
       "cost_bps": 50,
-      "end_equity": 31560342.52334314,
-      "cagr": 0.396007464619869,
-      "max_drawdown": -0.518986372468957,
-      "estimated_cost": 2444127.141748931
+      "end_equity": 31339512.28827858,
+      "cagr": 0.39536549975653856,
+      "max_drawdown": -0.5189869817396524,
+      "estimated_cost": 2444124.8872667653
     }
   ],
   "rolling_windows": {
     "1y": {
       "samples": 195,
       "strategy_above_qqq": 148,
-      "worst_excess_cagr": -0.344971474992534,
-      "best_excess_cagr": 1.7820154181570682
+      "worst_excess_cagr": -0.34497181553422585,
+      "best_excess_cagr": 1.7820155229928365
     },
     "3y": {
       "samples": 171,
       "strategy_above_qqq": 167,
-      "worst_excess_cagr": -0.05340238493577987,
-      "best_excess_cagr": 0.6374283641500211
+      "worst_excess_cagr": -0.053401873562988866,
+      "best_excess_cagr": 0.637427863411965
     },
     "5y": {
       "samples": 147,
       "strategy_above_qqq": 147,
-      "worst_excess_cagr": 0.08498180802601141,
-      "best_excess_cagr": 0.5256403294450935
+      "worst_excess_cagr": 0.08498184846342793,
+      "best_excess_cagr": 0.5256406367251094
     }
   },
   "research_verdict": {

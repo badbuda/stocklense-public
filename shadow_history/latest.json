@@ -1,10 +1,26 @@
 {
   "version": "8.0.2-shadow-completed-session-guard",
-  "generated_at_utc": "2026-12-02T18:34:24.885458+00:00",
+  "generated_at_utc": "2026-12-03T22:24:32.471336+00:00",
   "mode": "SHADOW_ONLY_NO_BROKER_ACTIONS",
   "signal_source": "QQQ_ADJUSTED_DAILY_CLOSE",
   "state_replay": "EXACT_FROM_2009_09_01_WITH_PRESTART_WARMUP",
   "latest": {
+    "asof_date": "2026-12-02",
+    "level": 1,
+    "defense_active": false,
+    "target_leverage": 1.25,
+    "qqq_weight": 0.861875,
+    "tqqq_weight": 0.123125,
+    "invested_fraction": 0.985,
+    "features": {
+      "close": 666.260009765625,
+      "sma50": 701.4118029785157,
+      "sma200": 683.7271496582031,
+      "vol20": 0.4816226726815271,
+      "mom12": 0.08461267438401365
+    }
+  },
+  "previous": {
     "asof_date": "2026-12-01",
     "level": 1,
     "defense_active": false,
@@ -20,22 +36,6 @@
       "mom12": 0.08705387734860293
     }
   },
-  "previous": {
-    "asof_date": "2026-11-30",
-    "level": 1,
-    "defense_active": false,
-    "target_leverage": 1.25,
-    "qqq_weight": 0.861875,
-    "tqqq_weight": 0.123125,
-    "invested_fraction": 0.985,
-    "features": {
-      "close": 658.1500244140625,
-      "sma50": 704.4650024414062,
-      "sma200": 683.0414794921875,
-      "vol20": 0.4789835478918141,
-      "mom12": 0.0764685787371917
-    }
-  },
   "action": "NO_CHANGE",
   "execution_plan": {
     "signal_basis": "LATEST_COMPLETED_QQQ_DAILY_CLOSE",
@@ -44,19 +44,19 @@
     "broker_actions_enabled": false
   },
   "data_audit": {
-    "rows": 4759,
+    "rows": 4760,
     "first_date": "2008-01-02",
-    "last_date": "2026-12-01",
-    "last_close": 670.010009765625,
+    "last_date": "2026-12-02",
+    "last_close": 666.260009765625,
     "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
-    "raw_rows": 4760,
-    "completed_rows": 4759,
+    "raw_rows": 4761,
+    "completed_rows": 4760,
     "feature_window_sessions": 253,
-    "feature_window_sha256": "08d856ca4e5286e97293713cae8d78f7ece736beae5fed770d0441de49f99eb4",
-    "raw_last_date": "2026-12-02",
-    "last_completed_date": "2026-12-01",
+    "feature_window_sha256": "c61c7aca4941f63def9ea2484d874c4e80840f34d12768d31401b93f70cd5aaa",
+    "raw_last_date": "2026-12-03",
+    "last_completed_date": "2026-12-02",
     "dropped_incomplete_current_session": true,
-    "ny_time_at_validation": "2026-12-02T13:34:24.459488-05:00",
+    "ny_time_at_validation": "2026-12-03T17:24:32.109137-05:00",
     "safe_after_ny_time": "18:00"
   }
 }
