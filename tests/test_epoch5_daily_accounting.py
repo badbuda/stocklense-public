@@ -55,3 +55,29 @@ def test_soak_requires_last_state_transition_before_first_open():
     assert not alarm_coverage(alarms, start, now)
     with pytest.raises(ValueError, match="ACTIVE_ALARMS"):
         alarm_coverage(alarms[:1], start, now)
+
+
+@pytest.mark.parametrize("fault", ["duplicate", "deleted", "missing", "truncated", "changed"])
+def test_version_inventory_rejects_receipt_faults_and_accepts_restored_fixture(fault):
+    from types import SimpleNamespace
+    from infra.aws.epoch5_daily_audit import verify_single_version
+
+    meta = {"key": "paper/sample.json", "version_id": "v1"}
+    current = {"Key": meta["key"], "VersionId": "v1", "IsLatest": True}
+    page = {"IsTruncated": False, "Versions": [current]}
+    s3 = SimpleNamespace(list_object_versions=lambda **kwargs: page)
+    verify_single_version(s3, meta)
+    if fault == "duplicate":
+        page["Versions"].append(dict(current, VersionId="old", IsLatest=False))
+    elif fault == "deleted":
+        page["DeleteMarkers"] = [{"Key": meta["key"]}]
+    elif fault == "missing":
+        page["Versions"] = []
+    elif fault == "truncated":
+        page["IsTruncated"] = True
+    else:
+        page["Versions"] = [dict(current, VersionId="v2")]
+    with pytest.raises(ValueError):
+        verify_single_version(s3, meta)
+    page = {"IsTruncated": False, "Versions": [current]}
+    verify_single_version(s3, meta)

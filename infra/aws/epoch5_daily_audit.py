@@ -64,13 +64,24 @@ def reconcile(paper):
     money(nav, end["last_equity"], "END_NAV")
 
 
+def verify_single_version(s3, meta):
+    """An immutable receipt must have one current version and no delete markers."""
+    key = meta["key"]
+    page = s3.list_object_versions(Bucket=reader.BUCKET, Prefix=key, MaxKeys=2)
+    check(page.get("IsTruncated") is False, "INCOMPLETE_VERSION_INVENTORY")
+    versions = [v for v in page.get("Versions", []) if v["Key"] == key]
+    check(not any(v["Key"] == key for v in page.get("DeleteMarkers", [])), "RECEIPT_DELETED")
+    check(len(versions) == 1 and versions[0]["IsLatest"] is True
+          and versions[0]["VersionId"] == meta["version_id"], "NON_UNIQUE_OR_CHANGED_RECEIPT")
+
+
 def audit(s3, now):
     slot = now.replace(hour=22, minute=0, second=0, microsecond=0)
     if slot > now:
         slot -= timedelta(days=1)
     due = latest_completed_contract(slot)["session"]
     cal = calendar()
-    sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)[-5:]]
+    sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)[-6:]]
     check(bool(sessions), "NO_DUE_SESSION")
     prior_payload = prior_meta = prior_cont = None
     for day in sessions:
@@ -83,6 +94,8 @@ def audit(s3, now):
         p, pm = reader.read(s3, summary["key"], receipt=True, version=summary["version_id"])
         c, cm = reader.read(s3, reader.PREFIX + "continuity/" + day + ".json", receipt=True,
                             version=summary["continuity_version_id"])
+        verify_single_version(s3, pm)
+        verify_single_version(s3, cm)
         check(p["prior_paper_sha256"] == (prior_meta and prior_meta["sha256"])
               and p["prior_continuity_sha256"] == c["previous_record_sha256"] == (prior_cont and prior_cont["sha256"]),
               "PREDECESSOR_HASH:" + day)
