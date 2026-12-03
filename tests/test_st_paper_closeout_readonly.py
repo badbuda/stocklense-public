@@ -133,3 +133,40 @@ def test_unknown_prod_cron_drifts_are_rejected(monkeypatch):
     svc["events"].describe_rule = altered
     with pytest.raises(RuntimeError, match="WRONG_CRON:PROD:CandidatePaperOnlyRuleName"):
         mod.audit(svc, "2026-11-02")
+
+
+@pytest.mark.parametrize("service,operation", [
+    ("sns", "list_subscriptions_by_topic"),
+    ("s3", "get_bucket_versioning"),
+    ("cloudwatch", "describe_alarms"),
+    ("sts", "get_caller_identity"),
+])
+def test_dependency_outage_blocks_acceptance_before_invocation(service, operation, monkeypatch):
+    services, calls = service_mocks()
+
+    def unavailable(**kwargs):
+        raise TimeoutError(service + " unavailable")
+
+    monkeypatch.setattr(services[service], operation, unavailable)
+    with pytest.raises(TimeoutError, match=service + " unavailable"):
+        mod.audit(services, "2026-11-02")
+    assert calls == []
+
+
+def test_pending_sns_subscription_blocks_acceptance():
+    services, calls = service_mocks()
+    services["sns"].list_subscriptions_by_topic = lambda **kwargs: {
+        "Subscriptions": [{"Protocol": "email", "SubscriptionArn": "PendingConfirmation"}]}
+    with pytest.raises(RuntimeError, match="ST_SNS_EMAIL_UNCONFIRMED"):
+        mod.audit(services, "2026-11-02")
+    assert calls == []
+
+
+def test_stale_signal_blocks_acceptance_before_invocation(monkeypatch):
+    services, calls = service_mocks()
+    stale = {"mode": "SHADOW_ONLY_NO_BROKER_ACTIONS", "latest": {"asof_date": "2026-10-30"},
+             "execution_plan": {"broker_actions_enabled": False}}
+    monkeypatch.setattr(mod, "read_versioned_json", lambda *_: (stale, "v1", "a" * 64))
+    with pytest.raises(RuntimeError, match="ST_SIGNAL_MISMATCH_OR_UNSAFE"):
+        mod.audit(services, "2026-11-02")
+    assert calls == []
