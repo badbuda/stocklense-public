@@ -5,6 +5,7 @@ import json
 import math
 
 from infra.aws import epoch5_portal_reader as reader
+from infra.aws.epoch5_report import observation, write_report
 from market_calendar import calendar, latest_completed_contract
 
 ALARMS = ("stocklens-st-epoch5-paper-errors", "stocklens-st-epoch5-continuity-missing")
@@ -75,20 +76,18 @@ def verify_single_version(s3, meta):
           and versions[0]["VersionId"] == meta["version_id"], "NON_UNIQUE_OR_CHANGED_RECEIPT")
 
 
-def audit(s3, now):
+def audit(s3, now, *, report_folder=None):
+    observations = []
     slot = now.replace(hour=22, minute=0, second=0, microsecond=0)
     if slot > now:
         slot -= timedelta(days=1)
     due = latest_completed_contract(slot)["session"]
     cal = calendar()
-    sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)[-6:]]
+    sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)]
     check(bool(sessions), "NO_DUE_SESSION")
     prior_payload = prior_meta = prior_cont = None
     for day in sessions:
         prev = cal.previous_session(day).date().isoformat()
-        if prior_payload is None and day != reader.FIRST:
-            prior_payload, prior_meta = reader.read(s3, reader.PREFIX + "sessions/" + prev + ".json", receipt=True)
-            _, prior_cont = reader.read(s3, reader.PREFIX + "continuity/" + prev + ".json", receipt=True)
         summary = reader.paper(s3, day)
         check(summary and summary["execution_signal"]["session_date"] == prev, "MISSING_PAIR_OR_PRIOR_SIGNAL:" + day)
         p, pm = reader.read(s3, summary["key"], receipt=True, version=summary["version_id"])
@@ -117,7 +116,11 @@ def audit(s3, now):
         print(day, "MODELED_ACCOUNTING_AND_PREDECESSOR_VERIFIED",
               "QQQ close", row["qqq_close"], "TQQQ close", row["tqqq_close"],
               "modeled NAV", row["equity"])
+        if report_folder is not None:
+            observations.append(observation(p, signal, signal_meta, pm, cm))
         prior_payload, prior_meta, prior_cont = p, pm, cm
+    if report_folder is not None:
+        write_report(observations, report_folder)
     return cal.session_open(sessions[0]).to_pydatetime()
 
 
@@ -137,7 +140,7 @@ if __name__ == "__main__":
     import boto3
     aws = boto3.Session(region_name="eu-central-1")
     now = datetime.now(timezone.utc)
-    window_start = audit(aws.client("s3"), now)
+    window_start = audit(aws.client("s3"), now, report_folder="st-paper-report")
     alarms = aws.client("cloudwatch").describe_alarms(AlarmNames=list(ALARMS))["MetricAlarms"]
     print("Alarm coverage from", window_start, "through", now,
           "continuous OK", alarm_coverage(alarms, window_start, now))
