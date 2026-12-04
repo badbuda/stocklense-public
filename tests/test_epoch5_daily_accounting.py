@@ -81,3 +81,32 @@ def test_version_inventory_rejects_receipt_faults_and_accepts_restored_fixture(f
         verify_single_version(s3, meta)
     page = {"IsTruncated": False, "Versions": [current]}
     verify_single_version(s3, meta)
+
+
+def test_receipt_report_uses_same_first_close_and_excludes_private_metadata(tmp_path):
+    import csv
+    import hashlib
+    import json
+    from infra.aws.epoch5_report import observation, write_report
+
+    receipt = sample()
+    features = dict(close=600., sma50=590., sma200=580., vol20=.2, mom12=.1)
+    signal = {"latest": {"features": features}, "action": "NO_CHANGE",
+              "data_audit": {"feature_window_sha256": "b" * 64}}
+    meta = {"sha256": "a" * 64, "saved_at_utc": "2026-11-24T05:00:00Z",
+            "version_id": "PRIVATE_VERSION"}
+    day, trades = observation(receipt, signal, meta, meta, meta)
+    first = dict(day, session_date="2026-11-24", signal_date="2026-11-23", equity=99000.)
+    second = dict(day, session_date="2026-11-25", signal_date="2026-11-24", equity=99990., qqq_close=612.)
+    write_report([(first, trades), (second, [])], tmp_path)
+    rows = list(csv.DictReader((tmp_path / "sessions.csv").open()))
+    assert float(rows[1]["paper_index"]) == 101
+    assert float(rows[1]["qqq_price_index"]) == 102
+    assert float(rows[1]["daily_pnl_usd"]) == 990
+    assert float(rows[1]["net_pnl_usd"]) == -10
+    for name, digest in json.loads((tmp_path / "manifest.json").read_text()).items():
+        raw = (tmp_path / name).read_bytes()
+        assert b"PRIVATE_VERSION" not in raw
+        assert hashlib.sha256(raw).hexdigest() == digest
+    with pytest.raises(ValueError, match="INVALID_REPORT_SEQUENCE"):
+        write_report([(first, trades), (first, trades)], tmp_path)

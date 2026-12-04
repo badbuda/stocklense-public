@@ -5,6 +5,7 @@
   "runner": "explicit-trigger-or-scheduled",
   "frozen_stocklens8_untouched": true,
   "files": {
+    "infra/aws/epoch5_report.py": "255fa36ac6bad692ed3c91aac7495a7bb851caad",
     "tests/test_epoch5_execution_bridge.py": "1c2f9023e3188c9d87b267c6302bb9feed30caf5",
     "research/epoch5_execution_bridge.py": "cf35b8b0c484c4bd188dd2aac20130c7bdae4cc9",
     "tests/test_epoch5_observed_reconciliation.py": "dbde47257734031f5aa1a9a39464037d59b6f9cf",
@@ -618,9 +619,9 @@
     "infra/aws/epoch5_public_deploy.py": "7071be5337b7d67323f7b6d81198ac784350277f",
     "governance/SL-21-review-and-capital-controls.md": "f40ac04706fb80f7b48bf7cd4ec42736ecbf1948",
     "research/no_change_cost_audit.py": "e08fcad8fa885636d2a1b3c6cfbc39f473db6131",
-    ".github/workflows/epoch5-daily-audit.yml": "95a90b93694bf1ef2083d1b2cb0fbff03f7a7db6",
-    "infra/aws/epoch5_daily_audit.py": "b99458170d06ed36de18637fa665874397cef83c",
-    "tests/test_epoch5_daily_accounting.py": "50259ad99a6bb27babab90a1005dbd403bea2807",
+    ".github/workflows/epoch5-daily-audit.yml": "66d47582d99d73847052dad251df680e773960e1",
+    "infra/aws/epoch5_daily_audit.py": "55e01a8264dc8a36132c8200579ee011e4bce721",
+    "tests/test_epoch5_daily_accounting.py": "fa8bab219c848b5df18fdd2dd6588a7e7c719728",
     "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15"
   }
 }
