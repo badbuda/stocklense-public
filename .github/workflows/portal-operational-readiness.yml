@@ -3,6 +3,9 @@ name: StockLens Published Paper Operational Readiness
 # Check the current public demo book against the due exchange session.
 on:
   workflow_dispatch:
+  # Shadow may finish before the 05:30 UTC ST signal. Keep the first result.
+  schedule:
+    - cron: '17 6 * * 2-6'
   workflow_run:
     workflows: ["StockLens 8.0 Shadow"]
     types: [completed]

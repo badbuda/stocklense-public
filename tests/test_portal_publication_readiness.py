@@ -87,7 +87,16 @@ def test_active_book_checks_two_exchange_sessions_over_thanksgiving():
     ]
     model = {"book": BOOK, "kind": KIND, "first_session": FIRST,
              "broker_orders_authorized": False, "broker_fills_observed": False, "sessions": rows}
+    decision = dict(level=1, target_leverage=1.25, action="NO_CHANGE")
+    data[0]["signal"].update(decision)
+    rows[1]["signal"] = None
+    assert "ACTIVE_SIGNAL_MISSING:" + due in p.assess_active(*data, model, now)["issues"]
+    rows[1]["signal"] = dict(session_date=due, **decision)
     assert p.assess_active(*data, model, now)["ready"]
+    for key, wrong in [("level", True), ("level", 2), ("target_leverage", 2), ("action", "BUY")]:
+        rows[1]["signal"][key] = wrong
+        assert "ACTIVE_SHADOW_MISMATCH:" + key in p.assess_active(*data, model, now)["issues"]
+        rows[1]["signal"][key] = decision[key]
     rows[1]["paper"]["execution_signal"]["session_date"] = due
     assert not p.assess_active(*data, model, now)["ready"]
     rows.pop()
