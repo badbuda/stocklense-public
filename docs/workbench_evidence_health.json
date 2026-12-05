@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-04T11:52:33.981728+00:00",
+  "generated_at_utc": "2026-12-05T04:34:23.831978+00:00",
   "freshness": {
     "max_age_minutes": 180,
     "semantics": "PUBLICATION_AGE_ONLY_NOT_MARKET_DATA_AGE"
   },
   "market_session": {
-    "signal_asof": "2026-12-03",
-    "replay_end": "2026-12-02",
-    "latest_completed_xnys_session": "2026-12-03",
-    "latest_completed_close_utc": "2026-12-03T21:00:00+00:00",
-    "provider_eligible_xnys_session": "2026-12-03",
+    "signal_asof": "2026-12-04",
+    "replay_end": "2026-12-03",
+    "latest_completed_xnys_session": "2026-12-04",
+    "latest_completed_close_utc": "2026-12-04T21:00:00+00:00",
+    "provider_eligible_xnys_session": "2026-12-04",
     "provider_phase": "PROVIDER_DAILY_BAR_ELIGIBLE",
     "daily_bar_safe_after_ny_time": "18:00",
     "status": "LATEST_COMPLETED_SESSION",
@@ -33,7 +33,7 @@
   "market_session_freshness": "CURRENT",
   "self_check": "PASS",
   "bundle_manifest_match": true,
-  "manifest_sha256": "7e50848860f5e6f9fc136bf24ac2d7f6583a09806b08c2f6a56eb2762ed8da72",
+  "manifest_sha256": "05279d643f1a2804401ae5afd16135ddcf5aa4322d944f1216cd444b5353610d",
   "replay_sessions": 252,
   "transition_count": 67,
   "evidence_classes": {

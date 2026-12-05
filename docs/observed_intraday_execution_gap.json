@@ -7,31 +7,13 @@
     "TQQQ"
   ],
   "market_dates": [
-    "2026-11-27",
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
     "2026-12-03"
   ],
-  "sessions": 5,
+  "sessions": 4,
   "samples": [
-    {
-      "date": "2026-11-27",
-      "QQQ": {
-        "minute_0930_open": 645.7219848632812,
-        "minute_0931_open": 644.3200073242188,
-        "minute_0932_open": 643.5700073242188,
-        "sell_0931_minus_0930_bps": -21.711782654563194,
-        "buy_0932_minus_0930_bps": -33.32668841247721
-      },
-      "TQQQ": {
-        "minute_0930_open": 47.73500061035156,
-        "minute_0931_open": 47.45100021362305,
-        "minute_0932_open": 47.275001525878906,
-        "sell_0931_minus_0930_bps": -59.49521170990124,
-        "buy_0932_minus_0930_bps": -96.36515734597117
-      }
-    },
     {
       "date": "2026-11-30",
       "QQQ": {
@@ -101,37 +83,42 @@
       }
     }
   ],
-  "excluded": [],
+  "excluded": [
+    {
+      "date": "2026-12-04",
+      "reason": "CURRENT_OR_FUTURE_SESSION_UNVERIFIED"
+    }
+  ],
   "statistics": {
     "QQQ": {
       "sell_0931_minus_0930_bps": {
-        "count": 5,
-        "mean_bps": 2.901652186884318,
-        "worst_absolute_bps": 21.711782654563194,
-        "min_bps": -21.711782654563194,
+        "count": 4,
+        "mean_bps": 9.055010897246197,
+        "worst_absolute_bps": 19.80628110610727,
+        "min_bps": -3.1755594327953496,
         "max_bps": 19.80628110610727
       },
       "buy_0932_minus_0930_bps": {
-        "count": 5,
-        "mean_bps": 4.5465606139913906,
-        "worst_absolute_bps": 33.32668841247721,
-        "min_bps": -33.32668841247721,
+        "count": 4,
+        "mean_bps": 14.014872870608542,
+        "worst_absolute_bps": 19.95670391343296,
+        "min_bps": 8.012265909773664,
         "max_bps": 19.95670391343296
       }
     },
     "TQQQ": {
       "sell_0931_minus_0930_bps": {
-        "count": 5,
-        "mean_bps": 8.544780987919331,
+        "count": 4,
+        "mean_bps": 25.554779162374473,
         "worst_absolute_bps": 60.0421367771764,
-        "min_bps": -59.49521170990124,
+        "min_bps": -13.6718151916293,
         "max_bps": 60.0421367771764
       },
       "buy_0932_minus_0930_bps": {
-        "count": 5,
-        "mean_bps": 14.857817224274374,
-        "worst_absolute_bps": 96.36515734597117,
-        "min_bps": -96.36515734597117,
+        "count": 4,
+        "mean_bps": 42.66356086683576,
+        "worst_absolute_bps": 63.35150996174876,
+        "min_bps": 22.46051993279874,
         "max_bps": 63.35150996174876
       }
     }

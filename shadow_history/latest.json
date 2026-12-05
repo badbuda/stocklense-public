@@ -1,10 +1,26 @@
 {
   "version": "8.0.2-shadow-completed-session-guard",
-  "generated_at_utc": "2026-12-04T11:52:17.736073+00:00",
+  "generated_at_utc": "2026-12-05T04:34:13.175410+00:00",
   "mode": "SHADOW_ONLY_NO_BROKER_ACTIONS",
   "signal_source": "QQQ_ADJUSTED_DAILY_CLOSE",
   "state_replay": "EXACT_FROM_2009_09_01_WITH_PRESTART_WARMUP",
   "latest": {
+    "asof_date": "2026-12-04",
+    "level": 1,
+    "defense_active": false,
+    "target_leverage": 1.25,
+    "qqq_weight": 0.861875,
+    "tqqq_weight": 0.123125,
+    "invested_fraction": 0.985,
+    "features": {
+      "close": 654.4099731445312,
+      "sma50": 698.297001953125,
+      "sma200": 684.3342218017578,
+      "vol20": 0.43031958304869833,
+      "mom12": 0.05447258584475545
+    }
+  },
+  "previous": {
     "asof_date": "2026-12-03",
     "level": 1,
     "defense_active": false,
@@ -15,25 +31,9 @@
     "features": {
       "close": 672.1599731445312,
       "sma50": 700.0308020019531,
-      "sma200": 684.0692776489258,
+      "sma200": 684.0692803955078,
       "vol20": 0.48137398620009464,
-      "mom12": 0.08572046860997373
-    }
-  },
-  "previous": {
-    "asof_date": "2026-12-02",
-    "level": 1,
-    "defense_active": false,
-    "target_leverage": 1.25,
-    "qqq_weight": 0.861875,
-    "tqqq_weight": 0.123125,
-    "invested_fraction": 0.985,
-    "features": {
-      "close": 666.260009765625,
-      "sma50": 701.4118029785157,
-      "sma200": 683.7271472167969,
-      "vol20": 0.4816226726815271,
-      "mom12": 0.08461278215099233
+      "mom12": 0.08572057564933466
     }
   },
   "action": "NO_CHANGE",
@@ -44,19 +44,19 @@
     "broker_actions_enabled": false
   },
   "data_audit": {
-    "rows": 4761,
+    "rows": 4762,
     "first_date": "2008-01-02",
-    "last_date": "2026-12-03",
-    "last_close": 672.1599731445312,
+    "last_date": "2026-12-04",
+    "last_close": 654.4099731445312,
     "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
-    "raw_rows": 4761,
-    "completed_rows": 4761,
+    "raw_rows": 4762,
+    "completed_rows": 4762,
     "feature_window_sessions": 253,
-    "feature_window_sha256": "a5892d12dd1c8c0d4a198acb7a3c8d8dee603331133121ad9ce8782f8e24851d",
-    "raw_last_date": "2026-12-03",
-    "last_completed_date": "2026-12-03",
+    "feature_window_sha256": "b4f117c501d966ec3c3d3586c9446ef189fe76d1e599d880423c2628bef8f7e8",
+    "raw_last_date": "2026-12-04",
+    "last_completed_date": "2026-12-04",
     "dropped_incomplete_current_session": false,
-    "ny_time_at_validation": "2026-12-04T06:52:17.312600-05:00",
+    "ny_time_at_validation": "2026-12-04T23:34:12.955951-05:00",
     "safe_after_ny_time": "18:00"
   }
 }
