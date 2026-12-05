@@ -124,6 +124,15 @@ def assess_active(data, history, risk, model, now=None):
     if data.get("signal", {}).get("asof_date") != due:
         issues.append("PUBLISHED_SIGNAL_NOT_DUE_SESSION:" + due)
 
+    active = rows.get(due, {}).get("signal") or {}
+    published = data.get("signal") or {}
+    if active.get("session_date") == due and published.get("asof_date") == due:
+        for key in ("level", "target_leverage", "action"):
+            value = active.get(key)
+            if (value is None or isinstance(value, bool) or isinstance(published.get(key), bool)
+                    or value != published.get(key)):
+                issues.append("ACTIVE_SHADOW_MISMATCH:" + key)
+
     # Reuse the common signal, history, risk and Paper publication checks.
     current = {"sessions": len(receipts), "latest": {"session_date": max(receipts, default=None)}}
     report = assess({**data, "paper": current}, history, risk, now)
