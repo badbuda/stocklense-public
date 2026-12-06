@@ -1,0 +1,5 @@
+# Eight matched sessions through December 4, 2026
+
+Run `python -m research.receipt_attribution` from the project root. The [ST export](https://github.com/badbuda/stocklense-public/actions/runs/47474316588/artifacts/15912779263) provides both CSVs. input.json preserves its manifest and the final nine daily records of [Shadow history](https://github.com/badbuda/stocklense-public/blob/7f3718afb59e7052776e003528b2dca0363e5a59/docs/portal-history.json), including the predecessor. Hash checks detect file drift only.
+
+Starting from USD 100,000, the two-order research replay ends at 102,541.79493. Switching to Paper rebalancing at the same daily opens yields eight orders and adds 72.84891. Using ten modeled fills instead, still marked at research closes, adds 409.97404. Changing marks adds 18.31430 to reach 103,042.93219. The decomposition depends on ordering. The execution residual includes path-dependent quantities, data conventions and costs. It cannot establish superior fills or distinguish auction effects without independent minute data. All targets were 1.25. No broker, tax, corporate action or out-of-sample claim.
