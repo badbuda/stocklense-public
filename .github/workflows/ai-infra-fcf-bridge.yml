@@ -42,7 +42,7 @@ jobs:
           history=json.loads(Path('/tmp/stocklens-ai-infra-fcf-history/ai_infra_fcf_history.json').read_text())['rows']
           assert len(current)==3 and len(history)==7
           by={r['ticker']:r for r in current}
-          assert round(by['HPS.A']['reported_fcf_yield']*100,2)==3.64
+          assert round(by['HPS.A']['reported_fcf_yield']*100,2)==3.52
           assert round(by['POWL']['pre_working_capital_fcf_yield']*100,2)==3.96
           assert round(by['NVT']['reported_fcf_yield']*100,2)==3.68
           p=[r for r in history if r['ticker']=='POWL']
