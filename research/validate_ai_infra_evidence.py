@@ -8,6 +8,7 @@ REGISTER = ROOT / "research/reports/supply_chain_evidence_register_20261207.json
 MATRIX = ROOT / "research/reports/AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json"
 HPS_PANEL = ROOT / "research/data/hpsa_quarterly_panel_2024q4_2026q3.json"
 HPS_12Q_PANEL = ROOT / "research/data/hpsa_quarterly_panel_2023q4_2026q3.json"
+HPS_12Q_PANEL = ROOT / "research/data/hpsa_quarterly_panel_2023q4_2026q3.json"
 HPS_12Q_ANALYZER = ROOT / "research/analyze_hpsa_quarterly_panel.py"
 REPORT = ROOT / "research/reports/SUPPLY_CHAIN_BOTTLENECK_MAP_20261207.md"
 
@@ -146,10 +147,56 @@ def validate_hps_12q_panel(data: dict, hps8: dict) -> None:
             "missing HPS 12Q tests")
 
 
+def validate_hps_12q_panel(data: dict, hps8: dict) -> None:
+    series = data.get("series", [])
+    expected = [
+        "2023-Q4", "2024-Q1", "2024-Q2", "2024-Q3",
+        "2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3",
+        "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3",
+    ]
+    require([x.get("period") for x in series] == expected, "HPS 12-quarter sequence mismatch")
+    require(data.get("methodology", {}).get("period_basis") ==
+            "12 consecutive reported quarters, 2023-Q4 through 2026-Q3",
+            "HPS 12-quarter period basis missing")
+    require({x.get("id") for x in data.get("sources", [])} == {"HPS_Q3_2025", "HPS_Q3_2026"},
+            "HPS 12-quarter source set mismatch")
+    for row in series:
+        require(row.get("source_id") in {"HPS_Q3_2025", "HPS_Q3_2026"},
+                f"unknown source for {row.get('period')}")
+        require(row.get("sales", 0) > 0 and row.get("adjusted_ebitda", 0) > 0,
+                f"invalid HPS 12Q operating values in {row.get('period')}")
+        expected_margin = round(row["adjusted_ebitda"] / row["sales"] * 100, 1)
+        require(abs(expected_margin - round(row["adjusted_ebitda_margin_pct"], 1)) <= 0.1,
+                f"HPS 12Q adjusted EBITDA margin mismatch in {row.get('period')}")
+    overlap = {x["period"]: x for x in series if x.get("cross_check_source_id") == "HPS_Q3_2026"}
+    old = {x["period"]: x for x in hps8.get("series", [])}
+    require(set(overlap) == {"2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3"},
+            "HPS cross-report overlap missing")
+    for period, row in overlap.items():
+        other = old.get(period)
+        require(other is not None, f"missing 8Q comparison for {period}")
+        for field in ("sales", "operating_income", "ebitda", "adjusted_ebitda", "net_earnings",
+                      "total_assets", "noncurrent_liabilities", "total_liabilities", "equity",
+                      "net_operating_cash", "operating_cash_flow", "basic_eps", "adjusted_eps",
+                      "dividends", "usd_cad", "book_value_per_share"):
+            require(abs(row[field] - other[field]) <= 0.001,
+                    f"HPS overlap mismatch {period}:{field}")
+    fx = next(x for x in series if x["period"] == "2025-Q3")
+    require(fx.get("usd_cad") == 1.376 and fx.get("fx_source_id") == "HPS_Q3_2026",
+            "HPS Q3 2025 FX discrepancy not reconciled")
+    require(len(data.get("source_discrepancies", [])) == 1,
+            "HPS FX source discrepancy must remain auditable")
+    require((ROOT / "research/analyze_hpsa_quarterly_panel.py").is_file(),
+            "missing HPS 12Q analyzer")
+    require((ROOT / "tests/test_hpsa_quarterly_panel.py").is_file(),
+            "missing HPS 12Q tests")
+
+
 def main() -> None:
     register = load(REGISTER)
     matrix = load(MATRIX)
     hps = load(HPS_PANEL)
+    hps12 = load(HPS_12Q_PANEL)
     hps12 = load(HPS_12Q_PANEL)
     require(REPORT.is_file(), "missing supply-chain bottleneck report")
     report_text = REPORT.read_text(encoding="utf-8")
@@ -160,6 +207,7 @@ def main() -> None:
     validate_register(register)
     validate_matrix(matrix)
     validate_hps_panel(hps)
+    validate_hps_12q_panel(hps12, hps)
     validate_hps_12q_panel(hps12, hps)
     print(
         "AI_INFRA_EVIDENCE_VALIDATION_PASS "
