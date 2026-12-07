@@ -4,11 +4,15 @@ on:
     paths:
       - "research/overnight_session_timing_study.py"
       - "tests/test_sl62_overnight_session_timing.py"
+      - "research/sparse_overnight_transition_sleeve.py"
+      - "tests/test_sparse_overnight_transition_sleeve.py"
+      - "research/reports/SL62_sparse_overnight_transition_20261207.md"
       - ".github/workflows/sl62-overnight-research.yml"
       - "research/frozen_sources/observed_qqq_tqqq_ml_20100211_20261009.json"
   push:
     branches:
       - "research/sl-62-overnight-intraday-v1"
+      - "research/sl-62-sparse-overnight-transition-dec07"
   workflow_dispatch:
 
 permissions:
@@ -27,9 +31,13 @@ jobs:
         run: python -m pip install pandas==2.3.3
       - name: Test frozen path parity, timestamp causality and modeled costs
         run: python -m unittest discover -s tests -p "test_sl62_overnight_session_timing.py" -v
-      - name: Reproduce research comparison from immutable price snapshot
+      - name: Reproduce original overnight and intraday comparison
         run: python -m research.overnight_session_timing_study
-      - name: Save JSON and Markdown for review, never deploy
+      - name: Test sparse transition overlay, baseline parity and matched placebo design
+        run: python -m unittest discover -s tests -p "test_sparse_overnight_transition_sleeve.py" -v
+      - name: Reproduce sparse transition sleeve and 1,000 matched placebos
+        run: python -m research.sparse_overnight_transition_sleeve
+      - name: Save original SL-62 research outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -38,4 +46,14 @@ jobs:
             research/results/SL-62-overnight-intraday.json
             research/reports/SL-62-overnight-intraday.md
           if-no-files-found: warn
+          retention-days: 30
+      - name: Save sparse transition sleeve outputs for review, never deploy
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SL-62-sparse-overnight-transition
+          path: |
+            research/results/SL-62-sparse-overnight-transition.json
+            research/reports/SL62_sparse_overnight_transition_20261207.md
+          if-no-files-found: error
           retention-days: 30
