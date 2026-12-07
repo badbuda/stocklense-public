@@ -75,6 +75,8 @@ def parse_google_trends_csv(
         raise ValueError("this parser accepts Google Trends UI CSV exports only")
     if metadata["scale_method"] != "ui_0_100":
         raise ValueError("UI CSV parser requires scale_method='ui_0_100'")
+    if not metadata["timeframe"].casefold().startswith("weekly"):
+        raise ValueError("initial feature pipeline is weekly; use a separate frequency-specific config for daily/monthly data")
 
     raw_bytes = csv_text if isinstance(csv_text, bytes) else csv_text.encode("utf-8")
     decoded_text = raw_bytes.decode("utf-8-sig")
@@ -149,6 +151,8 @@ def records_available_asof(
         if isinstance(decision_time, str)
         else decision_time.astimezone(timezone.utc)
     )
+    if not isinstance(decision_time, str) and decision_time.tzinfo is None:
+        raise ValueError("decision_time must include a timezone")
     return [
         dict(record)
         for record in records
@@ -217,8 +221,9 @@ def compute_attention_features(
                     "is_historical_backfill": record.get("is_historical_backfill", False),
                     "history_count": len(history),
                     "rolling_zscore_prior_only": zscore,
-                    "momentum_4w_index_points": momentum,
-                    "acceleration_4w_index_points": acceleration,
+                    "momentum_lag_index_points": momentum,
+                    "acceleration_lag_index_points": acceleration,
+                    "momentum_lag_periods": momentum_lag,
                     "attention_spike": bool(
                         zscore is not None
                         and momentum is not None
