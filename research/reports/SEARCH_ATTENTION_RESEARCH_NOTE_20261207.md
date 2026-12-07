@@ -43,6 +43,17 @@ Google publishes the public dataset bigquery-public-data.google_trends with US t
 
 **Decision:** best immediate source for discovering emerging terms and geographic breadth. Use the supplied SQL with a constant refresh_date partition filter. It cannot replace a full arbitrary-term time series.
 
+### 4. Cross-engine validation — Microsoft Ads, Google Ads and Similarweb
+
+Google Trends remains the primary behavioral-attention source, but a second search provider can help determine whether a spike is broad-based or specific to Google's audience.
+
+- **Microsoft Advertising Keyword Planner / Ad Insight API:** returns keyword ideas and historical monthly search counts by location/network. The UI's headline statistic is usually a 12-month average; the API can return monthly search counts. This is useful as a lower-frequency cross-check, not as a daily signal. [Microsoft API guide](https://learn.microsoft.com/en-us/advertising/guides/keyword-ideas-traffic-estimates?view=bingads-13) and [Keyword Planner statistics](https://help.ads.microsoft.com/apex/index/3/en-gb/56696).
+- **Google Ads API historical metrics:** provides average monthly searches and monthly search volumes for up to four years, subject to Google Ads account/developer-token access and the API's planning semantics. This is a second Google data product, not independent search-engine confirmation. [Google Ads API](https://developers.google.com/google-ads/api/docs/keyword-planning/generate-historical-metrics).
+- **Bing Webmaster Tools:** reports query impressions and clicks for sites the account owns, with up to six months of history. It is not a global search-volume feed and should only be used if StockLens or a related owned site has relevant organic search traffic. [Bing Search Performance](https://www.bing.com/webmasters/help/search-performance-c680da36).
+- **Similarweb Search Intelligence API:** offers keyword search-volume, click and intent metrics, including latest-month/28-day views. It is a paid provider; defer it until the free Google Trends/BigQuery layer demonstrates incremental value. [Similarweb API data](https://docs.similarweb.com/api-v5/guides/available-data).
+
+**Decision:** keep Google Trends + BigQuery as the first experiment. Add Microsoft monthly search counts only as a cross-provider robustness check; do not pay for Similarweb until the first model clears out-of-sample tests.
+
 ### 4. What not to build on
 
 The well-known pytrends library is archived and the unofficial UI endpoints are rate-limited/undocumented. Do not make an institutional research pipeline depend on reverse-engineered endpoints. Google Trends' own FAQ also warns that autocomplete is algorithmically filtered and is not a reliable substitute for search-volume measurement.
