@@ -54,7 +54,7 @@ Google Trends remains the primary behavioral-attention source, but a second sear
 
 **Decision:** keep Google Trends + BigQuery as the first experiment. Add Microsoft monthly search counts only as a cross-provider robustness check; do not pay for Similarweb until the first model clears out-of-sample tests.
 
-### 4. What not to build on
+### 5. What not to build on
 
 The well-known pytrends library is archived and the unofficial UI endpoints are rate-limited/undocumented. Do not make an institutional research pipeline depend on reverse-engineered endpoints. Google Trends' own FAQ also warns that autocomplete is algorithmically filtered and is not a reliable substitute for search-volume measurement.
 
