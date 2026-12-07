@@ -6,10 +6,22 @@ import json
 from pathlib import Path
 
 
+def capital_expenditures_total(company: dict) -> float:
+    ppe = company.get("property_plant_equipment_capex_m")
+    intangible = company.get("intangible_asset_capex_m")
+    if ppe is None and intangible is None:
+        return company["capital_expenditures_m"]
+    total = float(ppe or 0.0) + float(intangible or 0.0)
+    if abs(total - company["capital_expenditures_m"]) > 1e-6:
+        raise ValueError("capital_expenditures_m does not equal PP&E plus intangible capex")
+    return total
+
+
 def calculate_period(period: dict) -> dict:
-    reported = period["net_cash_from_operations_m"] - period["capital_expenditures_m"] + period.get("proceeds_from_asset_sales_m", 0.0)
+    capex = capital_expenditures_total(period)
+    reported = period["net_cash_from_operations_m"] - capex + period.get("proceeds_from_asset_sales_m", 0.0)
     pre_wc_cfo = period["net_cash_from_operations_m"] - period["net_change_in_operating_working_capital_m"]
-    pre_wc = pre_wc_cfo - period["capital_expenditures_m"] + period.get("proceeds_from_asset_sales_m", 0.0)
+    pre_wc = pre_wc_cfo - capex + period.get("proceeds_from_asset_sales_m", 0.0)
     return {**period, "reported_fcf_m": reported, "pre_working_capital_cfo_m": pre_wc_cfo, "pre_working_capital_fcf_m": pre_wc}
 
 
