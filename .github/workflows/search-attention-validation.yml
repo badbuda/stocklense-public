@@ -1,0 +1,37 @@
+name: Search attention research validation
+
+on:
+  pull_request:
+    paths:
+      - "research/search_attention/**"
+      - "research/data/search_attention_term_registry_20261207.json"
+      - "research/reports/SEARCH_ATTENTION_RESEARCH_NOTE_20261207.md"
+      - "tests/test_search_attention_features.py"
+      - ".github/workflows/search-attention-validation.yml"
+  push:
+    branches:
+      - "research/search-attention-google-trends-dec07"
+    paths:
+      - "research/search_attention/**"
+      - "research/data/search_attention_term_registry_20261207.json"
+      - "research/reports/SEARCH_ATTENTION_RESEARCH_NOTE_20261207.md"
+      - "tests/test_search_attention_features.py"
+      - ".github/workflows/search-attention-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile search-attention research module
+        run: python -m compileall -q research/search_attention
+      - name: Run search-attention regression tests
+        run: python -m unittest tests.test_search_attention_features -v
