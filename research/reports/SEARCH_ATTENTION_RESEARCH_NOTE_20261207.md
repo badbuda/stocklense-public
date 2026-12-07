@@ -90,7 +90,7 @@ Company names should use Google Trends Topics where available, while exact searc
 - Research note and query registry added.
 - CSV ingestion parser and prior-only feature builder added.
 - Availability-time guard prevents a historical backfill from being treated as if it was known in the past.
-- Unit tests cover anchor enforcement, censored values, no-lookahead features, as-of availability and breadth/coverage.
+- Seven unit tests cover anchor enforcement, censored values, raw-byte archival/hash integrity, weekly-frequency enforcement, no-lookahead features, as-of availability and breadth/coverage.
 - BigQuery SQL starter queries added for US top-rising and top terms.
 - No live Google Trends data has been ingested yet, because official API access is restricted and this environment has no authenticated BigQuery project. The pipeline is ready for CSV exports and for future API/BigQuery credentials.
 - No StockLens 8.0 changes, AWS deployment, Paper ledger changes or live trading.
