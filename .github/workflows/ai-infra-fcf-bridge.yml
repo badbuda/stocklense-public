@@ -1,0 +1,43 @@
+name: AI infrastructure FCF bridge validation
+
+on:
+  pull_request:
+    paths:
+      - "data/ai_infra_fcf_snapshot_20261207.json"
+      - "research/fcf/ai_infra_fcf_bridge.py"
+      - "research/fcf/AI_INFRA_FCF_BRIDGE_20261207.md"
+      - "tests/test_ai_infra_fcf_bridge.py"
+      - ".github/workflows/ai-infra-fcf-bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_ai_infra_fcf_bridge.py" -v
+      - name: Rebuild FCF bridge
+        run: |
+          python research/fcf/ai_infra_fcf_bridge.py \
+            --snapshot data/ai_infra_fcf_snapshot_20261207.json \
+            --output-dir /tmp/stocklens-ai-infra-fcf
+      - name: Verify rows and key calculations
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('/tmp/stocklens-ai-infra-fcf/ai_infra_fcf_bridge.json')
+          rows = json.loads(p.read_text())['rows']
+          assert len(rows) == 3
+          by = {r['ticker']: r for r in rows}
+          assert round(by['HPS.A']['reported_fcf_yield'] * 100, 2) == 3.64
+          assert round(by['POWL']['pre_working_capital_fcf_yield'] * 100, 2) == 3.96
+          assert round(by['NVT']['reported_fcf_yield'] * 100, 2) == 3.68
+          print('PASS: 3 issuers; reported and pre-WC FCF bridges validated')
+          PY
