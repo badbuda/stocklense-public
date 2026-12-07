@@ -55,7 +55,8 @@
       "book_value_per_share": 19.54,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 19.8
     },
     {
       "period": "2024-Q1",
@@ -78,7 +79,8 @@
       "book_value_per_share": 20.02,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 16.2
     },
     {
       "period": "2024-Q2",
@@ -101,7 +103,8 @@
       "book_value_per_share": 22.09,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 16.5
     },
     {
       "period": "2024-Q3",
@@ -124,7 +127,8 @@
       "book_value_per_share": 22.78,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 17.9
     },
     {
       "period": "2024-Q4",
@@ -147,7 +151,8 @@
       "book_value_per_share": 25.87,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": "HAMMOND_Q3_2026"
+      "cross_check_source_id": "HAMMOND_Q3_2026",
+      "adjusted_ebitda_margin_pct": 15.6
     },
     {
       "period": "2025-Q1",
@@ -170,7 +175,8 @@
       "book_value_per_share": 27.62,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": "HAMMOND_Q3_2026"
+      "cross_check_source_id": "HAMMOND_Q3_2026",
+      "adjusted_ebitda_margin_pct": 15.4
     },
     {
       "period": "2025-Q2",
@@ -193,7 +199,8 @@
       "book_value_per_share": 27.42,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": "HAMMOND_Q3_2026"
+      "cross_check_source_id": "HAMMOND_Q3_2026",
+      "adjusted_ebitda_margin_pct": 14.9
     },
     {
       "period": "2025-Q3",
@@ -218,7 +225,8 @@
       "source_publication_date": "2025-10-23",
       "cross_check_source_id": "HAMMOND_Q3_2026",
       "fx_source_id": "HAMMOND_Q3_2026",
-      "fx_note": "Q3 2025 report's selected-quarter table shows 1.400, but its contemporaneous MD&A narrative states 1.376 for the quarter; the Q3 2026 report also carries 1.376. Use 1.376 and retain this source discrepancy."
+      "fx_note": "Q3 2025 report's selected-quarter table shows 1.400, but its contemporaneous MD&A narrative states 1.376 for the quarter; the Q3 2026 report also carries 1.376. Use 1.376 and retain this source discrepancy.",
+      "adjusted_ebitda_margin_pct": 13.9
     },
     {
       "period": "2025-Q4",
@@ -241,7 +249,8 @@
       "book_value_per_share": 29.57,
       "source_id": "HAMMOND_Q3_2026",
       "source_publication_date": "2026-10-29",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 15.2
     },
     {
       "period": "2026-Q1",
@@ -264,7 +273,8 @@
       "book_value_per_share": 31.15,
       "source_id": "HAMMOND_Q3_2026",
       "source_publication_date": "2026-10-29",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 15.5
     },
     {
       "period": "2026-Q2",
@@ -287,7 +297,8 @@
       "book_value_per_share": 32.39,
       "source_id": "HAMMOND_Q3_2026",
       "source_publication_date": "2026-10-29",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 16.4
     },
     {
       "period": "2026-Q3",
@@ -310,7 +321,8 @@
       "book_value_per_share": 34.38,
       "source_id": "HAMMOND_Q3_2026",
       "source_publication_date": "2026-10-29",
-      "cross_check_source_id": null
+      "cross_check_source_id": null,
+      "adjusted_ebitda_margin_pct": 18.8
     }
   ],
   "source_discrepancies": [
@@ -322,5 +334,13 @@
       "subsequent_q3_2026_table_value": 1.376,
       "resolution": "Use 1.376, consistent with the Q3 2025 MD&A narrative and the Q3 2026 quarterly table; retain the discrepancy as an audit note."
     }
-  ]
+  ],
+  "derived": {
+    "adjusted_ebitda_margin_pct": {
+      "formula": "adjusted_ebitda / sales * 100",
+      "classification": "derived from reported quarterly adjusted EBITDA and sales",
+      "unit": "percent",
+      "rounding": "one decimal place"
+    }
+  }
 }
