@@ -214,7 +214,7 @@ The Q3 10-Q shows why this remains a speculative watchlist item:
 
 At around USD 2.0B market cap, the trailing price/sales multiple was approximately 54x. The cash balance was largely supported by equity issuance. The technology could be strategically relevant, but revenue scale, customer wins, profitability and dilution must improve before the equity thesis is investable.
 
-Sources: [Q3 2026 10-Q](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm), [Q3 earnings release](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991_10272026.htm).
+Sources: [Q3 2026 10-Q](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm), [Q3 earnings release](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991_navitassemicond.htm).
 
 ### 6. Bel Fuse (BELFB) — small/mid-cap data infrastructure adjacency
 
