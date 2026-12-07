@@ -166,6 +166,26 @@ At an approximate USD 6.16B market cap and 22.9x forward earnings / 5.3x sales, 
 
 Sources: [FY2026 10-K](https://powellindustriesinc.gcs-web.com/static-files/cc233bb6-498d-49b5-a312-590b25fdf468), [valuation snapshot](https://finance.yahoo.com/quote/POWL/key-statistics/).
 
+### 2. Hammond Power Solutions (HPS.A) — strongest new smaller-cap transformer lead
+
+Hammond Power Solutions is the most interesting new addition in this batch because management directly links its transformer backlog and US shipments to data-center projects:
+
+- Q3 Power Magnetics sales were CAD 355.5M, up 66.1% year over year; US/Mexico Power Magnetics sales were CAD 288.7M, up 87.9%. Management explicitly attributed US growth to increased data-center shipments.
+- Power Magnetics backlog was 61.1% above Q3 2025, primarily due to large project orders driven by data-center activity.
+- Backlog fell 3.8% sequentially as shipments (excluding AEG) rose 12%. This is not necessarily demand deterioration: the company says higher throughput converted orders into revenue faster.
+- The backlog tenor is relatively short: typically 6-8 weeks for standard/configured products, six months for custom products and a weighted average of about 2-3 quarters.
+- Power Magnetics gross margin was 34.3%, up 460 bps year over year. Group Q3 adjusted EBITDA was CAD 84M and cash generated from operations CAD 76M.
+- Consolidated sales growth of 104.4% includes the first full quarter of AEG, acquired for CAD 323.1M cash. AEG's Integrated Electrical Solutions segment added CAD 90.8M of Q3 sales, with some data-center shipments but no separate AI revenue disclosure.
+- At September 26, gross borrowings were CAD 496.9M and net debt excluding capital leases CAD 352.9M. A new Fort Worth factory represents an approximately CAD 50M investment.
+
+At an approximate CAD 2.18B market cap, 16.4x forward earnings and 1.77x sales, HPS.A is a smaller-cap candidate with direct transformer exposure. But it has already rerated dramatically: the five-year share-price gain was about 1,589% to the December 4 snapshot. The current valuation is not a distressed entry, and the AEG acquisition adds leverage.
+
+**Why it matters:** unlike a generic electrification theme, the company explicitly says its power-magnetics backlog grew because of data-center project orders and its US transformer shipments increased due to data-center demand. This is a stronger disclosure link than several other adjacent suppliers.
+
+**What we still do not know:** the absolute data-center share of backlog, the data-center revenue contribution within Power Magnetics, project/customer concentration and the rate at which short-tenor backlog converts. The next step is to obtain those splits and monitor whether backlog growth remains positive after accelerated shipments.
+
+Sources: [Q3 2026 report](https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf), [valuation snapshot](https://stockanalysis.com/quote/tsx/HPS.A/statistics/).
+
 ### 2. Modine (MOD) — direct cooling growth, but cash conversion is the warning
 
 Modine's Q2 FY2027 Data Centers segment generated USD 439.7M revenue, up 95% year over year, with segment operating income of USD 61.2M, up 70%. The company described record orders and backlog and said it had entered long-term supplier agreements to secure critical components.
@@ -341,6 +361,7 @@ To prevent a compelling industry narrative from becoming an opaque stock ranking
 |---|---|---|---|---|
 | AOI | Direct data-center segment | Explicit minimum purchases + conditional 1.6T LTA | Weak/negative | Capacity funding, working capital, customer concentration and dilution |
 | Powell | Data-center awards, not separate revenue | USD 2.7B group backlog; >USD 900M DC awards | Strong | Exact data-center backlog share and delivery capacity |
+| Hammond Power Solutions | US transformer shipments directly linked to data-center demand | Power Magnetics backlog +61.1% YoY due to data-center projects | Strong Q3 operating cash | Absolute DC backlog/revenue split, AEG debt and short backlog tenor |
 | Modine | Direct Data Centers segment | Record, amount not disclosed | Negative | Gross-margin compression and negative FCF |
 | nVent | Platform deployments and content/MW estimate | USD 2.6B group backlog | Strong | Maverick integration, acquisition debt and actual AI revenue split |
 | Infineon | Explicit EUR 1.7B AI-power revenue | >EUR 10B agreements/reservations, including negotiations | Strong | Separate firm agreements from negotiations; scale/valuation |
@@ -355,7 +376,7 @@ This is deliberately **not** a composite score and not a buy list. Missing discl
 
 ### What this changes
 
-- **Powell and nVent** currently have the strongest combination of business quality and cash generation in the physical-infrastructure group, but neither is a small-cap hidden discovery.
+- **Hammond Power Solutions** is the strongest new smaller-cap transformer lead: management directly links backlog growth and US shipments to data-center projects. Its short 2-3 quarter weighted backlog tenor, AEG acquisition debt and prior share-price rerating need to be monitored. **Powell and nVent** have strong business quality and cash generation but are larger.
 - **Modine** has the cleanest reported data-center revenue growth, but margin and cash-flow trends currently argue against a premature positive ranking.
 - **AOI** has the most explicit near-term customer purchase minimums relative to its current data-center revenue, but also the highest funding and execution risk.
 - **Infineon** has the strongest disclosed AI-power revenue scale, but it is already a large diversified semiconductor company.
