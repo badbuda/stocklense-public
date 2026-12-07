@@ -1,60 +1,114 @@
 {
-  "schema_version":1,
-  "as_of":"2026-12-07",
-  "purpose":"Point-in-time FCF bridge for HPS.A, POWL and NVT. Research-only; one-period bridge, not a forecast or recommendation.",
-  "methodology":{
-    "reported_fcf":"net_cash_from_operations - capital_expenditures + proceeds_from_asset_sales",
-    "pre_working_capital_fcf":"reported_fcf - net_change_in_operating_working_capital",
-    "sign_convention":"Positive working_capital_change is a source of cash; negative is a use of cash.",
-    "annualization":"Nine-month periods are multiplied by 12/9 for rough comparison; not a forecast and not seasonally adjusted.",
-    "share_based_compensation":"Displayed separately, not subtracted again from FCF. Equity-settled awards are reflected through diluted shares; liability-classified awards are tracked as cash obligations. Do not double-count them against CFO/working-capital changes without an award-settlement reconciliation."
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "purpose": "Point-in-time FCF bridge for HPS.A, POWL and NVT. Research-only; one-period bridge, not a forecast or recommendation.",
+  "methodology": {
+    "reported_fcf": "net_cash_from_operations - capital_expenditures + proceeds_from_asset_sales",
+    "pre_working_capital_fcf": "reported_fcf - net_change_in_operating_working_capital",
+    "sign_convention": "Positive working_capital_change is a source of cash; negative is a use of cash.",
+    "annualization": "Nine-month periods are multiplied by 12/9 for rough comparison; not a forecast and not seasonally adjusted.",
+    "share_based_compensation": "Displayed separately, not subtracted again from FCF. Equity-settled awards are reflected through diluted shares; liability-classified awards are tracked as cash obligations. Do not double-count them against CFO/working-capital changes without an award-settlement reconciliation."
   },
-  "companies":[
+  "companies": [
     {
-      "ticker":"HPS.A","company":"Hammond Power Solutions","currency":"CAD","reporting_period_end":"2026-09-26","period_months":9,
-      "net_cash_from_operations_m":81.040,"net_change_in_operating_working_capital_m":-45.547,"capital_expenditures_m":21.533,"proceeds_from_asset_sales_m":0.0,
-      "market_cap_m":2180.0,"market_cap_snapshot":"2026-12-07 10:36 ET","diluted_shares_m":11.90,
-      "gross_debt_m":496.859,"cash_m":133.963,"reported_net_debt_m":352.917,"interest_expense_9m_m":11.557,"interest_paid_9m_m":9.759,
-      "share_based_compensation_9m_m":26.550,"share_based_compensation_classification":"liability_classified","cash_settled_award_liabilities_m":35.792,"award_units_outstanding_m":0.143203,
-      "evidence_notes":[
-        "9M CFO CAD 81.040M, working-capital use CAD 45.547M, capex CAD 21.533M, reported FCF CAD 59.507M.",
+      "ticker": "HPS.A",
+      "company": "Hammond Power Solutions",
+      "currency": "CAD",
+      "reporting_period_end": "2026-09-26",
+      "period_months": 9,
+      "net_cash_from_operations_m": 81.04,
+      "net_change_in_operating_working_capital_m": -45.547,
+      "capital_expenditures_m": 23.454,
+      "proceeds_from_asset_sales_m": 0,
+      "market_cap_m": 2180,
+      "market_cap_snapshot": "2026-12-07 10:36 ET",
+      "diluted_shares_m": 11.9,
+      "gross_debt_m": 496.859,
+      "cash_m": 133.963,
+      "reported_net_debt_m": 352.917,
+      "interest_expense_9m_m": 11.557,
+      "interest_paid_9m_m": 9.759,
+      "share_based_compensation_9m_m": 26.55,
+      "share_based_compensation_classification": "liability_classified",
+      "cash_settled_award_liabilities_m": 35.792,
+      "award_units_outstanding_m": 0.143203,
+      "evidence_notes": [
+        "9M CFO CAD 81.040M, working-capital use CAD 45.547M, PP&E capex CAD 21.533M plus intangible-asset capex CAD 1.921M (total CAD 23.454M), reported FCF CAD 57.586M.",
         "Share-based compensation CAD 26.550M: DSU expense CAD 18.662M and PSU/RSU expense CAD 7.888M; related liabilities CAD 27.707M and CAD 8.085M respectively. Liability-classified cash obligations, not ordinary equity dilution.",
         "Reported net debt excluding capital leases CAD 352.917M. Gross borrowings CAD 496.859M and cash CAD 133.963M.",
         "AEG closed 2026-06-29; 9M results include the first full quarter of AEG, not a full year."
       ],
-      "valuation_source":"https://stockanalysis.com/quote/tsx/HPS.A/statistics/",
-      "filing_sources":["https://asia.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf"]
+      "valuation_source": "https://stockanalysis.com/quote/tsx/HPS.A/statistics/",
+      "filing_sources": [
+        "https://asia.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf"
+      ],
+      "property_plant_equipment_capex_m": 21.533,
+      "intangible_asset_capex_m": 1.921
     },
     {
-      "ticker":"POWL","company":"Powell Industries","currency":"USD","reporting_period_end":"2026-09-30","period_months":12,
-      "net_cash_from_operations_m":433.690,"net_change_in_operating_working_capital_m":184.898,"capital_expenditures_m":18.461,"proceeds_from_asset_sales_m":0.017,
-      "market_cap_m":5810.0,"market_cap_snapshot":"2026-12-07 09:37 ET","diluted_shares_m":36.581,"basic_weighted_average_shares_m":36.405,
-      "cash_m":860.825,"us_revolver_borrowings_m":0.0,"share_based_compensation_12m_m":6.790,"share_based_compensation_classification":"equity_settled",
-      "evidence_notes":[
+      "ticker": "POWL",
+      "company": "Powell Industries",
+      "currency": "USD",
+      "reporting_period_end": "2026-09-30",
+      "period_months": 12,
+      "net_cash_from_operations_m": 433.69,
+      "net_change_in_operating_working_capital_m": 184.898,
+      "capital_expenditures_m": 18.461,
+      "proceeds_from_asset_sales_m": 0.017,
+      "market_cap_m": 5810,
+      "market_cap_snapshot": "2026-12-07 09:37 ET",
+      "diluted_shares_m": 36.581,
+      "basic_weighted_average_shares_m": 36.405,
+      "cash_m": 860.825,
+      "us_revolver_borrowings_m": 0,
+      "share_based_compensation_12m_m": 6.79,
+      "share_based_compensation_classification": "equity_settled",
+      "evidence_notes": [
         "FY2026 audited CFO USD 433.690M, capex USD 18.461M, PPE sale proceeds USD 0.017M, reported FCF USD 415.246M.",
         "Working-capital changes contributed USD 184.898M to CFO, including USD 284.199M from contract assets/liabilities, partly offset by receivables, inventory and other uses.",
         "FY2026 diluted weighted-average shares 36.581M versus basic 36.405M; SBC USD 6.790M. Use diluted shares; do not deduct the same equity compensation again from FCF.",
         "Cash and short-term investments USD 860.825M. No amounts borrowed under the US revolver at 2026-09-30."
       ],
-      "valuation_source":"https://stockanalysis.com/stocks/powl/statistics/",
-      "filing_sources":["https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm"]
+      "valuation_source": "https://stockanalysis.com/stocks/powl/statistics/",
+      "filing_sources": [
+        "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm"
+      ]
     },
     {
-      "ticker":"NVT","company":"nVent Electric","currency":"USD","reporting_period_end":"2026-09-30","period_months":9,
-      "net_cash_from_operations_m":581.9,"net_change_in_operating_working_capital_m":-185.5,"capital_expenditures_m":94.6,"proceeds_from_asset_sales_m":1.7,
-      "market_cap_m":17730.0,"market_cap_snapshot":"2026-12-07 11:10 ET","diluted_shares_m":164.0,"basic_weighted_average_shares_m":161.7,
-      "gross_debt_pre_acquisition_m":2196.6,"cash_pre_acquisition_m":1121.8,"net_debt_pre_acquisition_m":1074.8,"interest_expense_9m_m":55.9,
-      "share_based_compensation_9m_m":30.9,"share_based_compensation_classification":"equity_settled",
-      "post_period_acquisition_cash_consideration_m":1750.0,"post_period_new_indebtedness_m":1650.0,"post_period_contingent_cash_consideration_max_m":550.0,
-      "evidence_notes":[
+      "ticker": "NVT",
+      "company": "nVent Electric",
+      "currency": "USD",
+      "reporting_period_end": "2026-09-30",
+      "period_months": 9,
+      "net_cash_from_operations_m": 581.9,
+      "net_change_in_operating_working_capital_m": -185.5,
+      "capital_expenditures_m": 94.6,
+      "proceeds_from_asset_sales_m": 1.7,
+      "market_cap_m": 17730,
+      "market_cap_snapshot": "2026-12-07 11:10 ET",
+      "diluted_shares_m": 164,
+      "basic_weighted_average_shares_m": 161.7,
+      "gross_debt_pre_acquisition_m": 2196.6,
+      "cash_pre_acquisition_m": 1121.8,
+      "net_debt_pre_acquisition_m": 1074.8,
+      "interest_expense_9m_m": 55.9,
+      "share_based_compensation_9m_m": 30.9,
+      "share_based_compensation_classification": "equity_settled",
+      "post_period_acquisition_cash_consideration_m": 1750,
+      "post_period_new_indebtedness_m": 1650,
+      "post_period_contingent_cash_consideration_max_m": 550,
+      "evidence_notes": [
         "9M continuing-operations CFO USD 581.9M, capex USD 94.6M, proceeds USD 1.7M, reported FCF USD 489.0M.",
         "Working capital used USD 185.5M; pre-WC FCF is higher than reported FCF. This is a normalization bridge, not a cash balance or forecast.",
         "9M diluted weighted-average shares 164.0M versus basic 161.7M; SBC USD 30.9M. Use diluted shares and track future dilution separately.",
         "At 2026-09-30 gross debt USD 2.1966B and cash USD 1.1218B, before Maverick Power closed.",
         "Maverick closed 2026-10-01 for approx. USD 1.75B cash. nVent disclosed approx. USD 1.65B new indebtedness related to the acquisition and potential additional cash consideration up to USD 550M in 2027-28. Exact post-close cash and pro-forma net debt must not be inferred from the 2026-09-30 balance sheet. 9M FCF excludes Maverick's post-close operations."
       ],
-      "valuation_source":"https://stockanalysis.com/stocks/nvt/",
-      "filing_sources":["https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/nvt-20260930.htm","https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/R13.htm"]
+      "valuation_source": "https://stockanalysis.com/stocks/nvt/",
+      "filing_sources": [
+        "https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/nvt-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/R13.htm"
+      ]
     }
   ]
 }
