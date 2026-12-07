@@ -35,3 +35,14 @@ Primary filing: https://www.sec.gov/Archives/edgar/data/1720635/0001628280260685
 ## Derived values
 
 Reported FCF and pre-working-capital FCF are derived only from the inputs above. HPS.A and NVT 9M figures are mechanically multiplied by 4/3 for annualized yield/per-share run-rate metrics; this is not a forecast and does not account for seasonality. POWL is a full-year audited period. Market-cap snapshots are approximate and not synchronized to the same minute.
+
+## HPS interim cash-flow statements — quarterly FCF bridge
+
+- Q1 2025: https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2025-HPS-Q1-Report_FINAL.pdf — CFO CAD (3.008)M; working-capital use CAD 30.351M; PP&E capex CAD 7.922M; intangible capex nil.
+- Q2 2025: https://americas.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2025-HPS-Q2-Report.pdf — 6M YTD CFO CAD (2.966)M; working-capital use CAD 53.359M; PP&E capex CAD 19.682M.
+- Q3 2025: https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/HPS-Q3-2025-Report---102325-FP.pdf — 9M YTD CFO CAD (5.103)M; working-capital use CAD 73.558M; PP&E capex CAD 27.048M.
+- Q1 2026: https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/Q1-2026/2026-HPS-Q1-Report_FINAL.pdf — CFO CAD 11.353M; working-capital use CAD 23.966M; PP&E capex CAD 8.678M; intangible capex CAD 0.009M.
+- Q2 2026: https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/Q2-2026/2026-HPS-Q2-Report_FINAL.pdf — 6M YTD CFO CAD 4.953M; working-capital use CAD 68.232M; PP&E capex CAD 14.895M; intangible capex CAD 0.036M.
+- Q3 2026: https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf — 9M YTD CFO CAD 81.040M; working-capital use CAD 45.547M; PP&E capex CAD 21.533M; intangible capex CAD 1.921M.
+
+All amounts are CAD millions in the machine-readable snapshot. Q2 and Q3 standalone quarter amounts are differences between the cumulative YTD statements, not directly reported single-quarter cash-flow statements.
