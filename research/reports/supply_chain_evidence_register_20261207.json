@@ -800,6 +800,45 @@
         "Manufacturing yield, product backlog conversion and FCF",
         "Valuation sensitivity to normalized royalty revenue"
       ]
+    },
+    {
+      "id": "HAMMOND_Q3_2026",
+      "company": "Hammond Power Solutions",
+      "segment": "Dry-type transformers, power magnetics, UPS and integrated electrical systems",
+      "published": "2026-10-29",
+      "source_type": "company Q3 2026 report and earnings release",
+      "url": "https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+      "reported_facts": [
+        "Q3 2026 consolidated sales were CAD 446.3M, up 104.4% year over year; this was the first full quarter including AEG, acquired June 29, 2026.",
+        "Power Magnetics sales were CAD 355.5M, up 66.1% year over year; US and Mexico Power Magnetics sales were CAD 288.7M, up 87.9%. Management explicitly attributed the US growth to increased data-center shipments alongside modest industrial improvement.",
+        "Power Magnetics backlog was 61.1% higher than Q3 2025, primarily due to large project orders driven by data-center activity; backlog declined 3.8% sequentially as shipments (excluding AEG) rose 12%.",
+        "Power Magnetics gross margin was 34.3%, up 460 basis points from 29.7% in Q3 2025; consolidated gross margin was 34.4%.",
+        "Q3 adjusted EBITDA was CAD 84.0M, or 18.8% of sales; cash generated from operations was CAD 76.0M.",
+        "Power Magnetics backlog tenor is typically 6-8 weeks for standard/configured products and six months for custom products; weighted average backlog tenor is approximately 2-3 quarters.",
+        "Integrated Electrical Solutions (principally AEG) generated CAD 90.8M Q3 sales across oil and gas, power generation and offshore wind, with notable shipments in nuclear and data centers; AI/data-center revenue is not separately disclosed.",
+        "AEG was acquired for CAD 323.1M cash. At September 26, 2026, gross borrowings were CAD 496.9M and net debt excluding capital leases was CAD 352.9M.",
+        "Management announced an approximately CAD 50M Fort Worth, Texas manufacturing facility investment; it had invested more than CAD 100M in Canadian and Mexican operations over the preceding three years."
+      ],
+      "management_outlook": [
+        "Management said data-center quoting activity remained robust and identified data centers, energy and utilities as opportunities for AEG's integrated electrical solutions.",
+        "Management expects capacity expansion and manufacturing efficiency to support higher shipments, shorter lead times and customer responsiveness."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "Consolidated Q3 growth of 104.4% includes AEG; Power Magnetics growth of 66.1% is a more relevant transformer comparison, but still includes non-data-center demand.",
+        "The company does not disclose an exact AI/data-center share of Power Magnetics sales or backlog.",
+        "Backlog fell 3.8% sequentially as shipments accelerated; the average tenor is only 2-3 quarters, so backlog should be monitored rather than treated as multi-year contracted revenue.",
+        "AEG integration, CAD 352.9M net debt, floating-rate borrowing and acquisition-related interest/FX costs reduce equity cash flow.",
+        "Q3 net earnings were CAD 27.7M, but nine-month net earnings were CAD 56.7M versus CAD 57.0M in the prior year despite higher sales, reflecting acquisition, finance and FX effects."
+      ],
+      "next_data": [
+        "Quarterly Power Magnetics backlog dollars, orders, shipments and data-center end-market split",
+        "Organic Power Magnetics growth excluding acquisition effects",
+        "AEG IES data-center orders and shipments separately from other end markets",
+        "Net debt/EBITDA, cash interest, debt paydown and acquisition integration",
+        "Fort Worth capacity commissioning, utilization and incremental return on invested capital"
+      ]
     }
   ],
   "methodology_rules": [
@@ -812,7 +851,7 @@
   "valuation_snapshot": {
     "retrieved_at": "2026-12-07",
     "provider": "StockAnalysis; financial statistics attributed on the provider pages to S&P Global Market Intelligence",
-    "note": "Approximate third-party market-cap and valuation snapshots. Most US-listed quotes are as of 2026-12-04 close; Powell, Modine, Infineon, Navitas and Bel Fuse include 2026-12-07 intraday or current snapshots. Currencies and providers differ; figures are not synchronized. Forward multiples depend on consensus estimates and are especially unstable at cyclical earnings peaks. Not a valuation recommendation.",
+    "note": "Approximate third-party market-cap and valuation snapshots. Most US-listed quotes are as of 2026-12-04 close; Powell, Modine, Infineon, Navitas and Bel Fuse include 2026-12-07 intraday or current snapshots. Currencies and providers differ; figures are not synchronized. Forward multiples depend on consensus estimates and are especially unstable at cyclical earnings peaks. Not a valuation recommendation. Hammond Power Solutions uses a CAD-denominated 2026-12-07 snapshot.",
     "values": [
       {
         "company": "Lumentum",
@@ -1038,6 +1077,21 @@
         "p_fcf": 127.79,
         "snapshot_date": "2026-12-04",
         "url": "https://stockanalysis.com/stocks/vicr/statistics/"
+      },
+      {
+        "company": "Hammond Power Solutions",
+        "ticker": "HPS.A",
+        "market_cap": 2.18,
+        "market_cap_currency": "CAD billions",
+        "forward_pe": 16.36,
+        "forward_ps": 1.77,
+        "p_fcf": 27.55,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/tsx/HPS.A/statistics/",
+        "additional_risks": [
+          "Net debt approximately CAD 352.9M at September 26, 2026",
+          "Five-year share-price return approximately +1,589% to December 4, 2026; substantial prior rerating"
+        ]
       }
     ]
   }
