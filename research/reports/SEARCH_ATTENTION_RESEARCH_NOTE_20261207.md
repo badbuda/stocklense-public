@@ -30,6 +30,8 @@ The public UI supports manual CSV exports and longer historical windows. Its val
 
 **Decision:** immediate bootstrap path for a small pre-registered set of terms. Use a repeated anchor term within each cohort, archive the original CSV bytes, and retain retrieval timestamp, geo, property, timeframe, query type and anchor. Treat zero / <1 as censored low-volume observations, not literal zero searches.
 
+Google's current Advanced Compare supports up to eight comparison groups and up to 50 terms per group (Classic Explore supports five groups and 25 terms per group). The seven pre-registered cohorts therefore fit the current comparison model without splitting the registry into tiny batches. [Google Trends comparison limits](https://support.google.com/trends/answer/4359550).
+
 ### 3. Google Trends public BigQuery dataset
 
 Google publishes the public dataset bigquery-public-data.google_trends with US top_terms and top_rising_terms tables plus international counterparts. The dataset surfaces top/rising searches, not arbitrary queries. The US tables include DMA-level rankings; international tables cover roughly 50 countries. Google documents five-year historical backfill for terms in the top/rising sets and daily refresh partitions. The BigQuery Sandbox is a practical way to explore public datasets without a paid data subscription, subject to sandbox limits.
