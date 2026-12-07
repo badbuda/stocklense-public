@@ -333,6 +333,36 @@ Astera's Q3 FY26 revenue rose 154% year over year to USD 584.9M, with 72.3% GAAP
 4. **Compare with Lumentum and Fabrinet:** identify which layer captures gross profit and cash, not merely the highest revenue growth.
 
 
+## Evidence matrix — bottleneck strength is not equity quality
+
+To prevent a compelling industry narrative from becoming an opaque stock ranking, I added a separate 11-company machine-readable evidence matrix. It keeps six dimensions separate: AI revenue disclosure, order/backlog visibility, margin direction, cash conversion, funding/dilution risk and valuation pressure.
+
+| Company | AI revenue evidence | Orders/backlog | Cash conversion | Main blocker before investability |
+|---|---|---|---|---|
+| AOI | Direct data-center segment | Explicit minimum purchases + conditional 1.6T LTA | Weak/negative | Capacity funding, working capital, customer concentration and dilution |
+| Powell | Data-center awards, not separate revenue | USD 2.7B group backlog; >USD 900M DC awards | Strong | Exact data-center backlog share and delivery capacity |
+| Modine | Direct Data Centers segment | Record, amount not disclosed | Negative | Gross-margin compression and negative FCF |
+| nVent | Platform deployments and content/MW estimate | USD 2.6B group backlog | Strong | Maverick integration, acquisition debt and actual AI revenue split |
+| Infineon | Explicit EUR 1.7B AI-power revenue | >EUR 10B agreements/reservations, including negotiations | Strong | Separate firm agreements from negotiations; scale/valuation |
+| Navitas | No AI-only revenue disclosed | Unquantified record-backlog claim | Negative | Revenue scale, cash burn, dilution and profitability |
+| Bel Fuse | Adjacent data-infrastructure segment, no AI split | Not disclosed | Incomplete | Verify actual AI/cloud share and cash generation |
+| Vicor | No AI-only revenue disclosed | USD 406M product backlog; royalties are lumpy | Positive but royalty-sensitive | Normalize licensing income and valuation |
+| Lumentum | Partial company/product evidence | >USD 5B management-reported commitments | Weak versus valuation | Firm backlog, shipment timing and cash conversion |
+| Credo | No AI-only split in cited evidence | Not quantified | Needs SBC adjustment | Fully diluted economics and margin trend |
+| Astera Labs | No AI-only split in cited evidence | Not quantified | Needs customer/receivables audit | Extreme customer concentration and valuation |
+
+This is deliberately **not** a composite score and not a buy list. Missing disclosure is marked as missing rather than treated as zero. The full structured record, including the next diligence gate for each company, is in [AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json](https://github.com/badbuda/stocklense-public/blob/research/supply-chain-bottleneck-map-dec07/research/reports/AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json).
+
+### What this changes
+
+- **Powell and nVent** currently have the strongest combination of business quality and cash generation in the physical-infrastructure group, but neither is a small-cap hidden discovery.
+- **Modine** has the cleanest reported data-center revenue growth, but margin and cash-flow trends currently argue against a premature positive ranking.
+- **AOI** has the most explicit near-term customer purchase minimums relative to its current data-center revenue, but also the highest funding and execution risk.
+- **Infineon** has the strongest disclosed AI-power revenue scale, but it is already a large diversified semiconductor company.
+- **Navitas** remains a technology option, not a financially validated AI infrastructure supplier.
+- **Vicor** requires normalization of royalty revenue before its growth rate can be extrapolated.
+
+
 ## Decision
 
 **Do not label any company “the next NVIDIA” from this evidence alone.** The strongest current bottleneck signals are HBM, optical switching/interconnect and data-center power/cooling. The most important next step is to test whether the bottleneck produces durable per-share free-cash-flow growth at a reasonable valuation.
