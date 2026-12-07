@@ -76,7 +76,7 @@ A first historical panel compares like-for-like periods: nine months for HPS.A a
 
 POWL's pre-WC FCF CAGR from FY2024 to FY2026 is approximately 27.3%, while reported FCF CAGR is approximately 107.1%. The gap is driven by the FY2026 working-capital cash source. The 27.3% figure is still only a two-year historical CAGR, not a forecast.
 
-HPS.A's pre-WC FCF rose 153.7% year over year, but the comparison crosses the AEG acquisition close and includes the first full quarter of AEG in 2026. NVT's pre-WC FCF rose 53.4%; the 2025 period includes five months of EPG, while the 2026 period includes nine months of EPG and excludes Maverick, which closed after quarter-end. Neither growth rate is purely organic.
+HPS.A's pre-WC FCF rose 149.1% year over year, but the comparison crosses the AEG acquisition close and includes the first full quarter of AEG in 2026. NVT's pre-WC FCF rose 53.4%; the 2025 period includes five months of EPG, while the 2026 period includes nine months of EPG and excludes Maverick, which closed after quarter-end. Neither growth rate is purely organic.
 
 ## What changed in the research view
 
