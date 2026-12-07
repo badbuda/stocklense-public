@@ -6,7 +6,7 @@ All financial inputs are reported in the issuer's presentation currency. Filing 
 
 Primary filing: https://asia.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf
 
-- Nine-month cash flow statement: CFO CAD 81.040M; working-capital use CAD 45.547M; capex CAD 21.533M; cash interest paid CAD 9.759M.
+- Nine-month cash flow statement: CFO CAD 81.040M; working-capital use CAD 45.547M; PP&E capex CAD 21.533M plus intangible-asset capex CAD 1.921M (total CAD 23.454M); cash interest paid CAD 9.759M.
 - MD&A liquidity section: reported net debt excluding capital leases CAD 352.917M; gross borrowings CAD 496.859M; cash CAD 133.963M.
 - Share-compensation notes: DSU expense CAD 18.662M; PSU/RSU expense CAD 7.888M; related recorded liabilities CAD 27.707M and CAD 8.085M.
 - Share awards are liability-classified; treat as cash obligations and reconcile actual settlement with the accounts-payable/accrual working-capital movements.
