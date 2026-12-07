@@ -212,11 +212,13 @@
       "diluted_eps": 1.46,
       "adjusted_eps": 1.56,
       "dividends": 3.274,
-      "usd_cad": 1.4,
+      "usd_cad": 1.376,
       "book_value_per_share": 28.96,
       "source_id": "HPS_Q3_2025",
       "source_publication_date": "2025-10-23",
-      "cross_check_source_id": "HPS_Q3_2026"
+      "cross_check_source_id": "HPS_Q3_2026",
+      "fx_source_id": "HPS_Q3_2026",
+      "fx_note": "Q3 2025 report's selected-quarter table shows 1.400, but its contemporaneous MD&A narrative states 1.376 for the quarter; the Q3 2026 report also carries 1.376. Use 1.376 and retain this source discrepancy."
     },
     {
       "period": "2025-Q4",
@@ -309,6 +311,16 @@
       "source_id": "HPS_Q3_2026",
       "source_publication_date": "2026-10-29",
       "cross_check_source_id": null
+    }
+  ],
+  "source_discrepancies": [
+    {
+      "period": "2025-Q3",
+      "field": "usd_cad",
+      "selected_quarter_table_value": 1.4,
+      "contemporaneous_mda_value": 1.376,
+      "subsequent_q3_2026_table_value": 1.376,
+      "resolution": "Use 1.376, consistent with the Q3 2025 MD&A narrative and the Q3 2026 quarterly table; retain the discrepancy as an audit note."
     }
   ]
 }
