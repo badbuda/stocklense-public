@@ -41,6 +41,9 @@ class FCFHistoryTests(unittest.TestCase):
         self.assertGreater(powell[-1]["pre_working_capital_fcf_m"], powell[0]["pre_working_capital_fcf_m"])
         hps = [x for x in rows if x["ticker"] == "HPS.A"]
         self.assertIsNone(hps[-1]["reported_fcf_growth_vs_prior_same_basis"])
+        self.assertAlmostEqual(hps[-1]["reported_fcf_m"], 57.586)
+        self.assertAlmostEqual(hps[-1]["pre_working_capital_fcf_m"], 103.133)
+        self.assertAlmostEqual(hps[-1]["pre_wc_fcf_growth_vs_prior_same_basis"] * 100, 149.071413, places=5)
 
 
 if __name__ == "__main__":
