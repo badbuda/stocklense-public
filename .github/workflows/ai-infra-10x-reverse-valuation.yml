@@ -1,0 +1,40 @@
+name: AI infrastructure 10x reverse-valuation validation
+
+on:
+  pull_request:
+    paths:
+      - "data/ai_infra_valuation_snapshot_20261207.json"
+      - "research/valuation/ai_infra_10x_reverse_valuation.py"
+      - "research/reports/AI_INFRA_10X_REVERSE_VALUATION_20261207.md"
+      - "tests/test_ai_infra_10x_reverse_valuation.py"
+      - ".github/workflows/ai-infra-10x-reverse-valuation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_ai_infra_10x_reverse_valuation.py" -v
+      - name: Rebuild scenario grid
+        run: |
+          python research/valuation/ai_infra_10x_reverse_valuation.py \
+            --snapshot data/ai_infra_valuation_snapshot_20261207.json \
+            --output-dir /tmp/stocklens-ai-infra-10x
+      - name: Verify scenario count and issuers
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('/tmp/stocklens-ai-infra-10x/ai_infra_10x_scenarios.json')
+          data = json.loads(p.read_text())
+          assert len(data['rows']) == 192
+          assert {x['ticker'] for x in data['rows']} == {'HPS.A', 'POWL', 'NVT', 'VRT', 'GEV', 'ETN'}
+          print('PASS: 192 scenarios; six issuers')
+          PY
