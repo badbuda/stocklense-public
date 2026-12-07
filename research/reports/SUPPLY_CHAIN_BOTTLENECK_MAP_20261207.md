@@ -174,6 +174,45 @@ The bottleneck evidence must be separated from the equity opportunity. A current
 **Valuation conclusion:** this evidence set does not yet contain a convincing, clearly underpriced 10x candidate. The next discovery work should move one layer deeper into smaller, qualified suppliers of optical engines, lasers, retimers, high-speed connectors, power semiconductors, transformers and specialized cooling components — and verify that the supplier actually captures margin.
 
 
+
+## Smaller supplier screen — the most actionable new leads
+
+The next layer below the large incumbents produced three names with more direct product-level exposure. These are research leads, not recommendations.
+
+| Company | Recent evidence | Approx. market cap | Forward P/S | Main risk |
+|---|---|---:|---:|---|
+| Applied Optoelectronics (AAOI) | Tier-1 LTA: minimum USD 1.5B 800G transceivers in 2027 plus USD 0.7B laser diodes in 2028-29 | USD 3.56B | 1.74x | Unprofitable TTM, +44.9% share-count growth, capacity depends on power and self-funded capex |
+| Credo (CRDO) | Q2 FY27 revenue USD 540.2M, +101.5% YoY; 63.9% GAAP gross margin; Q3 guide USD 645-655M | USD 19.33B | 5.81x | High SBC, falling GAAP gross margin and 37x P/FCF |
+| Astera Labs (ALAB) | Q3 revenue USD 584.9M, +154% YoY; 72.3% GAAP gross margin; Scorpio volume ramp | USD 35.21B | 10.93x | One customer represented 53% of quarterly revenue and 58% of receivables; 102x P/FCF |
+
+*Market caps and forward multiples are approximate StockAnalysis/S&P Global Market Intelligence snapshots at the 4 December 2026 close.*
+
+### Applied Optoelectronics — highest-risk, highest-asymmetry lead
+
+AOI's 24 November LTA is unusually concrete: minimum purchases of approximately USD 1.5B of 800G transceivers in 2027 and USD 0.7B of laser diodes in 2028-29. This is a four-year agreement with an existing Tier-1 hyperscaler. However, the customer made **no capital commitment**. AOI must fund and execute the capacity ramp itself.
+
+That creates a clear research question: can AOI finance and qualify enough 800G/1.6T production, with acceptable yields and margins, to fulfill the minimum purchases without excessive dilution? Management said its US capacity expansion was delayed partly by electrical-power availability. This is a direct example of the physical power bottleneck feeding back into an optical supplier's growth.
+
+The market snapshot shows a USD 3.56B market cap and 1.74x forward sales, but also negative trailing net income, approximately 44.9% year-over-year share-count growth and a beta above 4. The low sales multiple is not enough to call it cheap.
+
+### Credo — fast-growing connectivity economics, but SBC matters
+
+Credo's Q2 FY27 revenue grew 101.5% year over year to USD 540.2M, with 63.9% GAAP gross margin and USD 157M GAAP net income. Q3 guidance was USD 645-655M. Yet GAAP gross margin was lower than the prior-year 67.5%, and Q2 stock-based compensation was approximately USD 96M. Non-GAAP net income of USD 271M is therefore not interchangeable with GAAP earnings or cash available to shareholders.
+
+At approximately USD 19.3B market cap and 5.8x forward sales, the company already needs strong growth to justify its valuation. Next work: product mix, customer concentration, AEC versus optical content, share-based compensation, and free-cash-flow conversion.
+
+### Astera Labs — strong product ramp, concentration is the central risk
+
+Astera's Q3 FY26 revenue rose 154% year over year to USD 584.9M, with 72.3% GAAP gross margin and 30.6% GAAP operating margin. Scorpio became its largest product family by revenue. However, Customer A represented 53% of Q3 revenue and 58% of receivables. Its forward P/S near 10.9x and P/FCF above 100x leave little room for a customer program delay or margin disappointment.
+
+## Updated research priority
+
+1. **AOI contract-to-capacity audit:** contract terms, customer concentration, financing, power availability, capex, share dilution, yields and monthly shipment milestones.
+2. **Credo economics:** separate AEC, optical, retimer and fabric-switch growth; quantify SBC, gross-margin trend and FCF.
+3. **Astera concentration and design wins:** test whether customer concentration is structural, temporary or mediated through manufacturing partners.
+4. **Compare with Lumentum and Fabrinet:** identify which layer captures gross profit and cash, not merely the highest revenue growth.
+
+
 ## Decision
 
 **Do not label any company “the next NVIDIA” from this evidence alone.** The strongest current bottleneck signals are HBM, optical switching/interconnect and data-center power/cooling. The most important next step is to test whether the bottleneck produces durable per-share free-cash-flow growth at a reasonable valuation.
