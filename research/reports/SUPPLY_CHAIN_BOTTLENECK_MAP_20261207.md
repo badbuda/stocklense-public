@@ -197,6 +197,19 @@ The eight-quarter panel is available at [hpsa_quarterly_panel_2024q4_2026q3.json
 
 At an approximate CAD 2.18B market cap, 16.4x forward earnings and 1.77x sales, HPS.A is a smaller-cap candidate with direct transformer exposure. But it has already rerated dramatically: the five-year share-price gain was about 1,589% to the December 4 snapshot. The current valuation is not a distressed entry, and the AEG acquisition adds leverage.
 
+#### Hammond versus Powell — two different transformer opportunities
+
+| Dimension | Hammond Power Solutions | Powell Industries |
+|---|---|---|
+| Market cap snapshot | ~CAD 2.18B | ~USD 6.16B |
+| Data-center evidence | Power Magnetics backlog +61.1% YoY, explicitly attributed primarily to data-center project orders; US/Mexico shipments +87.9% | >USD 900M data-center project awards in FY2026 |
+| Revenue/backlog disclosure | Power Magnetics sales CAD 355.5M; absolute backlog and DC share not disclosed | Group backlog USD 2.7B; exact DC share not disclosed |
+| Profit/cash | 34.3% Power Magnetics gross margin; CAD 76M Q3 operating cash | 31% group gross margin; USD 433.7M FY26 operating cash flow |
+| Balance sheet | CAD 352.9M net debt after AEG acquisition | USD 860.8M cash and short-term investments |
+| Valuation | 1.77x sales; 16.4x forward P/E; 27.6x P/FCF | 5.33x sales; 22.9x forward P/E |
+
+**Read-through:** HPS is the more interesting smaller-cap discovery with stronger direct disclosure that data-center orders are driving transformer backlog. Powell has stronger absolute award and cash-flow disclosure and a cleaner net-cash balance sheet. HPS's lower sales multiple is offset by acquisition leverage, shorter backlog tenor and a large prior share-price rerating. Neither has disclosed enough to calculate the exact AI-data-center revenue and backlog share.
+
 **Why it matters:** unlike a generic electrification theme, the company explicitly says its power-magnetics backlog grew because of data-center project orders and its US transformer shipments increased due to data-center demand. This is a stronger disclosure link than several other adjacent suppliers.
 
 **What we still do not know:** the absolute data-center share of backlog, the data-center revenue contribution within Power Magnetics, project/customer concentration and the rate at which short-tenor backlog converts. The next step is to obtain those splits and monitor whether backlog growth remains positive after accelerated shipments.
