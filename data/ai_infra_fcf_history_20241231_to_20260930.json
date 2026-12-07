@@ -1,0 +1,19 @@
+{
+  "schema_version":1,
+  "as_of":"2026-12-07",
+  "purpose":"Historical reported versus pre-working-capital FCF panels. Series are compared only within the same reporting basis.",
+  "periods":[
+    {"ticker":"HPS.A","company":"Hammond Power Solutions","currency":"CAD","series_basis":"9M","period":"9M 2025","period_order":202509,"period_months":9,"net_cash_from_operations_m":-5.103,"net_change_in_operating_working_capital_m":-73.558,"capital_expenditures_m":27.048,"proceeds_from_asset_sales_m":0.0,"comparability_note":"Before AEG acquisition closed on 29 June 2026."},
+    {"ticker":"HPS.A","company":"Hammond Power Solutions","currency":"CAD","series_basis":"9M","period":"9M 2026","period_order":202609,"period_months":9,"net_cash_from_operations_m":81.040,"net_change_in_operating_working_capital_m":-45.547,"capital_expenditures_m":21.533,"proceeds_from_asset_sales_m":0.0,"comparability_note":"Includes first full quarter of AEG; growth is not purely organic."},
+    {"ticker":"NVT","company":"nVent Electric","currency":"USD","series_basis":"9M","period":"9M 2025","period_order":202509,"period_months":9,"net_cash_from_operations_m":426.6,"net_change_in_operating_working_capital_m":-68.1,"capital_expenditures_m":56.6,"proceeds_from_asset_sales_m":1.7,"comparability_note":"Includes EPG acquired 1 May 2025 for five months."},
+    {"ticker":"NVT","company":"nVent Electric","currency":"USD","series_basis":"9M","period":"9M 2026","period_order":202609,"period_months":9,"net_cash_from_operations_m":581.9,"net_change_in_operating_working_capital_m":-185.5,"capital_expenditures_m":94.6,"proceeds_from_asset_sales_m":1.7,"comparability_note":"Includes EPG for nine months; excludes Maverick Power, which closed 1 October 2026."},
+    {"ticker":"POWL","company":"Powell Industries","currency":"USD","series_basis":"FY","period":"FY 2024","period_order":202409,"period_months":12,"net_cash_from_operations_m":108.661,"net_change_in_operating_working_capital_m":-45.283,"capital_expenditures_m":11.983,"proceeds_from_asset_sales_m":0.107,"comparability_note":"Audited fiscal year ended 30 September 2024."},
+    {"ticker":"POWL","company":"Powell Industries","currency":"USD","series_basis":"FY","period":"FY 2025","period_order":202509,"period_months":12,"net_cash_from_operations_m":167.937,"net_change_in_operating_working_capital_m":-19.605,"capital_expenditures_m":13.149,"proceeds_from_asset_sales_m":0.020,"comparability_note":"Audited fiscal year ended 30 September 2025."},
+    {"ticker":"POWL","company":"Powell Industries","currency":"USD","series_basis":"FY","period":"FY 2026","period_order":202609,"period_months":12,"net_cash_from_operations_m":433.690,"net_change_in_operating_working_capital_m":184.898,"capital_expenditures_m":18.461,"proceeds_from_asset_sales_m":0.017,"comparability_note":"Audited fiscal year ended 30 September 2026; contract assets/liabilities were a large cash source."}
+  ],
+  "sources":{
+    "HPS.A":"https://asia.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+    "POWL":"https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+    "NVT":"https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/nvt-20260930.htm"
+  }
+}
