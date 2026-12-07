@@ -64,7 +64,7 @@ The initial implementation in research/search_attention/features.py computes:
 - **4-week acceleration:** change in 4-week momentum versus the preceding four-week block.
 - **Crisis breadth:** share of valid crisis terms whose prior-only z-score exceeds a predeclared threshold.
 - **Coverage:** share of terms with sufficient history; low-volume/censored terms remain missing.
-- **Availability timestamp:** each observation retains when it was actually retrieved. Historical backfills downloaded today are not retroactively available in past periods.
+- **Availability timestamp:** each observation retains when it was actually retrieved. The parser computes SHA-256 over the raw CSV bytes and stores it with every observation. Historical backfills downloaded today are not retroactively available in past periods.
 
 The UI CSV parser requires a shared anchor term. It preserves raw values and flags zero / <1 as censored. No absolute search volume is inferred.
 
