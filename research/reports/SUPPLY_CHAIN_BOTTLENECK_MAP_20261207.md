@@ -387,6 +387,24 @@ Astera's Q3 FY26 revenue rose 154% year over year to USD 584.9M, with 72.3% GAAP
 4. **Compare with Lumentum and Fabrinet:** identify which layer captures gross profit and cash, not merely the highest revenue growth.
 
 
+## HPS.A — extend the operating evidence to 12 consecutive quarters
+
+The original eight-quarter panel began at 2024-Q4. I extended it to **12 consecutive reported quarters from 2023-Q4 through 2026-Q3**, preserving the as-published values and a four-quarter overlap between the 2025 and 2026 HPS reports.
+
+| Metric | 2024-Q4 to 2025-Q3 | 2025-Q4 to 2026-Q3 |
+|---|---:|---:|
+| Revenue (four quarters) | CAD 852.6M | CAD 1,290.0M |
+| Adjusted EBITDA | CAD 127.2M | CAD 217.1M |
+| Adjusted EBITDA margin | 14.9% | 16.8% |
+| Operating cash flow | CAD 17.3M | CAD 113.1M |
+| Operating cash flow / adjusted EBITDA | 13.6% | 52.1% |
+
+This is an important improvement in cash conversion, but it is not yet proof of a stable FCF run-rate. Operating cash flow is before capital expenditure; the ratio is sensitive to project billing and working-capital timing. The latest four-quarter window also includes AEG from its acquisition and its first full quarter in 2026-Q3. In that quarter AEG contributed CAD 81.110M of sales, so the 104.4% headline Q3 revenue growth is not organic. The report also states that Q3 sales timing for large projects affected sequential shipments.
+
+The panel records quarterly revenue, operating income, EBITDA, adjusted EBITDA, net income, balance-sheet markers, operating cash/debt, operating cash flow, EPS, dividends and FX. It does **not** label operating cash flow as FCF. The next accounting gate is to extract quarterly capex and non-cash working-capital movements from each interim cash-flow statement, using YTD differences to derive discrete quarters, and reconcile AEG separately.
+
+The 2024-Q4 through 2025-Q3 overlap was checked across the Q3 2025 and Q3 2026 HPS reports. No StockLens strategy, signal or portfolio state is changed by this company research.
+
 ## Evidence matrix — bottleneck strength is not equity quality
 
 To prevent a compelling industry narrative from becoming an opaque stock ranking, I added a separate 11-company machine-readable evidence matrix. It keeps six dimensions separate: AI revenue disclosure, order/backlog visibility, margin direction, cash conversion, funding/dilution risk and valuation pressure.
