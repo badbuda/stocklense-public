@@ -18,7 +18,7 @@ This batch reconciles three AI power / distribution suppliers using their latest
 
 Share-based compensation is disclosed separately, not subtracted again from FCF. Equity-settled awards are reflected in diluted shares. Liability-classified awards are tracked as cash obligations. Deducting the full expense from CFO again without reconciling settlements and working-capital liabilities would risk double counting.
 
-## Results
+## Current results
 
 | Metric | HPS.A | POWL | NVT |
 |---|---:|---:|---:|
@@ -36,7 +36,7 @@ FCF yields use approximate market-cap snapshots: HPS.A CAD 2.18B, POWL USD 5.81B
 
 ## Company-level findings
 
-### HPS.A — the FCF bridge improves after working-capital normalization, but award liabilities are material
+### HPS.A — higher pre-WC FCF, but award liabilities are material
 
 - Nine-month CFO was CAD 81.040M. Working capital used CAD 45.547M, capex was CAD 21.533M, leaving reported FCF of CAD 59.507M.
 - Removing the working-capital use gives pre-WC CFO of CAD 126.587M and pre-WC FCF of CAD 105.054M.
@@ -60,6 +60,24 @@ FCF yields use approximate market-cap snapshots: HPS.A CAD 2.18B, POWL USD 5.81B
 - At 30 September, gross debt was USD 2.1966B and cash USD 1.1218B (pre-acquisition net debt about USD 1.075B).
 - Maverick Power closed on 1 October for approximately USD 1.75B cash. The filing disclosed approximately USD 1.65B of new indebtedness incurred in connection with the acquisition and potential additional cash consideration up to USD 550M in 2027–28. The exact post-close cash balance and pro-forma net debt cannot be inferred from the 30 September balance sheet. The nine-month FCF excludes Maverick's post-close operations.
 
+## Historical cross-check
+
+A first historical panel compares like-for-like periods: nine months for HPS.A and NVT, and full fiscal years for POWL.
+
+| Company / basis | Period | Reported FCF | Pre-WC FCF | Pre-WC FCF growth vs prior same-basis period |
+|---|---|---:|---:|---:|
+| HPS.A 9M | 2025 | CAD (32.2)M | CAD 41.4M | — |
+| HPS.A 9M | 2026 | CAD 59.5M | CAD 105.1M | +153.7% |
+| NVT 9M | 2025 | USD 371.7M | USD 439.8M | — |
+| NVT 9M | 2026 | USD 489.0M | USD 674.5M | +53.4% |
+| POWL FY | 2024 | USD 96.8M | USD 142.1M | — |
+| POWL FY | 2025 | USD 154.8M | USD 174.4M | +22.8% |
+| POWL FY | 2026 | USD 415.2M | USD 230.3M | +32.1% |
+
+POWL's pre-WC FCF CAGR from FY2024 to FY2026 is approximately 27.3%, while reported FCF CAGR is approximately 107.1%. The gap is driven by the FY2026 working-capital cash source. The 27.3% figure is still only a two-year historical CAGR, not a forecast.
+
+HPS.A's pre-WC FCF rose 153.7% year over year, but the comparison crosses the AEG acquisition close and includes the first full quarter of AEG in 2026. NVT's pre-WC FCF rose 53.4%; the 2025 period includes five months of EPG, while the 2026 period includes nine months of EPG and excludes Maverick, which closed after quarter-end. Neither growth rate is purely organic.
+
 ## What changed in the research view
 
 The reported FCF-yield ranking is POWL (7.15%), NVT (3.68%), HPS.A (3.64%). The pre-working-capital bridge reverses that order: HPS.A (6.43%), NVT (5.07%), POWL (3.96%). This is not an investment ranking; it shows that working-capital timing materially changes the apparent cash-generation profile.
@@ -70,10 +88,10 @@ The reported FCF-yield ranking is POWL (7.15%), NVT (3.68%), HPS.A (3.64%). The 
 
 ## Validation and next gate
 
-- Reproducible bridge: included Python script.
-- Unit tests: 6/6 PASS.
-- Output: 3 companies with reported and pre-WC FCF, yields and per-share values.
-- Exact inputs and source URLs: data/ai_infra_fcf_snapshot_20261207.json.
+- Reproducible current bridge and historical panel: included Python scripts.
+- Unit tests: 9/9 PASS.
+- Current output: 3 issuers; historical panel: 7 periods.
+- Exact inputs and source URLs: data/ai_infra_fcf_snapshot_20261207.json and data/ai_infra_fcf_history_20241231_to_20260930.json.
 
 Next: pull at least 12 quarters of CFO, contract liabilities, receivables, inventory, payables, capex and share counts. Reconcile HPS cash settlements of DSUs/PSUs/RSUs and isolate AEG's contribution. Model POWL project billing, contract assets/liabilities and cash conversion by cohort. Refresh NVT post-close debt, cash, interest and diluted shares, and isolate Maverick revenue/EBITDA/FCF. Only then build downside/base/upside FCF/share scenarios and exit P/FCF sensitivity.
 
