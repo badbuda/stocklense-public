@@ -401,5 +401,122 @@
     "Do not infer direct supplier-customer relationships from thematic adjacency.",
     "Do not convert purchase commitments, customer interest or financing-enabled capacity into recognized revenue or firm backlog without evidence.",
     "A bottleneck score is not an equity-return forecast; valuation, dilution, capex, customer concentration and free-cash-flow conversion must be analyzed separately."
-  ]
+  ],
+  "valuation_snapshot": {
+    "retrieved_at": "2026-12-07",
+    "provider": "StockAnalysis; financial statistics attributed on the provider pages to S&P Global Market Intelligence",
+    "note": "Approximate third-party market-cap and valuation snapshots. Most US-listed quotes are as of 2026-12-04 close; Schneider and Samsung local-market data are as of 2026-12-07. Forward multiples depend on consensus estimates and are especially unstable at cyclical earnings peaks. Not a valuation recommendation.",
+    "values": [
+      {
+        "company": "Lumentum",
+        "ticker": "LITE",
+        "market_cap": 52.4,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 19.77,
+        "forward_ps": 6.82,
+        "p_fcf": 147.08,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/lite/statistics/"
+      },
+      {
+        "company": "Fabrinet",
+        "ticker": "FN",
+        "market_cap": 11.54,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 15.43,
+        "forward_ps": 2.25,
+        "p_fcf": null,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/fn/statistics/"
+      },
+      {
+        "company": "SK hynix",
+        "ticker": "SKHY",
+        "market_cap": 675.8,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 3.39,
+        "forward_ps": 3.4,
+        "p_fcf": 7.2,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/skhy/statistics/"
+      },
+      {
+        "company": "Micron",
+        "ticker": "MU",
+        "market_cap": 825.19,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 4.15,
+        "forward_ps": 6.2,
+        "p_fcf": 14,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/mu/statistics/"
+      },
+      {
+        "company": "Vertiv",
+        "ticker": "VRT",
+        "market_cap": 73.75,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 20.61,
+        "forward_ps": 5.62,
+        "p_fcf": 23.43,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/vrt/statistics/"
+      },
+      {
+        "company": "Broadcom",
+        "ticker": "AVGO",
+        "market_cap": 1514.1,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 18.29,
+        "forward_ps": 16.99,
+        "p_fcf": 38.43,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/avgo/statistics/"
+      },
+      {
+        "company": "TSMC",
+        "ticker": "TSM",
+        "market_cap": 1680,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 17.22,
+        "forward_ps": 10.82,
+        "p_fcf": 37.41,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/tsm/statistics/"
+      },
+      {
+        "company": "ASML",
+        "ticker": "ASML",
+        "market_cap": 511.88,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 21.62,
+        "forward_ps": 11.38,
+        "p_fcf": 22.34,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/asml/statistics/"
+      },
+      {
+        "company": "Schneider Electric",
+        "ticker": "SU",
+        "market_cap": 135.1,
+        "market_cap_currency": "EUR billions",
+        "forward_pe": 19.2,
+        "forward_ps": 3.24,
+        "p_fcf": 21.98,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/epa/SU/statistics/"
+      },
+      {
+        "company": "Samsung Electronics",
+        "ticker": "005930.KS",
+        "market_cap": 1185.06,
+        "market_cap_currency": "KRW trillions",
+        "forward_pe": 2.65,
+        "forward_ps": 1.97,
+        "p_fcf": 5.72,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/krx/005930/financials/ratios/"
+      }
+    ]
+  }
 }
