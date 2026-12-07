@@ -143,6 +143,37 @@ Do not collapse everything into a single opaque “AI score.” Track at least:
 4. Identify transformer manufacturers with qualified domestic capacity and real backlog.
 5. Add valuation and dilution only after the operating evidence is normalized across companies.
 
+
+## Preliminary valuation sanity check — 7 December 2026
+
+The bottleneck evidence must be separated from the equity opportunity. A current third-party valuation snapshot (StockAnalysis pages, with financial statistics attributed to S&P Global Market Intelligence) shows that most direct beneficiaries are already substantial businesses.
+
+| Company | Approx. market cap | Forward P/E | Forward P/S | P/FCF |
+|---|---:|---:|---:|---:|
+| Fabrinet | USD 11.5B | 15.4x | 2.25x | n/a |
+| Lumentum | USD 52.4B | 19.8x | 6.82x | 147x |
+| Vertiv | USD 73.8B | 20.6x | 5.62x | 23.4x |
+| SK hynix | USD 675.8B | 3.4x | 3.40x | 7.2x |
+| Micron | USD 825.2B | 4.2x | 6.20x | 14.0x |
+| TSMC | USD 1.68T | 17.2x | 10.82x | 37.4x |
+| ASML | USD 511.9B | 21.6x | 11.38x | 22.3x |
+| Broadcom | USD 1.51T | 18.3x | 16.99x | 38.4x |
+| Schneider Electric | EUR 135.1B | 19.2x | 3.24x | 22.0x |
+| Samsung Electronics | KRW 1,185T | 2.7x | 1.97x | 5.7x |
+
+*US-listed market caps and multiples are mostly based on 4 December 2026 closes; Schneider and Samsung local-market snapshots are dated 7 December. Currencies differ. These are approximate aggregator snapshots, not audited figures or a synchronized valuation model.*
+
+### Interpretation
+
+- **The HBM leaders are not small-cap discoveries.** SK hynix and Micron are already valued at hundreds of billions of dollars; Samsung is also enormous. Their low forward P/E multiples reflect unusually high current and forecast cyclical earnings. They must be valued on mid-cycle margins and supply normalization, not peak EPS.
+- **Lumentum's bottleneck exposure is real, but the valuation is not obviously cheap.** A USD 52B market cap, 6.8x forward sales and roughly 147x price/free cash flow leave little room for execution misses if cash conversion does not catch up with revenue.
+- **Fabrinet is the smaller listed name in this set and has a lower forward sales multiple, but its Q1 FY27 GAAP net margin compressed despite 51% revenue growth.** Lower valuation may reflect weaker economic capture; it is not automatically mispricing.
+- **Vertiv and Schneider have strong demand evidence but are already large, established infrastructure suppliers.** Their upside depends on sustained backlog conversion, margins and FCF, not simply on AI data-center capex continuing.
+- **TSMC, ASML and Broadcom are mega-cap chokepoints.** Their strategic importance is clear; a 10x thesis requires a much longer growth runway than the current evidence alone establishes.
+
+**Valuation conclusion:** this evidence set does not yet contain a convincing, clearly underpriced 10x candidate. The next discovery work should move one layer deeper into smaller, qualified suppliers of optical engines, lasers, retimers, high-speed connectors, power semiconductors, transformers and specialized cooling components — and verify that the supplier actually captures margin.
+
+
 ## Decision
 
 **Do not label any company “the next NVIDIA” from this evidence alone.** The strongest current bottleneck signals are HBM, optical switching/interconnect and data-center power/cooling. The most important next step is to test whether the bottleneck produces durable per-share free-cash-flow growth at a reasonable valuation.
