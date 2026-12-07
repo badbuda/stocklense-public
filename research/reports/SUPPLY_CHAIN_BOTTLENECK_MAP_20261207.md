@@ -403,7 +403,7 @@ This is an important improvement in cash conversion, but it is not yet proof of 
 
 The panel records quarterly revenue, operating income, EBITDA, adjusted EBITDA, net income, balance-sheet markers, operating cash/debt, operating cash flow, EPS, dividends and FX. It does **not** label operating cash flow as FCF. The next accounting gate is to extract quarterly capex and non-cash working-capital movements from each interim cash-flow statement, using YTD differences to derive discrete quarters, and reconcile AEG separately.
 
-The 2024-Q4 through 2025-Q3 overlap was checked across the Q3 2025 and Q3 2026 HPS reports. No StockLens strategy, signal or portfolio state is changed by this company research.
+The 2024-Q4 through 2025-Q3 overlap was checked across the Q3 2025 and Q3 2026 HPS reports. The 2025-Q3 USD/CAD figure has a source-table discrepancy: the Q3 2025 quarterly summary lists 1.400, while the same report's MD&A narrative states 1.376 and the Q3 2026 table also uses 1.376. The panel retains 1.376 and records the discrepancy explicitly. No StockLens strategy, signal or portfolio state is changed by this company research.
 
 ## Evidence matrix — bottleneck strength is not equity quality
 
