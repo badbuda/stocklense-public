@@ -43,6 +43,11 @@ Week,stock market,recession,credit crunch
         self.assertTrue(all(row["source_snapshot_sha256"] == rows[0]["source_snapshot_sha256"] for row in rows))
         self.assertTrue(rows[0]["is_historical_backfill"])
 
+    def test_initial_pipeline_rejects_non_weekly_csv(self):
+        csv_text = "Month,stock market,recession\\n2026-11-01,100,18\\n"
+        with self.assertRaisesRegex(ValueError, "weekly"):
+            parse_google_trends_csv(csv_text, {**META, "timeframe": "monthly_5y"})
+
     def test_ui_csv_requires_anchor_term(self):
         csv_text = "Week,recession,credit crunch\n2026-11-29,18,4\n"
         with self.assertRaisesRegex(ValueError, "anchor_term column"):
@@ -67,7 +72,7 @@ Week,stock market,recession,credit crunch
         features = compute_attention_features(records, lookback=8, min_history=8, momentum_lag=2)
         latest = features[-1]
         self.assertEqual(latest["history_count"], 8)
-        self.assertEqual(latest["momentum_4w_index_points"], 28)
+        self.assertEqual(latest["momentum_lag_index_points"], 28)
         self.assertIsNotNone(latest["rolling_zscore_prior_only"])
         self.assertTrue(latest["attention_spike"])
 
