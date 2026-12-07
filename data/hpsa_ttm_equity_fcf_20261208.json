@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "ticker": "HPS.A",
+  "currency": "CAD",
+  "units": "CAD millions except per-share values",
+  "market": {
+    "price_cad": 180.58,
+    "price_timestamp": "2026-12-07 11:00 ET",
+    "price_source": "https://stockanalysis.com/quote/tsx/HPS.A/history/",
+    "total_shares_m": 11.904924,
+    "share_count_as_of": "2026-09-26",
+    "share_count_source": "https://americas.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+    "q3_2026_reference_price_cad": 279.22,
+    "high_52w_cad": 365.12,
+    "low_52w_cad": 150.56,
+    "annual_dividend_per_share_cad": 1.16
+  },
+  "periods": {
+    "fy2025": {
+      "cfo_m": 26.948,
+      "working_capital_change_m": -64.053,
+      "capex_m": 35.73,
+      "interest_paid_m": 3.876,
+      "lease_payments_m": 5.448,
+      "sbc_expense_m": 8.778,
+      "sales_m": 898.255,
+      "net_income_m": 72.241,
+      "ebitda_m": 121.443,
+      "adjusted_ebitda_m": 133.33,
+      "source_id": "HPS_FY2025"
+    },
+    "nine_months_2025": {
+      "cfo_m": -5.103,
+      "working_capital_change_m": -73.558,
+      "capex_m": 27.048,
+      "interest_paid_m": 1.426,
+      "lease_payments_m": 4.944,
+      "sbc_expense_m": -0.264,
+      "sales_m": 644.163,
+      "net_income_m": 57.038,
+      "ebitda_m": 93.163,
+      "adjusted_ebitda_m": 94.603,
+      "source_id": "HPS_Q3_2025"
+    },
+    "nine_months_2026": {
+      "cfo_m": 81.04,
+      "working_capital_change_m": -45.547,
+      "capex_m": 23.454,
+      "interest_paid_m": 9.759,
+      "lease_payments_m": 5.713,
+      "sbc_expense_m": 26.55,
+      "sales_m": 1035.905,
+      "net_income_m": 56.655,
+      "ebitda_m": 125.532,
+      "adjusted_ebitda_m": 178.333,
+      "source_id": "HPS_Q3_2026"
+    }
+  },
+  "balance_sheet": {
+    "gross_debt_m": 496.859,
+    "cash_m": 133.963,
+    "net_debt_excluding_leases_m": 352.917,
+    "lease_liabilities_m": 60.473,
+    "net_debt_including_leases_m": 413.39,
+    "as_of": "2026-09-26"
+  },
+  "scenario_assumptions": {
+    "fcf_per_share_growth_rates": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "terminal_price_to_fcf_multiples": [
+      18,
+      22,
+      26
+    ],
+    "horizons_years": [
+      5,
+      10
+    ],
+    "no_dividend_reinvestment": true,
+    "constant_share_count": true,
+    "no_net_debt_change": true,
+    "no_additional_acquisitions_or_buybacks": true
+  },
+  "sources": [
+    {
+      "id": "HPS_FY2025",
+      "published": "2026-03-19",
+      "url": "https://americas.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2025-Annual-Report-and-Q4-2024-PR/2025-HPS-Annual-Report-031926-FP.pdf",
+      "note": "Audited FY2025 CFO, working capital, capex, interest paid, lease payments, SBC, EBITDA and sales"
+    },
+    {
+      "id": "HPS_Q3_2025",
+      "published": "2025-10-23",
+      "url": "https://americas.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/HPS-Q3-2025-Report---102325-FP.pdf",
+      "note": "9M2025 comparative inputs including CFO, interest paid and lease payments"
+    },
+    {
+      "id": "HPS_Q3_2026",
+      "published": "2026-10-29",
+      "url": "https://americas.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+      "note": "9M2026 and comparative 9M2025 cash flow, EBITDA, share count, debt and lease liabilities"
+    },
+    {
+      "id": "HPS_PRICE_20261207",
+      "published": "2026-12-07",
+      "url": "https://stockanalysis.com/quote/tsx/HPS.A/history/",
+      "note": "Delayed HPS.A quote on 2026-12-07 11:00 ET; use as the valuation snapshot, not a closing price"
+    }
+  ],
+  "caveats": [
+    "TTM is FY2025 + 9M2026 - 9M2025; this is a trailing bridge, not a forecast.",
+    "Cash interest paid and lease payments are reported in financing activities, so they are subtracted from CFO-based FCF to estimate cash available to equity.",
+    "Lease-payment presentation is reported as lease-liability payments in FY2025 and as lease-liabilities-and-interest in the 9M2026 statement; 9M2025 is the comparative line.",
+    "Share-based compensation is liability-classified and is treated as an economic compensation cost in the normalized proxy; the separate award roll-forward is in hpsa_share_awards_2026q3.json.",
+    "The 2026 TTM includes only one full quarter of AEG and includes Micron from Q4 2024; reported growth is not purely organic.",
+    "The model excludes acquisition purchase consideration from recurring FCF, future Fort Worth growth capex, future changes in net debt, future dilution, and dividend reinvestment.",
+    "Scenario outputs are terminal-multiple sensitivities, not discounted cash-flow values or price targets."
+  ]
+}
