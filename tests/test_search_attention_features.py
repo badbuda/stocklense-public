@@ -39,6 +39,8 @@ Week,stock market,recession,credit crunch
         self.assertEqual(recession[1]["interest_index"], 12.0)
         self.assertIsNone(credit[0]["interest_index"])
         self.assertEqual(rows[0]["available_at"], "2026-12-07T17:00:00+00:00")
+        self.assertEqual(len(rows[0]["source_snapshot_sha256"]), 64)
+        self.assertTrue(all(row["source_snapshot_sha256"] == rows[0]["source_snapshot_sha256"] for row in rows))
         self.assertTrue(rows[0]["is_historical_backfill"])
 
     def test_ui_csv_requires_anchor_term(self):
