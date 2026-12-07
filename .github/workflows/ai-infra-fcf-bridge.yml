@@ -6,6 +6,8 @@ on:
       - "data/ai_infra_fcf_snapshot_20261207.json"
       - "data/ai_infra_fcf_history_20241231_to_20260930.json"
       - "data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json"
+      - "data/hpsa_quarterly_fcf_ytd_2023q3_2026q3.json"
+      - "data/hpsa_quarterly_fcf_2023q4_2026q3.json"
       - "tests/test_hpsa_quarterly_fcf_from_ytd.py"
       - "research/fcf/**"
       - "tests/test_ai_infra_fcf_bridge.py"
@@ -41,16 +43,28 @@ jobs:
         run: |
           python research/fcf/hpsa_quarterly_fcf_from_ytd.py \
             --input data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json \
-            --output-dir /tmp/stocklens-hpsa-quarterly-fcf
+            --output-dir /tmp/stocklens-hpsa-quarterly-fcf-six
+          python research/fcf/hpsa_quarterly_fcf_from_ytd.py \
+            --input data/hpsa_quarterly_fcf_ytd_2023q3_2026q3.json \
+            --output-dir /tmp/stocklens-hpsa-quarterly-fcf-twelve
           python - <<'PY'
           import json
           from pathlib import Path
-          rows=json.loads(Path('/tmp/stocklens-hpsa-quarterly-fcf/hpsa_quarterly_fcf_2025q1_2026q3.json').read_text())['rows']
-          assert len(rows)==6
-          assert round(sum(x['reported_fcf_m'] for x in rows if x['fiscal_year']==2025),3)==-32.151
-          assert round(sum(x['pre_working_capital_fcf_m'] for x in rows if x['fiscal_year']==2026),3)==103.133
-          assert round(rows[-1]['net_change_in_non_cash_working_capital_m'],3)==22.685
-          print('PASS: six HPS quarters reconcile to both 9M filings')
+          six_dir=Path('/tmp/stocklens-hpsa-quarterly-fcf-six')
+          twelve_dir=Path('/tmp/stocklens-hpsa-quarterly-fcf-twelve')
+          six=json.loads((six_dir/'hpsa_quarterly_fcf_2025q1_2026q3.json').read_text())
+          twelve=json.loads((twelve_dir/'hpsa_quarterly_fcf_2023q4_2026q3.json').read_text())
+          committed=json.loads(Path('data/hpsa_quarterly_fcf_2023q4_2026q3.json').read_text())
+          assert len(six['rows'])==6
+          assert len(twelve['rows'])==12
+          assert twelve==committed
+          assert round(sum(x['reported_fcf_m'] for x in six['rows'] if x['fiscal_year']==2025),3)==-32.151
+          assert round(sum(x['pre_working_capital_fcf_m'] for x in six['rows'] if x['fiscal_year']==2026),3)==103.133
+          assert round(sum(x['reported_fcf_m'] for x in twelve['rows'] if x['fiscal_year']==2024),3)==24.047
+          assert round(sum(x['reported_fcf_m'] for x in twelve['rows'] if x['fiscal_year']==2025),3)==-8.782
+          assert twelve['rows'][0]['availability_date']=='2024-10-29'
+          assert round(twelve['rows'][-1]['net_change_in_non_cash_working_capital_m'],3)==22.685
+          print('PASS: six-quarter and twelve-quarter HPS panels rebuild and reconcile')
           PY
       - name: Verify issuer and historical coverage
         run: |
