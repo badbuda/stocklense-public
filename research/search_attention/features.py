@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 from collections import defaultdict
 from datetime import date, datetime, timezone
@@ -60,7 +61,7 @@ def validate_metadata(metadata: Mapping[str, str]) -> None:
 
 
 def parse_google_trends_csv(
-    csv_text: str,
+    csv_text: str | bytes,
     metadata: Mapping[str, str],
 ) -> list[dict]:
     """Parse a Google Trends Explore CSV and preserve scale/availability metadata.
@@ -75,7 +76,10 @@ def parse_google_trends_csv(
     if metadata["scale_method"] != "ui_0_100":
         raise ValueError("UI CSV parser requires scale_method='ui_0_100'")
 
-    rows = list(csv.reader(io.StringIO(csv_text.lstrip("\ufeff"))))
+    raw_bytes = csv_text if isinstance(csv_text, bytes) else csv_text.encode("utf-8")
+    decoded_text = raw_bytes.decode("utf-8-sig")
+    source_snapshot_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    rows = list(csv.reader(io.StringIO(decoded_text)))
     header_index = None
     for index, row in enumerate(rows):
         if row and row[0].strip().casefold() in DATE_HEADERS and len(row) >= 2:
@@ -116,6 +120,7 @@ def parse_google_trends_csv(
                     "is_censored": censored,
                     "is_historical_backfill": (retrieved_date - period_date).days > 7,
                     "available_at": retrieved_at,
+                    "source_snapshot_sha256": source_snapshot_sha256,
                     "source": metadata["source"],
                     "geo": metadata["geo"],
                     "timeframe": metadata["timeframe"],
