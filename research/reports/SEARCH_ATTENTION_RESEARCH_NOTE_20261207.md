@@ -74,6 +74,25 @@ The first registry contains seven cohorts: crisis core, macro stress, safe haven
 
 Company names should use Google Trends Topics where available, while exact search terms and tickers should be separate variants. Web Search and News Search must be collected separately.
 
+
+### CSV ingestion command
+
+A weekly Google Trends UI export can be ingested without network credentials:
+
+1. Export the CSV from Google Trends Explore.
+2. Copy and edit the [metadata template](../data/google_trends_metadata_template_20261207.json), especially retrieval timestamp, geography, anchor and batch ID.
+3. Run:
+
+\`\`\`bash
+python -m research.search_attention.ingest_csv \\
+  --csv /path/to/google_trends_export.csv \\
+  --metadata /path/to/google_trends_metadata.json \\
+  --archive-root /path/to/search_attention/raw \\
+  --parsed-output /path/to/search_attention/observations.json
+\`\`\`
+
+The command stores the exact raw bytes in a content-addressed archive, writes a metadata sidecar and emits parsed observations with the same SHA-256.
+
 ## Backtest protocol — mandatory before StockLens integration
 
 1. **Data capture:** archive raw CSV/API response, retrieval timestamp, source, geography, property, query type, anchor, timeframe and SHA-256. Historical backfills are exploratory; only snapshots captured near the period are point-in-time eligible.
