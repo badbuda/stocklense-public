@@ -624,6 +624,11 @@
     ".github/workflows/epoch5-daily-audit.yml": "66d47582d99d73847052dad251df680e773960e1",
     "infra/aws/epoch5_daily_audit.py": "55e01a8264dc8a36132c8200579ee011e4bce721",
     "tests/test_epoch5_daily_accounting.py": "fa8bab219c848b5df18fdd2dd6588a7e7c719728",
-    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15"
+    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15",
+    "research/search_attention/__init__.py": "73fe8b5ad492ceb12794349d3732bda74e2188c9",
+    "research/search_attention/features.py": "e0a55a1e7c378cc1348485d9b69f08966781a221",
+    "research/search_attention/sql/google_trends_top_rising_us.sql": "82cce57f67b56fef291382d21e3c18bbd7741b97",
+    "tests/test_search_attention_features.py": "777bb9d97445676dd38c3e103a6562be86cb3c9c",
+    ".github/workflows/search-attention-validation.yml": "ac09b2faf17f8b25cdf868a44b49a9a2a0ce89f3"
   }
 }
