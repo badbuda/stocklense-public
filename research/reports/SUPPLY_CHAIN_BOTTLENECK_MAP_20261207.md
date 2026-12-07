@@ -178,6 +178,23 @@ Hammond Power Solutions is the most interesting new addition in this batch becau
 - Consolidated sales growth of 104.4% includes the first full quarter of AEG, acquired for CAD 323.1M cash. AEG's Integrated Electrical Solutions segment added CAD 90.8M of Q3 sales, with some data-center shipments but no separate AI revenue disclosure.
 - At September 26, gross borrowings were CAD 496.9M and net debt excluding capital leases CAD 352.9M. A new Fort Worth factory represents an approximately CAD 50M investment.
 
+The Q3 report also provides an eight-quarter history (2024-Q4 through 2026-Q3), which I transcribed into a point-in-time panel:
+
+| Quarter | Sales (CAD M) | YoY sales growth | Adjusted EBITDA margin |
+|---|---:|---:|---:|
+| 2024-Q4 | 208.5 | — | 15.6% |
+| 2025-Q1 | 201.4 | — | 15.4% |
+| 2025-Q2 | 224.4 | — | 14.9% |
+| 2025-Q3 | 218.3 | — | 13.9% |
+| 2025-Q4 | 254.1 | 21.9% | 15.2% |
+| 2026-Q1 | 264.8 | 31.5% | 15.5% |
+| 2026-Q2 | 324.8 | 44.7% | 16.4% |
+| 2026-Q3 | 446.3 | 104.4% reported | 18.8% reported |
+
+The 104.4% Q3 headline includes CAD 81.1M of AEG contribution. Subtracting that disclosed amount gives a rough comparable sales base of CAD 365.2M, or approximately **67.3% growth** against Q3 2025. This is not a formal organic-growth measure, but it shows that the existing business was also expanding rapidly. The Power Magnetics segment itself grew 66.1%.
+
+The eight-quarter panel is available at [hpsa_quarterly_panel_2024q4_2026q3.json](https://github.com/badbuda/stocklense-public/blob/research/supply-chain-bottleneck-map-dec07/research/data/hpsa_quarterly_panel_2024q4_2026q3.json). It preserves reported values and explicitly flags the Micron and AEG acquisition effects, the short backlog tenor, and the distinction between operating-line net cash and total net debt.
+
 At an approximate CAD 2.18B market cap, 16.4x forward earnings and 1.77x sales, HPS.A is a smaller-cap candidate with direct transformer exposure. But it has already rerated dramatically: the five-year share-price gain was about 1,589% to the December 4 snapshot. The current valuation is not a distressed entry, and the AEG acquisition adds leverage.
 
 **Why it matters:** unlike a generic electrification theme, the company explicitly says its power-magnetics backlog grew because of data-center project orders and its US transformer shipments increased due to data-center demand. This is a stronger disclosure link than several other adjacent suppliers.
