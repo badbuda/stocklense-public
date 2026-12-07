@@ -197,6 +197,10 @@ The eight-quarter panel is available at [hpsa_quarterly_panel_2024q4_2026q3.json
 
 At an approximate CAD 2.18B market cap, 16.4x forward earnings and 1.77x sales, HPS.A is a smaller-cap candidate with direct transformer exposure. But it has already rerated dramatically: the five-year share-price gain was about 1,589% to the December 4 snapshot. The current valuation is not a distressed entry, and the AEG acquisition adds leverage.
 
+**10x hurdle — reverse valuation, not a forecast:** with an approximate CAD 2.18B market cap, a 10x outcome would imply CAD 21.8B equity value. Using the current 1.77x sales multiple, that would require roughly CAD 12.3B annual revenue — about 9.5x the current ~CAD 1.29B run rate, or approximately 25.3% annual revenue growth for ten years. If the market eventually paid 3x sales, the required revenue would still be about CAD 7.3B (5.6x current, 18.9% annual growth). At 5x sales, the requirement falls to CAD 4.36B (3.4x current, 13.0% annual growth), but 5x sales would itself be a substantial re-rating for an industrial transformer supplier. This is a simplified market-cap/sales sensitivity: it excludes debt changes, dilution, margins, taxes and future capital requirements.
+
+
+
 #### Hammond versus Powell — two different transformer opportunities
 
 | Dimension | Hammond Power Solutions | Powell Industries |
