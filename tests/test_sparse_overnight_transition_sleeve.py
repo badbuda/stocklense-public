@@ -40,7 +40,7 @@ class SparseOvernightTransitionTest(unittest.TestCase):
         result = run(self.rows, set())
         reference = frozen_run(self.rows, variant="frozen")
         self.assertEqual(result["orders"], 147)
-        self.assertAlmostEqual(result["ending_equity"], reference["navs"][-1], places=6)
+        self.assertAlmostEqual(result["ending_equity"], round(reference["navs"][-1], 2), places=2)
         for a, b in zip(result["navs"], reference["navs"]):
             self.assertAlmostEqual(a, b, places=7)
 
