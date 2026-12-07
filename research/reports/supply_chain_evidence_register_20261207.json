@@ -230,6 +230,169 @@
         "Electrical steel and copper input-cost pass-through",
         "Utility capex plans and data-center interconnection queues"
       ]
+    },
+    {
+      "id": "SAMSUNG_HBM4_LAUNCH_2026",
+      "company": "Samsung Electronics",
+      "segment": "HBM4 memory",
+      "published": "2026-02-12",
+      "source_type": "company product and production announcement",
+      "url": "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+      "reported_facts": [
+        "Samsung announced HBM4 mass production and commercial shipments to customers.",
+        "The company reported HBM4 transfer speeds of 11.7 Gbps, with capability up to 13 Gbps.",
+        "Samsung expected HBM sales to more than triple in 2026 versus 2025 and planned to expand HBM4 capacity."
+      ],
+      "management_outlook": [
+        "HBM4E sampling was expected in the second half of 2026; custom HBM samples were expected in 2027."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The February announcement is an early-year launch statement; actual Q3 product mix and yields need to be checked.",
+        "Samsung's production ramp adds competitive supply and may reduce scarcity rents for incumbent HBM suppliers."
+      ],
+      "next_data": [
+        "Quarterly HBM4 revenue and bit shipments",
+        "HBM4 yields and customer qualifications",
+        "2027 capacity additions and pricing"
+      ]
+    },
+    {
+      "id": "SAMSUNG_Q3_2026",
+      "company": "Samsung Electronics",
+      "segment": "AI memory and HBM4",
+      "published": "2026-10-29",
+      "source_type": "company quarterly earnings release",
+      "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results?full=1",
+      "reported_facts": [
+        "Q3 2026 consolidated revenue was KRW 195.3 trillion and operating profit KRW 107.4 trillion.",
+        "The Device Solutions division reported KRW 147.1 trillion revenue and KRW 106.5 trillion operating profit.",
+        "The Memory Business recorded an all-time high quarterly revenue and operating profit amid capacity constraints; Samsung said HBM4 sales were significantly scaled up.",
+        "Q3 capex was KRW 29 trillion; full-year 2026 capex was expected to be approximately KRW 84.4 trillion, including KRW 76.8 trillion in Device Solutions."
+      ],
+      "management_outlook": [
+        "Samsung expected AI-driven demand in 2027 to far exceed industry supply compared with 2026 and planned to increase HBM, server DRAM and SSD sales."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The consolidated results include businesses outside memory; do not attribute total profit to HBM.",
+        "The demand/supply forecast is management outlook and must be separated from realized orders.",
+        "Large capacity investments by Samsung and peers can eventually ease scarcity."
+      ],
+      "next_data": [
+        "Memory-only revenue, operating profit and HBM mix",
+        "HBM4 capacity, yield, ASP and customer mix",
+        "2027 capex and supply additions"
+      ]
+    },
+    {
+      "id": "MICRON_FY26_Q4",
+      "company": "Micron",
+      "segment": "Memory, HBM and AI data-center memory",
+      "published": "2026-09-30",
+      "source_type": "company fiscal Q4 and full-year earnings release",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx",
+      "reported_facts": [
+        "Fiscal Q4 2026 revenue was USD 54.23 billion versus USD 11.32 billion in Q4 2025; FY2026 revenue was USD 133.19 billion versus USD 37.38 billion in FY2025.",
+        "Q4 GAAP gross margin was 86.8%; Q4 operating cash flow was USD 43.97 billion.",
+        "Q4 adjusted free cash flow was USD 33.20 billion; FY2026 adjusted free cash flow was USD 62.31 billion; FY2026 net capex was USD 27.37 billion.",
+        "Cloud Memory Business Unit Q4 revenue was USD 16.283 billion; Core Data Center Business Unit revenue was USD 18.002 billion.",
+        "Micron reported USD 12.747 billion in proceeds from customer contract-liability deposits during FY2026."
+      ],
+      "management_outlook": [
+        "Micron expected an even stronger FY2027 and said Strategic Customer Agreements increased confidence in performance durability."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "These exceptional margins and growth rates may reflect a cyclical peak and must not be extrapolated linearly.",
+        "Customer contract-liability deposits are not recognized revenue and create delivery obligations.",
+        "The release combines HBM with other memory products; HBM-specific revenue and margins need separate evidence."
+      ],
+      "next_data": [
+        "HBM-specific shipments, ASP and revenue mix",
+        "Strategic Customer Agreement terms, duration and cancellation conditions",
+        "Capacity additions, yield, capex and cash conversion",
+        "Customer concentration and supply from Samsung/SK hynix"
+      ]
+    },
+    {
+      "id": "FABRINET_FY27_Q1",
+      "company": "Fabrinet",
+      "segment": "Optical component manufacturing and advanced packaging",
+      "published": "2026-11-02",
+      "source_type": "company fiscal Q1 2027 earnings release",
+      "url": "https://investor.fabrinet.com/news-releases/news-release-details/fabrinet-announces-first-quarter-fiscal-year-2027-financial",
+      "reported_facts": [
+        "Fiscal Q1 2027 revenue was USD 1.4745 billion versus USD 978.1 million a year earlier, an increase of 51%.",
+        "GAAP net income was USD 103.5 million versus USD 95.9 million a year earlier, an increase of about 8%.",
+        "GAAP net margin therefore declined from approximately 9.8% to 7.0% despite rapid revenue growth.",
+        "Management guided fiscal Q2 2027 revenue to USD 1.6-1.65 billion."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Revenue growth does not translate one-for-one into earnings; mix, pricing and manufacturing costs matter.",
+        "Need to separate optical communications from other manufacturing programs and customer concentration."
+      ],
+      "next_data": [
+        "Optical communications revenue and program mix",
+        "Gross margin and operating margin by quarter",
+        "Customer concentration, backlog and new-program ramps",
+        "Capex and working-capital conversion"
+      ]
+    },
+    {
+      "id": "SCHNEIDER_Q3_2026",
+      "company": "Schneider Electric",
+      "segment": "Data-center electrical infrastructure and energy management",
+      "published": "2026-10-16",
+      "source_type": "company Q3 2026 revenue release",
+      "url": "https://www.se.com/ww/en/about-us/investor-relations/financial-results/",
+      "reported_facts": [
+        "Q3 2026 revenue was EUR 11.5 billion, up 17% organically, a record quarterly result.",
+        "Schneider said data-center demand grew at a triple-digit rate in the quarter and backlog reached a record level.",
+        "The company upgraded its 2026 financial target."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The cited financial-results page includes company commentary; obtain the complete Q3 release and detailed segment split for modeling.",
+        "Data-center demand is only one part of the group; do not attribute all revenue growth to AI."
+      ],
+      "next_data": [
+        "Data-center-specific revenue and backlog",
+        "Energy Management orders and backlog conversion",
+        "North America versus Europe mix",
+        "Margins, capex and cash conversion"
+      ]
+    },
+    {
+      "id": "SCHNEIDER_LIQUID_COOLING_EXPANSION",
+      "company": "Schneider Electric",
+      "segment": "Liquid cooling manufacturing capacity",
+      "published": "2026-11-25",
+      "source_type": "company manufacturing-capacity announcement",
+      "url": "https://www.se.com/uk/en/about-us/newsroom/news/press-releases/Schneider-Electric-industrialises-European-liquid-cooling-manufacturing-capacity-to-underpin-AI-data-centre-demand-6b06a4e7e9b60ef0230a1d8f/",
+      "reported_facts": [
+        "Schneider said it would increase Cooling Distribution Unit manufacturing capacity by 100% at its Italian facility, with expansion expected from January 2027.",
+        "Chiller manufacturing capacity was planned to increase by 50% by the end of 2026.",
+        "A new cooling test laboratory was planned to triple testing capacity by December 2027."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Capacity announcements are supply-response evidence, not proof of orders or utilization.",
+        "The expansion follows the Motivair acquisition; organic versus acquired contribution must be separated."
+      ],
+      "next_data": [
+        "CDU and chiller utilization after expansion",
+        "Order backlog and shipments by product",
+        "Customer concentration and gross margins",
+        "Capex and incremental return on invested capital"
+      ]
     }
   ],
   "methodology_rules": [
