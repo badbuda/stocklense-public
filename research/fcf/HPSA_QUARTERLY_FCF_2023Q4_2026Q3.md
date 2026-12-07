@@ -48,7 +48,26 @@ The quarterly differences reconcile to the cumulative filings for FY2024, FY2025
 3. The reported FCF change between those rolling four-quarter windows is CAD 100.456M. Pre-WC FCF improved by CAD 54.222M; the remaining CAD 46.234M corresponds to the smaller cumulative working-capital cash use (CAD 36.042M versus CAD 82.276M). This is an arithmetic attribution, not proof of a permanent operating improvement.
 4. **Q3 2026 is unusually influential.** It contributed CAD 67.564M of reported FCF in one quarter. A CAD 22.685M working-capital cash source reduces the quarter's pre-WC FCF to CAD 44.879M. That is still positive, but it is not a safe run-rate assumption.
 5. **Acquisition comparability matters.** Q1-Q3 2025 include Micron, acquired in Q4 2024. Q3 2026 is the first full quarter including AEG after the acquisition on 29 June 2026. The 2026 comparison is therefore not purely organic.
-6. **Share-based compensation remains an unresolved cash-quality adjustment.** Cash-flow statements add back non-cash share-based compensation. HPS has liability-classified DSU/PSU/RSU awards; this panel does not yet reconcile award expense, liability movements, and actual cash settlements. Do not treat pre-WC FCF as owner earnings until that bridge is complete.
+6. **Share-based compensation has a first 9M2026 reconciliation.** The Q3 2026 filing reports CAD 26.550M of share-based compensation addbacks, split between DSUs (CAD 18.662M) and PSU/RSUs (CAD 7.888M). A separate award bridge now reconciles the DSU cash settlement to unit count × reported settlement price and infers the PSU/RSU settlement from its liability roll-forward. This does not yet establish a full multi-year per-share dilution/cash-cost history.
+
+## Cash-settled / liability-classified share awards — 9M2026
+
+The Q3 2026 filing provides a useful bridge between compensation expense, liabilities and settlements:
+
+| Award type | Opening liability | Expense | Settlement | Closing liability | Settlement evidence |
+|---|---:|---:|---:|---:|---|
+| DSUs | 23.195 | 18.662 | 14.150 | 27.707 | 49,074 units × CAD 288.35 = CAD 14.150M; agrees with opening + expense − closing |
+| PSU/RSUs | 10.567 | 7.888 | 10.370 | 8.085 | Inferred from opening + expense − closing; separate cash amount is not disclosed |
+| **Total** | **33.762** | **26.550** | **24.520** | **35.792** | **Net liability increase CAD 2.030M** |
+
+The CAD 26.550M total award expense exactly matches the share-based-compensation addback in the cash-flow statement. Both award liabilities are included in accounts payable and accrued liabilities. The working-capital note reports a CAD 29.891M cash source from accounts payable and accrued liabilities, within total non-cash working-capital use of CAD 45.547M.
+
+This matters because pre-WC FCF of CAD 103.133M removes working-capital movements and also removes the cash-settlement/liability movement embedded in accrued liabilities. Two diagnostic views are therefore retained:
+
+- **Pre-WC FCF less actual/inferred cash settlements:** CAD 78.613M. This preserves the cash settlements but still retains the CAD 2.030M net award-liability build.
+- **Pre-WC FCF less the full award expense:** CAD 76.583M. This is the more conservative owner-cost proxy; it treats the compensation expense as an economic cost rather than relying on settlement timing.
+
+The CAD 2.030M difference between these two views is the net increase in award liabilities. Neither adjusted figure is issuer-defined FCF. Do not subtract award settlements again from reported FCF of CAD 57.586M; the reported cash-flow measure already includes operating cash movements.
 
 ## Decision
 
