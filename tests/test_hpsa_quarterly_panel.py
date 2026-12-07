@@ -1,6 +1,8 @@
 import importlib.util
+import csv
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +37,19 @@ class HPSAQuarterlyPanelTests(unittest.TestCase):
         q = mod.analyze(PANEL)[-1]
         self.assertAlmostEqual(q["sales_yoy_pct"], 100 * (446.263 / 218.341 - 1), places=8)
         self.assertAlmostEqual(q["adjusted_ebitda_yoy_pct"], 100 * (84.045 / 30.290 - 1), places=8)
+
+    def test_csv_writer_accepts_optional_source_provenance_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_path = root / "panel.json"
+            input_path.write_text(json.dumps(PANEL))
+            output_dir = root / "out"
+            mod.write_outputs(input_path, output_dir)
+            with (output_dir / "hpsa_12q_operating_cash_conversion.csv").open(newline="") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(rows[7]["fx_source_id"], "HAMMOND_Q3_2026")
+            self.assertIn("fx_note", rows[7])
 
     def test_duplicate_periods_fail_closed(self):
         broken = dict(PANEL)
