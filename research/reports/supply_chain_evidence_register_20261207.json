@@ -463,21 +463,30 @@
         "Q3 2026 GAAP revenue was USD 269.9M versus USD 118.6M a year earlier and USD 191.9M in Q2 2026.",
         "Management reported manufacturing equipment capacity approaching 330,000 units per month.",
         "Management expected to have sufficient equipment installed to produce more than 500,000 800G/1.6T pieces per month by year-end 2026 and more than 1 million per month by year-end 2027.",
-        "Management said the 2027 US capacity expansion was taking longer than expected partly because of delays in obtaining electrical power."
+        "Management said the 2027 US capacity expansion was taking longer than expected partly because of delays in obtaining electrical power.",
+        "Q3 data-center revenue was USD 155.6M, 57.7% of total revenue, up 254.2% year over year; nine-month data-center revenue was USD 344.7M, up 185.4%.",
+        "Nine-month 2026 capital expenditures were approximately USD 702.1M; inventory increased by approximately USD 186.6M during the nine months.",
+        "Cash and cash equivalents were USD 605.4M at September 30, 2026; accounts receivable were USD 413.8M and inventories USD 378.0M.",
+        "Top ten customers represented 99% of nine-month revenue. Digicomm represented 56.7% of accounts receivable and 41.9% of nine-month revenue, primarily CATV revenue; this is not the unnamed Tier-1 hyperscaler LTA customer."
       ],
       "evidence_strength": "strong",
       "research_priority": "very_high",
       "risks_and_unknowns": [
         "The capacity targets are forward-looking and depend on power availability and construction execution.",
         "The company remained unprofitable on a trailing basis in the 2026-12-04 market snapshot.",
-        "Shares outstanding increased sharply year over year; financing and dilution must be modeled."
+        "Shares outstanding increased sharply year over year; financing and dilution must be modeled.",
+        "Nine-month capex exceeded nine-month revenue, and inventory/receivables grew sharply during the ramp.",
+        "Customer concentration is high; the named Digicomm exposure is primarily CATV, while the Tier-1 data-center LTA customer is undisclosed. Do not conflate them."
       ],
       "next_data": [
         "Monthly installed and qualified capacity versus actual shipments",
         "800G/1.6T mix, yield and gross margin",
         "Capex, cash runway, debt and share issuance",
-        "Customer LTA shipment and payment performance"
-      ]
+        "Customer LTA shipment and payment performance",
+        "Quarterly capex, cash conversion and financing runway",
+        "800G/1.6T backlog, shipment conversion and customer-level concentration"
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm"
     },
     {
       "id": "AOI_TIER1_LTA_2026",
@@ -496,13 +505,42 @@
       "risks_and_unknowns": [
         "The customer did not commit capital, so AOI must fund the capacity ramp and bear execution risk.",
         "The identity of the customer is not disclosed in the announcement.",
-        "Need to verify contract cancellation terms, minimum-purchase enforcement, pricing, margins, delivery schedule and customer credit."
+        "Need to verify contract cancellation terms, minimum-purchase enforcement, pricing, margins, delivery schedule and customer credit.",
+        "The minimum 2027 800G purchase commitment is roughly 3.3x annualized nine-month 2026 data-center revenue, making capacity funding and shipment execution critical."
       ],
       "next_data": [
         "SEC filing terms and any material contract exhibits",
         "Quarterly LTA shipment and revenue recognition",
         "Capex and working-capital funding needs",
         "Customer concentration and collection performance"
+      ]
+    },
+    {
+      "id": "AOI_10Q_2026Q3",
+      "company": "Applied Optoelectronics",
+      "segment": "Financial capacity, customer concentration and optical manufacturing ramp",
+      "published": "2026-11-05",
+      "source_type": "SEC Form 10-Q for quarter ended 2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+      "reported_facts": [
+        "Nine-month 2026 capital expenditures were approximately USD 702.1M, compared with nine-month revenue of USD 612.9M.",
+        "Inventory increased by approximately USD 186.6M over the first nine months of 2026; accounts payable increased by approximately USD 347.5M.",
+        "Cash and cash equivalents were USD 605.4M at September 30, 2026; accounts receivable were USD 413.8M and inventory USD 378.0M.",
+        "Top ten customers represented 99% of nine-month revenue. Digicomm represented 56.7% of accounts receivable and 41.9% of nine-month revenue, primarily CATV revenue.",
+        "Nine-month data-center revenue was USD 344.7M, up 185.4% year over year."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "Capital expenditure is exceptionally high relative to current revenue, and inventory/receivables are absorbing working capital.",
+        "Digicomm concentration relates primarily to CATV; the Tier-1 hyperscaler customer in the new optical LTA is not identified and should not be assumed to be Digicomm.",
+        "Need to reconcile customer prepayments, convertible notes, capex commitments and cash runway before inferring funding sufficiency."
+      ],
+      "next_data": [
+        "Cash flow from operations and capex guidance for Q4 2026 and FY2027",
+        "Convertible-note maturity, conversion price and dilution sensitivity",
+        "Accounts receivable aging and collection timing",
+        "Customer-by-customer data-center revenue and LTA delivery schedule"
       ]
     }
   ],
