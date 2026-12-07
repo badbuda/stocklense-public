@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 from research.search_attention.archive import archive_google_trends_snapshot
+from research.search_attention.ingest_csv import ingest_csv_bytes
 from research.search_attention.features import (
     aggregate_group_features,
     compute_attention_features,
@@ -127,6 +128,16 @@ Week,stock market,recession,credit crunch
         self.assertEqual(stored, raw)
         self.assertEqual(result["sha256"], expected)
         self.assertEqual(sidecar["source_snapshot_sha256"], expected)
+
+    def test_ingest_csv_archives_and_emits_parsed_rows(self):
+        raw = b"Week,stock market,recession\n2026-11-29,100,18\n"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            parsed = Path(temp_dir) / "parsed" / "observations.json"
+            result = ingest_csv_bytes(raw, META, Path(temp_dir) / "archive", parsed)
+            saved = json.loads(parsed.read_text(encoding="utf-8"))
+        self.assertEqual(result["row_count"], 2)
+        self.assertEqual(len(saved), 2)
+        self.assertEqual(saved[0]["source_snapshot_sha256"], result["source_snapshot_sha256"])
 
 
 if __name__ == "__main__":
