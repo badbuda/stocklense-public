@@ -60,6 +60,10 @@ FCF yields use approximate market-cap snapshots: HPS.A CAD 2.18B, POWL USD 5.81B
 - At 30 September, gross debt was USD 2.1966B and cash USD 1.1218B (pre-acquisition net debt about USD 1.075B).
 - Maverick Power closed on 1 October for approximately USD 1.75B cash. The filing disclosed approximately USD 1.65B of new indebtedness incurred in connection with the acquisition and potential additional cash consideration up to USD 550M in 2027–28. The exact post-close cash balance and pro-forma net debt cannot be inferred from the 30 September balance sheet. The nine-month FCF excludes Maverick's post-close operations.
 
+## HPS.A quarterly FCF bridge
+
+A six-quarter discrete-quarter panel (2025-Q1 through 2026-Q3) has now been derived from cumulative YTD interim cash-flow statements. The new panel reconciles exactly to the Q3 2025 and Q3 2026 9M filings. The key point is that 2026-Q3 CFO included a CAD 22.685M working-capital cash source; reported quarterly FCF of CAD 67.564M falls to CAD 44.879M before that source. The six-quarter table, source IDs and YTD-difference methodology are documented in `research/fcf/HPSA_QUARTERLY_FCF_2025Q1_2026Q3.md` and `data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json`.
+
 ## Historical cross-check
 
 A first historical panel compares like-for-like periods: nine months for HPS.A and NVT, and full fiscal years for POWL.
