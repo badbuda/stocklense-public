@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "research/reports/supply_chain_evidence_register_20261207.json"
 MATRIX = ROOT / "research/reports/AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json"
 HPS_PANEL = ROOT / "research/data/hpsa_quarterly_panel_2024q4_2026q3.json"
+REPORT = ROOT / "research/reports/SUPPLY_CHAIN_BOTTLENECK_MAP_20261207.md"
 
 
 def load(path: Path):
@@ -103,6 +104,10 @@ def main() -> None:
     register = load(REGISTER)
     matrix = load(MATRIX)
     hps = load(HPS_PANEL)
+    require(REPORT.is_file(), "missing supply-chain bottleneck report")
+    report_text = REPORT.read_text(encoding="utf-8")
+    require("Hammond versus Powell" in report_text, "HPS/POWL comparison missing from report")
+    require("10x hurdle" in report_text, "HPS reverse-valuation hurdle missing from report")
     validate_register(register)
     validate_matrix(matrix)
     validate_hps_panel(hps)
