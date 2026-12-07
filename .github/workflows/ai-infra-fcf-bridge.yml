@@ -10,8 +10,10 @@ on:
       - "data/hpsa_quarterly_fcf_2023q4_2026q3.json"
       - "data/hpsa_share_awards_2026q3.json"
       - "data/hpsa_share_awards_2026q3_output.json"
+      - "data/hpsa_ttm_equity_fcf_20261208.json"
       - "tests/test_hpsa_quarterly_fcf_from_ytd.py"
       - "tests/test_hpsa_share_awards_bridge.py"
+      - "tests/test_hpsa_ttm_equity_fcf.py"
       - "research/fcf/**"
       - "tests/test_ai_infra_fcf_bridge.py"
       - "tests/test_ai_infra_fcf_history.py"
@@ -86,6 +88,24 @@ jobs:
           assert round(built['psu_rsu_cash_settlement_m'],3)==10.370
           assert round(built['expense_adjusted_pre_working_capital_fcf_m'],3)==76.583
           print('PASS: HPS share-award expense, settlement and liability bridge')
+          PY
+      - name: Run HPS TTM equity FCF tests
+        run: python -m unittest discover -s tests -p "test_hpsa_ttm_equity_fcf.py" -v
+      - name: Rebuild HPS TTM per-share FCF valuation
+        run: |
+          python research/fcf/hpsa_ttm_equity_fcf.py \
+            --input data/hpsa_ttm_equity_fcf_20261208.json \
+            --output /tmp/hpsa_ttm_equity_fcf_20261208.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result=json.loads(Path('/tmp/hpsa_ttm_equity_fcf_20261208.json').read_text())
+          assert round(result['ttm']['cash_to_equity_fcf_after_interest_and_leases_m'],3)==62.529
+          assert round(result['ttm']['normalized_cash_to_equity_fcf_m'],3)==62.979
+          assert round(result['per_share_and_multiples']['normalized_cash_to_equity_fcf_per_share_cad'],2)==5.29
+          assert round(result['per_share_and_multiples']['price_to_normalized_cash_to_equity_fcf'],1)==34.1
+          assert round(next(x for x in result['ten_x_hurdle'] if x['terminal_price_to_fcf']==22)['required_10y_fcf_per_share_cagr_pct'],1)==31.5
+          print('PASS: HPS TTM equity FCF and 10x hurdle')
           PY
       - name: Verify issuer and historical coverage
         run: |
