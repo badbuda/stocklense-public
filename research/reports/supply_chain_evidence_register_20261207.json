@@ -925,6 +925,24 @@
         "Validate net debt and share count directly against Q3 filings",
         "Build a normalized mid-cycle valuation rather than relying on one snapshot"
       ]
+    },
+    {
+      "id": "HPS_Q3_2025",
+      "company": "Hammond Power Solutions",
+      "published": "2025-10-23",
+      "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/HPS-Q3-2025-Report---102325-FP.pdf",
+      "reported_facts": [
+        "Selected Annual and Quarterly Information, page 21: eight quarterly periods from 2023-Q4 through 2025-Q3 including revenue, operating income, EBITDA, adjusted EBITDA, net income, assets, liabilities, equity, operating cash/debt, operating cash flow, EPS, dividends and FX."
+      ]
+    },
+    {
+      "id": "HPS_Q3_2026_PANEL",
+      "company": "Hammond Power Solutions",
+      "published": "2026-10-29",
+      "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+      "reported_facts": [
+        "Selected Annual and Quarterly Information, page 30: eight quarterly periods from 2024-Q4 through 2026-Q3; four-quarter overlap with HPS Q3 2025 report. Q3 2026 includes first full quarter of AEG."
+      ]
     }
   ],
   "methodology_rules": [
@@ -1195,6 +1213,13 @@
       "periods": 8,
       "source_published": "2026-10-29",
       "description": "As-published eight-quarter financial panel, including sales, operating income, EBITDA, adjusted EBITDA, net income, assets, liabilities, operating cash, EPS, and FX; acquisition and debt caveats retained."
+    },
+    {
+      "id": "HPSA_12Q_PANEL_2023Q4_2026Q3",
+      "path": "research/data/hpsa_quarterly_panel_2023q4_2026q3.json",
+      "periods": 12,
+      "source_published": "2026-10-29",
+      "description": "As-published 12-quarter HPS operating/cash-flow panel from 2023-Q4 through 2026-Q3; includes four-quarter cross-report overlap, quarterly CFO, adjusted EBITDA, margins and acquisition caveats. CFO is not FCF."
     }
   ]
 }
