@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "purpose": "Pre-registered Google Trends query cohorts for StockLens Search. Search interest is attention, not absolute demand or sentiment.",
+  "default_capture": {
+    "geographies": [
+      "US",
+      "WORLD"
+    ],
+    "property": "web",
+    "category": "All categories",
+    "frequency": "weekly",
+    "retrieval_cadence": "weekly after the period closes",
+    "historical_backfill": "Exploratory only; retrieved_at must be retained and historical backfills must not be treated as if known at the period date.",
+    "anchor_policy": "Google Trends UI exports are request-normalized to 0-100. Reuse the same anchor term in every batch within a cohort; do not compare raw indices across different cohorts or separate exports without anchor calibration."
+  },
+  "cohorts": [
+    {
+      "id": "crisis_core",
+      "anchor_term": "stock market",
+      "purpose": "Early warning for recession, systemic stress and investor fear",
+      "terms": [
+        "recession",
+        "financial crisis",
+        "bank failure",
+        "credit crunch",
+        "stock market crash",
+        "layoffs"
+      ]
+    },
+    {
+      "id": "macro_stress",
+      "anchor_term": "stock market",
+      "purpose": "Macro stress, labor-market deterioration and liquidity concerns",
+      "terms": [
+        "unemployment",
+        "default",
+        "liquidity crisis",
+        "inflation",
+        "stagflation",
+        "oil shock"
+      ]
+    },
+    {
+      "id": "safe_haven",
+      "anchor_term": "gold",
+      "purpose": "Safe-haven attention and risk-off demand",
+      "terms": [
+        "silver price",
+        "treasury bonds",
+        "US dollar",
+        "Swiss franc",
+        "VIX"
+      ]
+    },
+    {
+      "id": "ai_infrastructure",
+      "anchor_term": "artificial intelligence",
+      "purpose": "Emerging AI compute and optical bottlenecks",
+      "terms": [
+        "AI data center",
+        "HBM4",
+        "high bandwidth memory",
+        "co-packaged optics",
+        "liquid cooling",
+        "800V data center"
+      ]
+    },
+    {
+      "id": "grid_and_energy",
+      "anchor_term": "power grid",
+      "purpose": "Physical power and commodity constraints",
+      "terms": [
+        "transformer shortage",
+        "data center power",
+        "copper shortage",
+        "electrical steel",
+        "uranium enrichment",
+        "gas turbine shortage"
+      ]
+    },
+    {
+      "id": "company_discovery_a",
+      "anchor_term": "NVIDIA",
+      "purpose": "Search attention around direct AI infrastructure suppliers",
+      "terms": [
+        "Hammond Power Solutions",
+        "Powell Industries",
+        "Applied Optoelectronics",
+        "Modine",
+        "nVent",
+        "Infineon"
+      ]
+    },
+    {
+      "id": "company_discovery_b",
+      "anchor_term": "NVIDIA",
+      "purpose": "Search attention around connectivity and semiconductor suppliers",
+      "terms": [
+        "Credo Technology",
+        "Astera Labs",
+        "Lumentum",
+        "SK hynix",
+        "Micron"
+      ]
+    }
+  ],
+  "rules": [
+    "Where Google Trends offers a matched Topic, prefer Topic for a company or broad concept; otherwise use exact Search term and record query_type.",
+    "Run Web Search and News Search as separate properties; do not mix them in one time series.",
+    "Capture US as the primary market-risk geography; use Worldwide and company-home geographies as separate experiments.",
+    "Keep tickers and company names as separate query variants only when they are unambiguous.",
+    "Add terms discovered in Top/Rising BigQuery data only after manual relevance review and record discovery_source."
+  ]
+}
