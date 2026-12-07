@@ -24,7 +24,7 @@ def require(condition: bool, message: str) -> None:
 def validate_register(data: dict) -> None:
     sources = data.get("sources", [])
     ids = [item.get("id") for item in sources]
-    require(len(sources) >= 27, f"expected >=27 source records, got {len(sources)}")
+    require(len(sources) >= 29, f"expected >=29 source records, got {len(sources)}")
     require(len(ids) == len(set(ids)), "duplicate source IDs")
     for item in sources:
         require(item.get("id"), "source missing id")
@@ -91,6 +91,9 @@ def validate_hps_panel(data: dict) -> None:
         expected_yoy = round((current["sales"] / prior["sales"] - 1) * 100, 1)
         require(abs(expected_yoy - yoy.get(period, 10_000)) <= 0.1,
                 f"sales YoY mismatch in {period}")
+    q2 = derived.get("latest_q2_2026", {})
+    require(q2.get("power_magnetics_backlog_yoy_pct") == 96.9,
+            "HPS Q2 backlog evidence mismatch")
     latest = derived.get("latest_q3_2026", {})
     require(latest.get("power_magnetics_backlog_yoy_pct") == 61.1,
             "HPS backlog evidence mismatch")
@@ -98,6 +101,11 @@ def validate_hps_panel(data: dict) -> None:
             "HPS sequential backlog caveat missing")
     require(latest.get("net_debt_ex_capital_leases_cad_m") == 352.917,
             "HPS net debt figure mismatch")
+    capacity = latest.get("fort_worth_capacity_plan", {})
+    require(capacity.get("initial_annual_capacity_cad_m") == 250,
+            "HPS Fort Worth initial capacity mismatch")
+    require(capacity.get("production_start") == "2027-Q4",
+            "HPS Fort Worth production-start milestone missing")
 
 
 def main() -> None:
@@ -108,6 +116,8 @@ def main() -> None:
     report_text = REPORT.read_text(encoding="utf-8")
     require("Hammond versus Powell" in report_text, "HPS/POWL comparison missing from report")
     require("10x hurdle" in report_text, "HPS reverse-valuation hurdle missing from report")
+    require("96.9%" in report_text and "CAD 250M" in report_text,
+            "HPS Q2 backlog or Fort Worth capacity evidence missing from report")
     validate_register(register)
     validate_matrix(matrix)
     validate_hps_panel(hps)
