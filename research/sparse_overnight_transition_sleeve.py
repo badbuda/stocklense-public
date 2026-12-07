@@ -112,7 +112,7 @@ class LCG:
 
 
 def matched_placebo(rows, actual, rng):
-    counts = Counter((rows[i]["date"][:4], float(rows[i]["l"])) for i in actual)
+    counts = Counter((rows[i]["date"][:4], float(rows[i]["l"])) for i in sorted(actual))
     pools = defaultdict(list)
     for i in range(1, len(rows)-1):
         key = (rows[i]["date"][:4], float(rows[i]["l"]))
