@@ -171,12 +171,12 @@ Sources: [FY2026 10-K](https://powellindustriesinc.gcs-web.com/static-files/cc23
 Hammond Power Solutions is the most interesting new addition in this batch because management directly links its transformer backlog and US shipments to data-center projects:
 
 - Q3 Power Magnetics sales were CAD 355.5M, up 66.1% year over year; US/Mexico Power Magnetics sales were CAD 288.7M, up 87.9%. Management explicitly attributed US growth to increased data-center shipments.
-- Power Magnetics backlog was 61.1% above Q3 2025, primarily due to large project orders driven by data-center activity.
-- Backlog fell 3.8% sequentially as shipments (excluding AEG) rose 12%. This is not necessarily demand deterioration: the company says higher throughput converted orders into revenue faster.
+- Power Magnetics backlog was 96.9% above Q2 2025 in Q2 2026, then 61.1% above Q3 2025 in Q3 2026; both reports attribute the elevated backlog primarily to large data-center project orders. Q2 US/Mexico sales were up 73.0% year over year, with management citing data-center shipments.
+- Backlog fell 6.9% sequentially in Q2 and 3.8% in Q3. In Q3, shipments excluding AEG rose 12% sequentially. This is not necessarily demand deterioration: HPS says higher throughput converted orders into revenue faster. The sequence shows strong year-over-year demand, but also that backlog is being worked down as capacity and shipments rise.
 - The backlog tenor is relatively short: typically 6-8 weeks for standard/configured products, six months for custom products and a weighted average of about 2-3 quarters.
 - Power Magnetics gross margin was 34.3%, up 460 bps year over year. Group Q3 adjusted EBITDA was CAD 84M and cash generated from operations CAD 76M.
 - Consolidated sales growth of 104.4% includes the first full quarter of AEG, acquired for CAD 323.1M cash. AEG's Integrated Electrical Solutions segment added CAD 90.8M of Q3 sales, with some data-center shipments but no separate AI revenue disclosure.
-- At September 26, gross borrowings were CAD 496.9M and net debt excluding capital leases CAD 352.9M. A new Fort Worth factory represents an approximately CAD 50M investment.
+- At September 26, gross borrowings were CAD 496.9M and net debt excluding capital leases CAD 352.9M. The new Fort Worth factory requires approximately CAD 50M of initial capex and is expected to add CAD 250M of annual manufacturing capacity, with production starting in stages in Q4 2027 and full production in Q1 2028; the site could eventually support CAD 400M subject to demand and further investment.
 
 The Q3 report also provides an eight-quarter history (2024-Q4 through 2026-Q3), which I transcribed into a point-in-time panel:
 
