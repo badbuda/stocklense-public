@@ -81,15 +81,7 @@ A weekly Google Trends UI export can be ingested without network credentials:
 
 1. Export the CSV from Google Trends Explore.
 2. Copy and edit the [metadata template](../data/google_trends_metadata_template_20261207.json), especially retrieval timestamp, geography, anchor and batch ID.
-3. Run:
-
-\`\`\`bash
-python -m research.search_attention.ingest_csv \\
-  --csv /path/to/google_trends_export.csv \\
-  --metadata /path/to/google_trends_metadata.json \\
-  --archive-root /path/to/search_attention/raw \\
-  --parsed-output /path/to/search_attention/observations.json
-\`\`\`
+3. Run: `python -m research.search_attention.ingest_csv --csv /path/to/google_trends_export.csv --metadata /path/to/google_trends_metadata.json --archive-root /path/to/search_attention/raw --parsed-output /path/to/search_attention/observations.json`.
 
 The command stores the exact raw bytes in a content-addressed archive, writes a metadata sidecar and emits parsed observations with the same SHA-256.
 
