@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "purpose": "Point-in-time evidence register for AI infrastructure and semiconductor supply-chain bottlenecks. Research prioritization only; not a securities recommendation.",
+  "valuation_reviewed": false,
+  "direct_supplier_relationships_assumed": false,
+  "sources": [
+    {
+      "id": "SKHYNIX_Q3_2026",
+      "company": "SK hynix",
+      "segment": "HBM and high-value server memory",
+      "published": "2026-10-28",
+      "source_type": "company earnings release",
+      "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+      "reported_facts": [
+        "Q3 2026 revenue KRW 104.6155 trillion; operating profit KRW 83.3338 trillion; reported operating margin 80%.",
+        "HBM4 shipments began in earnest; management expected HBM4 to become the mainstream product from Q4 2026.",
+        "Long-term agreements with 14 major customers covered more than 50% of total production capacity for 2027 and 2028."
+      ],
+      "management_outlook": [
+        "Management expected memory demand to exceed supply through 2030.",
+        "M15X was planned to ramp to maximum capacity by year-end to increase HBM4 production."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "The shortage-through-2030 statement is management guidance, not an independently verified future outcome.",
+        "An 80% quarterly operating margin may be cyclical and should not be extrapolated.",
+        "Need customer concentration, HBM4 yield, capacity additions, ASPs, capex and competitive supply from Samsung and Micron."
+      ],
+      "next_data": [
+        "Quarterly HBM bit shipments and revenue mix",
+        "HBM3E/HBM4 pricing and yield disclosures",
+        "2027-2028 capacity and customer LTA conversion",
+        "Capex, free cash flow and memory-cycle sensitivity"
+      ]
+    },
+    {
+      "id": "TSMC_Q3_2026_TRANSCRIPT",
+      "company": "TSMC",
+      "segment": "Advanced packaging and leading-edge foundry",
+      "published": "2026-10-15",
+      "source_type": "company earnings-call transcript hosted by TSMC investor relations",
+      "url": "https://investor.tsmc.com/schinese/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+      "reported_facts": [
+        "Q3 2026 revenue was USD 46.7 billion, up 16.2% sequentially in USD terms.",
+        "Management said 5x-reticle-size advanced packaging was in production, with 9x and 14x solutions in development.",
+        "Management said CoWoS remained the number-one customer choice at that time."
+      ],
+      "management_outlook": [
+        "Management said customer demand was far above current supply capability.",
+        "TSMC expected 2026-2028 capex to be significantly higher than the prior three years."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The transcript is management commentary; the exact capacity gap and customer-specific allocation are not quantified.",
+        "Alternative packaging architectures may reduce dependence on CoWoS over time.",
+        "Overseas fab expansion, capex returns, power availability and geopolitical concentration require separate analysis."
+      ],
+      "next_data": [
+        "CoWoS capacity, wafer starts and monthly utilization",
+        "Packaging revenue and gross-margin contribution",
+        "Customer demand by accelerator generation",
+        "Capex conversion, overseas margin dilution and alternative packaging adoption"
+      ]
+    },
+    {
+      "id": "ASML_Q3_2026",
+      "company": "ASML",
+      "segment": "Lithography equipment",
+      "published": "2026-10-14",
+      "source_type": "company quarterly earnings release",
+      "url": "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+      "reported_facts": [
+        "Q3 2026 net sales were EUR 11.7 billion and net income EUR 5.0 billion.",
+        "Management described quarter-end order-book momentum as increasing quarter on quarter."
+      ],
+      "management_outlook": [
+        "ASML said planned 2027 and 2028 supply would not fully meet customer demand.",
+        "The company was investigating capacity increases for 2028 beyond the previously communicated 30% increase.",
+        "Some customers had expressed interest in orders for 2029 and 2030; these expressions of interest are not the same as firm orders."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Customer interest for 2029-2030 may not convert into orders.",
+        "Export controls, order push-outs, cancellations, supplier capacity and customer capex cycles are material risks.",
+        "ASML is a dominant incumbent; bottleneck strength does not imply a 10x equity outcome."
+      ],
+      "next_data": [
+        "EUV/DUV order intake, backlog and cancellations",
+        "System shipment capacity and supplier bottlenecks",
+        "High-NA adoption timing and customer capex",
+        "Service revenue and installed-base productivity upgrades"
+      ]
+    },
+    {
+      "id": "LUMENTUM_FY27_Q1",
+      "company": "Lumentum",
+      "segment": "Optical interconnect, NPO/CPO and optical circuit switching",
+      "published": "2026-11-02",
+      "source_type": "company quarterly earnings release",
+      "url": "https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
+      "reported_facts": [
+        "Fiscal Q1 2027 revenue was USD 1.2626 billion, up 136.5% year over year and 25.5% sequentially.",
+        "GAAP operating margin was 28.5%; non-GAAP operating margin was 42.3%.",
+        "Management guided fiscal Q2 2027 revenue to USD 1.575-1.625 billion."
+      ],
+      "management_outlook": [
+        "Management described a second major NPO/CPO win backed by purchase commitments exceeding USD 5 billion.",
+        "Management said OCS demand visibility had expanded and described optical switching as a potential multi-billion-dollar annual revenue stream."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "The USD 5 billion purchase-commitment statement is management commentary and should not be treated as recognized revenue or audited backlog.",
+        "Need to verify customer concentration, delivery schedule, cancellation terms, production yields and margin durability.",
+        "Rapid growth can create working-capital, capex and execution risk."
+      ],
+      "next_data": [
+        "NPO/CPO and OCS revenue split",
+        "Firm backlog versus purchase commitments and expected delivery schedule",
+        "Customer concentration and cancellation terms",
+        "1.6T transceiver, laser and optical-switch capacity/yield"
+      ]
+    },
+    {
+      "id": "VERTIV_Q3_2026",
+      "company": "Vertiv",
+      "segment": "Data-center power, thermal management and liquid cooling",
+      "published": "2026-10-28",
+      "source_type": "company quarterly earnings release",
+      "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/",
+      "reported_facts": [
+        "Q3 2026 net sales were USD 4.313 billion, up 61% year over year; organic sales growth was 55%.",
+        "Organic orders grew more than 100% year over year.",
+        "Management raised full-year 2026 net-sales guidance to approximately USD 14.65 billion and organic growth guidance to approximately 38%."
+      ],
+      "management_outlook": [
+        "Management described strong broad-based global demand and continued capacity investment."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "Orders must convert into revenue; order growth can be volatile and may include customer pull-forwards.",
+        "Acquisitions contributed to reported growth and must be separated from organic growth.",
+        "Working capital, inventories, receivables, capacity ramp and valuation need review."
+      ],
+      "next_data": [
+        "Book-to-bill and backlog conversion",
+        "Organic orders by product and geography",
+        "Liquid-cooling revenue and service mix",
+        "Inventory, receivables, capex and free-cash-flow conversion"
+      ]
+    },
+    {
+      "id": "VERTIV_INFINION_800VDC",
+      "company": "Vertiv and Infineon",
+      "segment": "High-voltage DC power architecture for AI data centers",
+      "published": "2026-11-04",
+      "source_type": "company strategic partnership announcement",
+      "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-and-Infineon-Deepen-Strategic-Partnership-for-Critical-Power-Infrastructure/default.aspx",
+      "reported_facts": [
+        "The companies announced a three-year agreement covering silicon and silicon-carbide power semiconductors for Vertiv's global power portfolio, including 800 VDC systems."
+      ],
+      "evidence_strength": "moderate",
+      "research_priority": "medium",
+      "risks_and_unknowns": [
+        "A supply agreement confirms strategic importance but does not quantify revenue, margin or exclusivity.",
+        "Need product-level adoption and volumes for 800 VDC architectures."
+      ],
+      "next_data": [
+        "800 VDC deployment timelines",
+        "Power semiconductor content per MW of data-center capacity",
+        "Vertiv/Infineon revenue contribution and supplier alternatives"
+      ]
+    },
+    {
+      "id": "BROADCOM_FY26_Q3_10Q",
+      "company": "Broadcom",
+      "segment": "Custom AI accelerators and AI networking",
+      "published": "2026-09-10",
+      "source_type": "SEC Form 10-Q for quarter ended 2026-08-02",
+      "url": "https://investors.broadcom.com/static-files/96641754-401f-4090-a4ab-210728c83a28",
+      "reported_facts": [
+        "Quarterly semiconductor-solutions revenue was USD 20.839 billion versus USD 9.166 billion a year earlier.",
+        "Broadcom disclosed an AI XPV financing platform intended to enable more than 20 GW of custom-XPU compute and networking deployments through 2028.",
+        "The filing disclosed a maximum potential backstop exposure of approximately USD 29 billion upon full deployment of the relevant AI racks.",
+        "The filing said the top five end customers accounted for approximately 55% of quarterly net revenue."
+      ],
+      "management_outlook": [
+        "Broadcom described unprecedented customer demand but also stated that AI infrastructure deployment requires customers to access significant capital."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Financing availability and customer credit quality are central to deployment timing.",
+        "The backstop is a contingent exposure and should be stress-tested; it is not the same as an immediate cash liability.",
+        "Customer concentration and custom-silicon competition are material."
+      ],
+      "next_data": [
+        "XPU shipments and networking revenue",
+        "Financing-platform utilization and lease payment performance",
+        "Backstop exposure as racks are deployed and customers pay",
+        "Top-customer concentration and contract duration"
+      ]
+    },
+    {
+      "id": "DOE_GRID_EQUIPMENT_2026",
+      "company": "U.S. Department of Energy",
+      "segment": "Grid transformers, electrical steel and copper supply chain",
+      "published": "2026-10-26",
+      "source_type": "government supply-chain assessment",
+      "url": "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages",
+      "reported_facts": [
+        "DOE described multi-year lead times for power and distribution transformers.",
+        "The article stated that imports supply about 80% of U.S. power transformers and 50% of distribution transformers.",
+        "DOE identified electrical steel and copper availability, plus domestic manufacturing capacity, as supply-chain constraints."
+      ],
+      "evidence_strength": "strong_macro",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "This is a sector-level U.S. assessment, not evidence of a specific public company's backlog or margins.",
+        "Need to identify manufacturers with real domestic capacity, qualified products, customer orders and pricing power."
+      ],
+      "next_data": [
+        "Transformer manufacturer backlog and lead times",
+        "Domestic capacity additions and qualification timelines",
+        "Electrical steel and copper input-cost pass-through",
+        "Utility capex plans and data-center interconnection queues"
+      ]
+    }
+  ],
+  "methodology_rules": [
+    "Separate reported historical facts from management guidance and forward-looking statements.",
+    "Store publication date separately from fiscal period end and do not use information before its public timestamp.",
+    "Do not infer direct supplier-customer relationships from thematic adjacency.",
+    "Do not convert purchase commitments, customer interest or financing-enabled capacity into recognized revenue or firm backlog without evidence.",
+    "A bottleneck score is not an equity-return forecast; valuation, dilution, capex, customer concentration and free-cash-flow conversion must be analyzed separately."
+  ]
+}
