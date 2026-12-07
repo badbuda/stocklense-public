@@ -78,6 +78,39 @@ DOE describes multi-year lead times for power and distribution transformers, wit
 
 **Next step:** map public manufacturers to actual transformer types, domestic capacity, qualification status, backlog, lead times, price pass-through and utility/data-center exposure. Do not assume every electrical-equipment company benefits equally.
 
+
+## Additional cross-checks added on 7 December
+
+### HBM is a multi-supplier cycle, not a single-company monopoly
+
+The first evidence set highlighted SK hynix. The comparison with Samsung and Micron changes the interpretation:
+
+- Samsung reported a record Memory Business quarter in Q3 2026, said it had significantly scaled HBM4 sales, and said the business was operating amid capacity constraints. It also expected 2027 AI-driven demand to exceed industry supply, while planning substantial semiconductor capex.
+- Micron reported Q4 FY2026 revenue of USD 54.23B versus USD 11.32B a year earlier, Q4 GAAP gross margin of 86.8%, Q4 operating cash flow of USD 43.97B and FY2026 adjusted free cash flow of USD 62.31B. Its customer-contract-liability deposits reached USD 12.75B during FY2026.
+- Samsung and Micron are scaling product and manufacturing capacity alongside SK hynix. This validates the broad memory demand cycle, but also means capacity competition and eventual supply response must be central to the model.
+
+**Research implication:** rank the HBM complex using HBM-specific revenue, shipments, yield, ASP, firm customer agreements, capex and free-cash-flow conversion. Do not rank SK hynix alone from a broad shortage narrative, and do not extrapolate current peak margins.
+
+### Optical manufacturing: separate component IP from contract manufacturing
+
+Fabrinet reported fiscal Q1 2027 revenue of USD 1.4745B, up 51% year over year, but GAAP net income rose only from USD 95.9M to USD 103.5M. Its GAAP net margin therefore fell from about 9.8% to 7.0%.
+
+**Research implication:** rapid optical supply-chain revenue growth does not guarantee that the manufacturer captures the economics. Compare Lumentum's component/technology exposure with Fabrinet's manufacturing-services exposure using gross margin, operating margin, customer mix, capex and backlog conversion.
+
+### Power and cooling: demand is broadening and supply is responding
+
+Schneider Electric reported Q3 2026 revenue of EUR 11.5B, up 17% organically, with triple-digit data-center demand growth and a record backlog. On 25 November it announced a 100% increase in European CDU manufacturing capacity from January 2027 and a 50% increase in chiller capacity by the end of 2026.
+
+**Research implication:** the demand signal is now corroborated by both Vertiv and Schneider, but capacity expansion is also accelerating. Track backlog conversion and utilization rather than assuming that current scarcity margins persist.
+
+## Updated priority view
+
+- **HBM:** highest evidence density across SK hynix, Samsung and Micron; the key question is who converts scarcity into sustainable per-share free cash flow after capacity catches up.
+- **Optical interconnect / switching:** Lumentum remains a high-priority research lead; Fabrinet is a useful manufacturing-margin cross-check, not an interchangeable proxy.
+- **Power and cooling:** Vertiv and Schneider both show strong demand; monitor supply additions, backlog conversion, working capital and product-level margins.
+- **Advanced packaging / lithography:** TSMC and ASML remain structural chokepoints, but the equity upside question still requires valuation and normalized growth.
+
+
 ## What we should build into StockLens Search
 
 ### Point-in-time evidence pipeline
