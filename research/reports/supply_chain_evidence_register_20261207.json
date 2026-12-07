@@ -901,6 +901,30 @@
         "Utilization ramp versus the CAD 250M capacity estimate",
         "Incremental gross margin and return on invested capital"
       ]
+    },
+    {
+      "id": "HPS_VALUATION_20261207",
+      "company": "Hammond Power Solutions",
+      "segment": "Public-market valuation and balance-sheet cross-check",
+      "published": "2026-12-07",
+      "source_type": "third-party exchange/filing-derived valuation aggregator",
+      "url": "https://www.aephel.com/research/equities/HPS-A.TO",
+      "reported_facts": [
+        "At the 2026-12-07 snapshot, market capitalization was approximately USD 1.61B, price/sales 1.8x and trailing P/E 31.84x.",
+        "Enterprise value/sales was 2.0x, EV/EBITDA 14.5x and EV/free cash flow 32.6x.",
+        "FCF yield was 3.54%; net debt/EBITDA was 1.94x."
+      ],
+      "evidence_strength": "moderate_third_party",
+      "research_priority": "medium",
+      "risks_and_unknowns": [
+        "Aggregator ratios may use differing TTM periods, currencies and adjustments; verify against filings before a decision.",
+        "Trailing P/E and EV/FCF differ materially from forward estimates, showing sensitivity to acquisition timing and earnings normalization."
+      ],
+      "next_data": [
+        "Reconcile trailing versus forward EBITDA and FCF after AEG",
+        "Validate net debt and share count directly against Q3 filings",
+        "Build a normalized mid-cycle valuation rather than relying on one snapshot"
+      ]
     }
   ],
   "methodology_rules": [
@@ -1153,7 +1177,14 @@
         "additional_risks": [
           "Net debt approximately CAD 352.9M at September 26, 2026",
           "Five-year share-price return approximately +1,589% to December 4, 2026; substantial prior rerating"
-        ]
+        ],
+        "trailing_pe": 31.84,
+        "ev_sales": 2,
+        "ev_ebitda": 14.5,
+        "ev_free_cash_flow": 32.6,
+        "fcf_yield_pct": 3.54,
+        "net_debt_ebitda": 1.94,
+        "cross_check_url": "https://www.aephel.com/research/equities/HPS-A.TO"
       }
     ]
   },
