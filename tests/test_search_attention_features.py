@@ -1,5 +1,10 @@
 import unittest
+import hashlib
+import json
+import tempfile
+from pathlib import Path
 
+from research.search_attention.archive import archive_google_trends_snapshot
 from research.search_attention.features import (
     aggregate_group_features,
     compute_attention_features,
@@ -111,6 +116,17 @@ Week,stock market,recession,credit crunch
         self.assertAlmostEqual(result["coverage"], 2 / 3)
         self.assertEqual(result["breadth_above_threshold"], 0.5)
         self.assertEqual(result["spike_count"], 1)
+
+    def test_archive_preserves_exact_bytes_and_sha256(self):
+        raw = b"\xef\xbb\xbfWeek,stock market,recession\r\n2026-11-29,100,18\r\n"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            result = archive_google_trends_snapshot(raw, META, temp_dir)
+            stored = Path(result["csv_path"]).read_bytes()
+            sidecar = json.loads(Path(result["metadata_path"]).read_text(encoding="utf-8"))
+        expected = hashlib.sha256(raw).hexdigest()
+        self.assertEqual(stored, raw)
+        self.assertEqual(result["sha256"], expected)
+        self.assertEqual(sidecar["source_snapshot_sha256"], expected)
 
 
 if __name__ == "__main__":
