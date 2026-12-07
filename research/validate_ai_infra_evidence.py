@@ -123,13 +123,13 @@ def validate_hps_12q_panel(data: dict, hps8: dict) -> None:
             "HPS 12-quarter period basis missing")
     require(len(data.get("sources", [])) == 2, "HPS 12-quarter source set mismatch")
     for row in series:
-        require(row.get("source_id") in {"HPS_Q3_2025", "HPS_Q3_2026"}, f"unknown source for {row.get('period')}")
+        require(row.get("source_id") in {"HPS_Q3_2025", "HAMMOND_Q3_2026"}, f"unknown source for {row.get('period')}")
         require(row.get("sales", 0) > 0 and row.get("adjusted_ebitda", 0) > 0,
                 f"invalid HPS 12Q operating values in {row.get('period')}")
         expected_margin = round(row["adjusted_ebitda"] / row["sales"] * 100, 1)
         require(abs(expected_margin - round(row["adjusted_ebitda_margin_pct"], 1)) <= 0.1,
                 f"HPS 12Q adjusted EBITDA margin mismatch in {row.get('period')}")
-    overlap = {x["period"]: x for x in series if x.get("cross_check_source_id") == "HPS_Q3_2026"}
+    overlap = {x["period"]: x for x in series if x.get("cross_check_source_id") == "HAMMOND_Q3_2026"}
     old = {x["period"]: x for x in hps8.get("series", [])}
     require(set(overlap) == {"2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3"},
             "HPS cross-report overlap missing")
@@ -158,17 +158,17 @@ def validate_hps_12q_panel(data: dict, hps8: dict) -> None:
     require(data.get("methodology", {}).get("period_basis") ==
             "12 consecutive reported quarters, 2023-Q4 through 2026-Q3",
             "HPS 12-quarter period basis missing")
-    require({x.get("id") for x in data.get("sources", [])} == {"HPS_Q3_2025", "HPS_Q3_2026"},
+    require({x.get("id") for x in data.get("sources", [])} == {"HPS_Q3_2025", "HAMMOND_Q3_2026"},
             "HPS 12-quarter source set mismatch")
     for row in series:
-        require(row.get("source_id") in {"HPS_Q3_2025", "HPS_Q3_2026"},
+        require(row.get("source_id") in {"HPS_Q3_2025", "HAMMOND_Q3_2026"},
                 f"unknown source for {row.get('period')}")
         require(row.get("sales", 0) > 0 and row.get("adjusted_ebitda", 0) > 0,
                 f"invalid HPS 12Q operating values in {row.get('period')}")
         expected_margin = round(row["adjusted_ebitda"] / row["sales"] * 100, 1)
         require(abs(expected_margin - round(row["adjusted_ebitda_margin_pct"], 1)) <= 0.1,
                 f"HPS 12Q adjusted EBITDA margin mismatch in {row.get('period')}")
-    overlap = {x["period"]: x for x in series if x.get("cross_check_source_id") == "HPS_Q3_2026"}
+    overlap = {x["period"]: x for x in series if x.get("cross_check_source_id") == "HAMMOND_Q3_2026"}
     old = {x["period"]: x for x in hps8.get("series", [])}
     require(set(overlap) == {"2024-Q4", "2025-Q1", "2025-Q2", "2025-Q3"},
             "HPS cross-report overlap missing")
@@ -182,7 +182,7 @@ def validate_hps_12q_panel(data: dict, hps8: dict) -> None:
             require(abs(row[field] - other[field]) <= 0.001,
                     f"HPS overlap mismatch {period}:{field}")
     fx = next(x for x in series if x["period"] == "2025-Q3")
-    require(fx.get("usd_cad") == 1.376 and fx.get("fx_source_id") == "HPS_Q3_2026",
+    require(fx.get("usd_cad") == 1.376 and fx.get("fx_source_id") == "HAMMOND_Q3_2026",
             "HPS Q3 2025 FX discrepancy not reconciled")
     require(len(data.get("source_discrepancies", [])) == 1,
             "HPS FX source discrepancy must remain auditable")
