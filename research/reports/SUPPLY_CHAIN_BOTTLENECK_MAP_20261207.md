@@ -144,6 +144,105 @@ Do not collapse everything into a single opaque “AI score.” Track at least:
 5. Add valuation and dilution only after the operating evidence is normalized across companies.
 
 
+## Second research wave — physical power, cooling and grid-to-rack bottlenecks
+
+The first wave concentrated on HBM and optical connectivity. The second wave moved upstream and downstream into the physical infrastructure required to power and cool AI compute. This produced a more differentiated set of findings.
+
+### 1. Powell Industries (POWL) — strongest new evidence for custom power distribution
+
+Powell's FY2026 10-K is unusually useful because it separates backlog, bookings, data-center awards and the broader end-market mix:
+
+- FY2026 revenue was approximately USD 1.3B, net income USD 221M and operating cash flow USD 433.7M.
+- Gross margin improved to 31% from 29%.
+- Backlog reached USD 2.7B, up 96%; bookings reached USD 2.6B, up 124%.
+- Powell said it won more than USD 900M in data-center infrastructure projects during FY2026, including one award above USD 400M and three further awards above USD 75M.
+- About USD 1.3B of ending backlog was expected to convert to FY2027 revenue.
+- Cash and short-term investments were USD 860.8M.
+- Its Jacintoport expansion added 335,000 square feet, increasing yard capacity by 62%, with additional capacity planned.
+
+**Critical qualification:** data centers are not the whole backlog. The broader commercial and industrial category was 35% of backlog; oil and gas was 32%, and electric utility 23%. Powell does not disclose the exact data-center share of total backlog. Its 10-K also warns that backlog can be delayed, canceled or modified, and that labor and manufacturing capacity are being stretched.
+
+At an approximate USD 6.16B market cap and 22.9x forward earnings / 5.3x sales, Powell looks like a high-quality, profitable power-infrastructure business — not an undiscovered micro-cap. Its prior multi-year rerating has already been substantial.
+
+Sources: [FY2026 10-K](https://powellindustriesinc.gcs-web.com/static-files/cc233bb6-498d-49b5-a312-590b25fdf468), [valuation snapshot](https://finance.yahoo.com/quote/POWL/key-statistics/).
+
+### 2. Modine (MOD) — direct cooling growth, but cash conversion is the warning
+
+Modine's Q2 FY2027 Data Centers segment generated USD 439.7M revenue, up 95% year over year, with segment operating income of USD 61.2M, up 70%. The company described record orders and backlog and said it had entered long-term supplier agreements to secure critical components.
+
+However, the economics need more scrutiny:
+
+- Data Centers gross margin fell to 19.7%, down 470 basis points year over year, primarily due to material, component and tariff costs.
+- Six-month free cash flow was negative USD 145.6M as capital spending and working capital/inventory rose.
+- Net debt reached USD 573.7M.
+- FY2027 continuing-business guidance after the Performance Technologies spin-off was USD 3.1-3.2B revenue and USD 470-500M adjusted EBITDA.
+
+At approximately USD 7.59B market cap and 2.2x sales, the headline multiple looks less demanding than many AI suppliers. But it is not a bargain unless data-center margins stabilize and the capacity build starts converting into cash.
+
+Sources: [Q2 FY2027 earnings release](https://investors.modine.com/news/news-details/2026/Modine-Reports-Second-Quarter-Fiscal-2027-Results/default.aspx), [valuation snapshot](https://finance.yahoo.com/quote/MOD/key-statistics/).
+
+### 3. nVent (NVT) — strong cash-producing cooling and power platform, now more leveraged
+
+nVent reported Q3 2026 sales of USD 1.515B, up 44% organically; adjusted operating income grew 57%; and free cash flow was USD 267.9M. Backlog reached USD 2.6B. The company said it had deployed more than 4GW of liquid cooling and accepted significant pre-orders for a 2.3MW modular CDU.
+
+The Maverick Power acquisition expanded its estimated data-center content opportunity to about USD 2M per MW. But the acquisition cost USD 1.75B plus up to USD 550M of contingent cash consideration, and nVent drew USD 850M of new debt facilities on October 1 to partially finance it.
+
+At approximately USD 18.1B market cap and 2.5x forward sales, this is a scaled, profitable infrastructure platform rather than a small-cap 10x candidate. The next test is whether Maverick's power distribution business integrates successfully and whether the extra content per MW translates into returns that justify the debt and purchase price.
+
+Sources: [Q3 2026 results](https://www.sec.gov/Archives/edgar/data/1720635/000162828026068391/q32026nvtpressrelease.htm), [Q3 investor deck](https://s22.q4cdn.com/268397047/files/content_files/2026-Q3-Earnings-Deck.pdf), [10-Q](https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/nvt-20260930.htm).
+
+### 4. Infineon (IFX) — clear 800V power-semiconductor monetization, but already large
+
+Infineon reported EUR 1.7B of FY2026 revenue from power solutions for AI data centers, more than doubling year over year, while conventional data-center power added approximately EUR 500M. Management forecast AI plus conventional data-center power revenue approaching EUR 4B in FY2027 and said demand had exceeded its ability to supply in FY2026.
+
+The company also said multiyear supply agreements and capacity reservations already signed **and under negotiation** exceeded EUR 10B combined. This must not be treated as firm backlog. At roughly EUR 58.6B market capitalization, Infineon is a strategic power-semiconductor compounder, not a small-cap discovery.
+
+Sources: [CEO annual press conference](https://www.infineon.com/assets/row/public/documents/corporate/press/2026/hanebeck-speech-apc-2026.pdf), [market snapshot](https://stockanalysis.com/quote/etr/IFX/).
+
+### 5. Navitas (NVTS) — real 800V/SiC optionality, but not financially validated
+
+Navitas is working across GaN, high-voltage SiC and integrated voltage regulation, including the acquisition of Claros. Management said AI infrastructure and grid/energy were expected to exceed 40% of sales by year-end, and described record backlog without quantifying an AI-only firm backlog.
+
+The Q3 10-Q shows why this remains a speculative watchlist item:
+
+- Q3 revenue was only USD 14.0M, up 38%.
+- Q3 operating loss was USD 34.4M.
+- Nine-month operating cash use was USD 66.9M.
+- Nine-month net loss of USD 299.1M included a non-cash USD 211.0M earnout revaluation loss.
+- The company raised about USD 373M net through at-the-market equity offerings during the first nine months.
+- Shares outstanding were 269.5M on November 2.
+
+At around USD 2.0B market cap, the trailing price/sales multiple was approximately 54x. The cash balance was largely supported by equity issuance. The technology could be strategically relevant, but revenue scale, customer wins, profitability and dilution must improve before the equity thesis is investable.
+
+Sources: [Q3 2026 10-Q](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm), [Q3 earnings release](https://www.sec.gov/Archives/edgar/data/1821769/000162828026069489/exhibit991_10272026.htm).
+
+### 6. Bel Fuse (BELFB) — small/mid-cap data infrastructure adjacency
+
+Bel Fuse's Q3 sales grew 23.2% to USD 220.5M, with 40.9% gross margin. Its Industrial Technology & Data Solutions segment grew 37.8% to USD 113.9M, with segment gross margin of 42.7%. This segment serves industrial, networking and data infrastructure markets.
+
+The company does **not** disclose an AI-data-center revenue split. It should therefore remain an adjacent exposure rather than being scored as a direct AI bottleneck. At approximately USD 2.95B market cap and 3.3x forward sales, it is smaller than the major infrastructure names but is not obviously mispriced; free-cash-flow valuation is also demanding.
+
+Sources: [Q3 results](https://ir.belfuse.com/news-releases/news-release-details/bel-reports-third-quarter-2026-results), [10-Q](https://belfuse.gcs-web.com/static-files/18ad1844-2031-4617-a7a9-541e6ec2d08e), [valuation snapshot](https://stockanalysis.com/stocks/belfb/statistics/).
+
+### 7. Vicor (VICR) — high-density power and IP licensing, with lumpy royalty economics
+
+Vicor reported Q3 revenue of USD 197.1M, up 78.5% year over year, gross margin of 68.3%, and net income of USD 63.3M. However, USD 66.6M of the quarter's revenue was royalty revenue — approximately 34% of the total. The company attributed the increase primarily to a new license agreement entered during the quarter. Product backlog scheduled for shipment within 12 months was approximately USD 406M, and cash was USD 513M.
+
+On November 30, Vicor announced a further non-exclusive VPD license to a major hyperscaler, effective January 2027. The release explicitly said it did not include payment or release prior supplier infringement. It should not be modeled as incremental cash or revenue merely because the license was announced.
+
+At approximately USD 6.5B market cap, 11.6x sales and 128x price/free cash flow, Vicor is an interesting technology/IP case, but valuation depends heavily on the persistence of licensing royalties.
+
+Sources: [Q3 2026 10-Q](https://www.sec.gov/Archives/edgar/data/751978/000119312526431231/vicr-20260930.htm), [November 30 license announcement](https://www.vicorpower.com/press-room/2026/vicor-announces-new-vpd-license), [valuation snapshot](https://stockanalysis.com/stocks/vicr/statistics/).
+
+### Second-wave conclusion
+
+The best *business evidence* in this batch is Powell, nVent, Modine and Infineon — each with real physical infrastructure exposure, but with different combinations of size, margins, cash conversion and valuation.
+
+The best *smaller-cap research leads* are Bel Fuse and Navitas, but neither has yet demonstrated a sufficiently direct and quantified AI-data-center earnings stream. Vicor has an interesting power-delivery/IP position, but the royalty component is lumpy and valuation is demanding.
+
+**The most important lesson:** a bottleneck can be real while the stock is still a poor investment. We need to measure the share of revenue and backlog that actually comes from AI data centers, the margin on that business, and how much incremental cash reaches shareholders after capex and dilution.
+
+
 ## Preliminary valuation sanity check — 7 December 2026
 
 The bottleneck evidence must be separated from the equity opportunity. A current third-party valuation snapshot (StockAnalysis pages, with financial statistics attributed to S&P Global Market Intelligence) shows that most direct beneficiaries are already substantial businesses.
