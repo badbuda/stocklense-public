@@ -203,6 +203,19 @@ The USD 1.5B 2027 minimum transceiver commitment is roughly 3.3 times annualized
 
 That creates a clear research question: can AOI finance and qualify enough 800G/1.6T production, with acceptable yields and margins, to fulfill the minimum purchases without excessive dilution? The market snapshot shows a USD 3.56B market cap and 1.74x forward sales, but also negative trailing net income, approximately 44.9% year-over-year share-count growth and a beta above 4. The low sales multiple is not enough to call it cheap.
 
+#### AOI contract economics — sensitivity, not a forecast
+
+The 2027 USD 1.5B minimum-purchase figure is revenue, not profit. A simple margin sensitivity illustrates the execution hurdle:
+
+| Hypothetical 2027 operating margin on USD 1.5B purchases | Segment operating profit | Current USD 3.56B market cap / this segment profit |
+|---:|---:|---:|
+| 5% | USD 75M | 47.5x |
+| 10% | USD 150M | 23.7x |
+| 15% | USD 225M | 15.8x |
+| 20% | USD 300M | 11.9x |
+
+This is deliberately **not** a valuation or earnings forecast: it excludes AOI's existing business, other customer programs, debt, tax, incremental capex, working capital, share issuance and any contract conditions. It simply shows why the purchase commitment cannot be valued as if it were profit. The 2026 nine-month capex/revenue ratio of approximately 115% makes funding and cash conversion central to the thesis.
+
 ### Credo — fast-growing connectivity economics, but SBC matters
 
 Credo's Q2 FY27 revenue grew 101.5% year over year to USD 540.2M, with 63.9% GAAP gross margin and USD 157M GAAP net income. Q3 guidance was USD 645-655M. Yet GAAP gross margin was lower than the prior-year 67.5%, and Q2 stock-based compensation was approximately USD 96M. Non-GAAP net income of USD 271M is therefore not interchangeable with GAAP earnings or cash available to shareholders.
