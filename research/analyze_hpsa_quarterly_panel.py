@@ -58,8 +58,9 @@ def write_outputs(input_path: Path, output_dir: Path) -> dict:
     json_path = output_dir / "hpsa_12q_operating_cash_conversion.json"
     csv_path = output_dir / "hpsa_12q_operating_cash_conversion.csv"
     json_path.write_text(json.dumps({"as_of": panel["as_of"], "rows": rows}, indent=2))
+    fieldnames = list(dict.fromkeys(key for row in rows for key in row))
     with csv_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
     latest = rows[-1]
