@@ -139,6 +139,18 @@ Week,stock market,recession,credit crunch
         self.assertEqual(len(saved), 2)
         self.assertEqual(saved[0]["source_snapshot_sha256"], result["source_snapshot_sha256"])
 
+    def test_pre_registered_cohorts_have_explicit_types_and_anchors(self):
+        root = Path(__file__).resolve().parents[1]
+        registry_path = root / "research" / "data" / "search_attention_term_registry_20261207.json"
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        cohorts = registry["cohorts"]
+        self.assertEqual(len(cohorts), 7)
+        for cohort in cohorts:
+            self.assertIn(cohort["query_type"], {"search_term", "topic"})
+            self.assertIn(cohort["anchor_term"], cohort["terms"])
+            self.assertLessEqual(len(cohort["terms"]), 50)
+            self.assertEqual(len(cohort["terms"]), len(set(cohort["terms"])))
+
 
 if __name__ == "__main__":
     unittest.main()
