@@ -191,9 +191,17 @@ The next layer below the large incumbents produced three names with more direct 
 
 AOI's 24 November LTA is unusually concrete: minimum purchases of approximately USD 1.5B of 800G transceivers in 2027 and USD 0.7B of laser diodes in 2028-29. This is a four-year agreement with an existing Tier-1 hyperscaler. However, the customer made **no capital commitment**. AOI must fund and execute the capacity ramp itself.
 
-That creates a clear research question: can AOI finance and qualify enough 800G/1.6T production, with acceptable yields and margins, to fulfill the minimum purchases without excessive dilution? Management said its US capacity expansion was delayed partly by electrical-power availability. This is a direct example of the physical power bottleneck feeding back into an optical supplier's growth.
+The Q3 10-Q makes the risk more visible:
 
-The market snapshot shows a USD 3.56B market cap and 1.74x forward sales, but also negative trailing net income, approximately 44.9% year-over-year share-count growth and a beta above 4. The low sales multiple is not enough to call it cheap.
+- Data-center revenue was USD 155.6M in Q3, 57.7% of total revenue and up 254.2% year over year; nine-month data-center revenue was USD 344.7M, up 185.4%.
+- Nine-month capex was approximately USD 702.1M, exceeding nine-month revenue of USD 612.9M. Inventory increased by USD 186.6M and accounts payable by USD 347.5M during the same period.
+- At September 30, cash was USD 605.4M, accounts receivable USD 413.8M and inventory USD 378.0M.
+- Top ten customers represented 99% of nine-month revenue. Digicomm represented 56.7% of receivables and 41.9% of nine-month revenue, primarily CATV. This is **not** evidence that Digicomm is the unnamed Tier-1 hyperscaler in the new optical LTA.
+- Management also said that its US capacity expansion was delayed partly by electrical-power availability. In the Q3 call, management described a 1.6T order pipeline of roughly USD 450M but said only USD 50-70M could be delivered in Q4; this is a management statement, not a firm backlog audit.
+
+The USD 1.5B 2027 minimum transceiver commitment is roughly 3.3 times annualized nine-month 2026 data-center revenue. That is a large potential step-up, but it is not yet proof of recognized revenue, gross profit or cash. The LTA's lack of customer capital commitment means AOI bears the funding and execution burden.
+
+That creates a clear research question: can AOI finance and qualify enough 800G/1.6T production, with acceptable yields and margins, to fulfill the minimum purchases without excessive dilution? The market snapshot shows a USD 3.56B market cap and 1.74x forward sales, but also negative trailing net income, approximately 44.9% year-over-year share-count growth and a beta above 4. The low sales multiple is not enough to call it cheap.
 
 ### Credo — fast-growing connectivity economics, but SBC matters
 
