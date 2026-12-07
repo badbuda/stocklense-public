@@ -5,6 +5,8 @@ on:
     paths:
       - "data/ai_infra_fcf_snapshot_20261207.json"
       - "data/ai_infra_fcf_history_20241231_to_20260930.json"
+      - "data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json"
+      - "tests/test_hpsa_quarterly_fcf_from_ytd.py"
       - "research/fcf/**"
       - "tests/test_ai_infra_fcf_bridge.py"
       - "tests/test_ai_infra_fcf_history.py"
@@ -33,6 +35,23 @@ jobs:
           python research/fcf/ai_infra_fcf_history.py \
             --snapshot data/ai_infra_fcf_history_20241231_to_20260930.json \
             --output-dir /tmp/stocklens-ai-infra-fcf-history
+      - name: Run HPS discrete-quarter FCF tests
+        run: python -m unittest discover -s tests -p "test_hpsa_quarterly_fcf_from_ytd.py" -v
+      - name: Rebuild HPS quarterly FCF from YTD statements
+        run: |
+          python research/fcf/hpsa_quarterly_fcf_from_ytd.py \
+            --input data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json \
+            --output-dir /tmp/stocklens-hpsa-quarterly-fcf
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=json.loads(Path('/tmp/stocklens-hpsa-quarterly-fcf/hpsa_quarterly_fcf_2025q1_2026q3.json').read_text())['rows']
+          assert len(rows)==6
+          assert round(sum(x['reported_fcf_m'] for x in rows if x['fiscal_year']==2025),3)==-32.151
+          assert round(sum(x['pre_working_capital_fcf_m'] for x in rows if x['fiscal_year']==2026),3)==103.133
+          assert round(rows[-1]['net_change_in_non_cash_working_capital_m'],3)==22.685
+          print('PASS: six HPS quarters reconcile to both 9M filings')
+          PY
       - name: Verify issuer and historical coverage
         run: |
           python - <<'PY'
