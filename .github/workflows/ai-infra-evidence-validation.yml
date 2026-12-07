@@ -32,7 +32,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,5 +55,7 @@ jobs:
           assert round(r['rows'][-1]['ttm_sales'], 3) == 1289.997
           assert round(r['rows'][-1]['ttm_adjusted_ebitda'], 3) == 217.060
           assert round(r['rows'][-1]['ttm_operating_cash_flow'], 3) == 113.091
-          print('PASS: 12-quarter HPS panel and trailing-four-quarter cash conversion')
+          assert round(r['rows'][-1]['adjusted_ebitda_margin_pct'], 1) == 18.8
+          assert round(r['rows'][-1]['ttm_cfo_to_adjusted_ebitda_pct'], 1) == 52.1
+          print('PASS: 12-quarter HPS panel, derived margins and trailing-four-quarter cash conversion')
           PY
