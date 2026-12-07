@@ -50,6 +50,20 @@ class FCFBridgeTests(unittest.TestCase):
         self.assertEqual(row["share_based_compensation_classification"], "equity_settled")
         self.assertAlmostEqual(row["reported_fcf_m"], 92.0)
 
+    def test_hps_intangible_capex_is_included_in_total(self):
+        import json
+        path = Path(__file__).resolve().parents[1] / "data/ai_infra_fcf_snapshot_20261207.json"
+        snapshot = json.loads(path.read_text())
+        hps = next(x for x in snapshot["companies"] if x["ticker"] == "HPS.A")
+        row = mod.bridge(hps)
+        self.assertAlmostEqual(row["capital_expenditures_m"], 23.454)
+        self.assertAlmostEqual(row["reported_fcf_m"], 57.586)
+        self.assertAlmostEqual(row["pre_working_capital_fcf_m"], 103.133)
+        self.assertAlmostEqual(row["reported_fcf_yield"] * 100, 3.5220795107, places=8)
+        hps["capital_expenditures_m"] = 21.533
+        with self.assertRaises(ValueError):
+            mod.bridge(hps)
+
     def test_invalid_inputs_fail_closed(self):
         self.company["period_months"] = 13
         with self.assertRaises(ValueError):
