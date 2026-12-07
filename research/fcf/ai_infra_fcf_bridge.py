@@ -6,19 +6,31 @@ import json
 from pathlib import Path
 
 
+def capital_expenditures_total(company: dict) -> float:
+    ppe = company.get("property_plant_equipment_capex_m")
+    intangible = company.get("intangible_asset_capex_m")
+    if ppe is None and intangible is None:
+        return company["capital_expenditures_m"]
+    total = float(ppe or 0.0) + float(intangible or 0.0)
+    if abs(total - company["capital_expenditures_m"]) > 1e-6:
+        raise ValueError("capital_expenditures_m does not equal PP&E plus intangible capex")
+    return total
+
+
 def bridge(company: dict) -> dict:
     months = company["period_months"]
     if months <= 0 or months > 12:
         raise ValueError("period_months must be between 1 and 12")
     if company["diluted_shares_m"] <= 0 or company["market_cap_m"] <= 0:
         raise ValueError("shares and market cap must be positive")
+    capex = capital_expenditures_total(company)
     reported_fcf = (
         company["net_cash_from_operations_m"]
-        - company["capital_expenditures_m"]
+        - capex
         + company.get("proceeds_from_asset_sales_m", 0.0)
     )
     pre_wc_cfo = company["net_cash_from_operations_m"] - company["net_change_in_operating_working_capital_m"]
-    pre_wc_fcf = pre_wc_cfo - company["capital_expenditures_m"] + company.get("proceeds_from_asset_sales_m", 0.0)
+    pre_wc_fcf = pre_wc_cfo - capex + company.get("proceeds_from_asset_sales_m", 0.0)
     annualization = 12.0 / months
     annualized_reported_fcf = reported_fcf * annualization
     annualized_pre_wc_fcf = pre_wc_fcf * annualization
@@ -27,7 +39,9 @@ def bridge(company: dict) -> dict:
         "reporting_period_end": company["reporting_period_end"], "period_months": months,
         "net_cash_from_operations_m": company["net_cash_from_operations_m"],
         "net_change_in_operating_working_capital_m": company["net_change_in_operating_working_capital_m"],
-        "capital_expenditures_m": company["capital_expenditures_m"],
+        "capital_expenditures_m": capex,
+        "property_plant_equipment_capex_m": company.get("property_plant_equipment_capex_m"),
+        "intangible_asset_capex_m": company.get("intangible_asset_capex_m"),
         "proceeds_from_asset_sales_m": company.get("proceeds_from_asset_sales_m", 0.0),
         "reported_fcf_m": reported_fcf, "pre_working_capital_cfo_m": pre_wc_cfo,
         "pre_working_capital_fcf_m": pre_wc_fcf,
