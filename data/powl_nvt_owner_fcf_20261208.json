@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "research_only": true,
+  "sources": {
+    "powl": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/powl-20260930.htm",
+    "nvt_fy": "https://www.sec.gov/Archives/edgar/data/1720635/000162828026008608/nvt-20251231.htm",
+    "nvt_9m": "https://www.sec.gov/Archives/edgar/data/1720635/000162828026068391/q32026nvtpressrelease.htm",
+    "nvt_debt": "https://www.sec.gov/Archives/edgar/data/1720635/000162828026068596/nvt-20260930.htm",
+    "nvt_notes": "https://investors.nvent.com/press-releases/press-release-details/2026/nVent-Prices-800-0-Million-Senior-Notes-Offering/default.aspx",
+    "valuation": "data/ai_infra_fcf_snapshot_20261207.json"
+  },
+  "powl": {
+    "fy2026": {
+      "cfo": 433.69,
+      "capex": 18.461,
+      "asset_sales": 0.017,
+      "wc_cash": 184.898,
+      "sbc": 6.79
+    },
+    "shares_diluted_m": 36.581,
+    "basic_shares_m": 36.405,
+    "period_end_shares_m": 36.432564,
+    "prior_period_end_shares_m": 36.210534,
+    "market_cap_m": 5810,
+    "cash_and_short_term_investments_m": 860.825,
+    "net_interest_received_m": 19.85,
+    "contract_wc_source_m": 284.199,
+    "valuation_timestamp": "2026-12-07 09:37 ET"
+  },
+  "nvt": {
+    "fy2025": {
+      "cfo": 649,
+      "capex": 93.3,
+      "asset_sales": 5.3,
+      "wc_cash": -23,
+      "sbc": 37.5
+    },
+    "nine_months_2025": {
+      "cfo": 426.6,
+      "capex": 56.6,
+      "asset_sales": 1.7,
+      "wc_cash": -68.1,
+      "sbc": 30.8
+    },
+    "nine_months_2026": {
+      "cfo": 581.9,
+      "capex": 94.6,
+      "asset_sales": 1.7,
+      "wc_cash": -185.5,
+      "sbc": 30.9
+    },
+    "shares_diluted_m": 164,
+    "basic_shares_m": 161.7,
+    "market_cap_m": 17730,
+    "valuation_timestamp": "2026-12-07 11:10 ET",
+    "acquisition": {
+      "pre_close_gross_debt_m": 2196.6,
+      "pre_close_cash_m": 1121.8,
+      "notes_already_in_pre_close_debt_m": 800,
+      "notes_coupon": 0.0615,
+      "term_loan_draw_at_close_m": 600,
+      "revolver_draw_at_close_m": 250,
+      "cash_purchase_price_m": 1750,
+      "max_earnout_m": 550,
+      "variable_rate_stresses": [
+        0.04,
+        0.06,
+        0.08
+      ]
+    }
+  },
+  "assumptions": {
+    "wc_normalization_fractions": [
+      0,
+      0.5,
+      1
+    ],
+    "future_total_fcf_growth_rates": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "future_net_share_growth_rates": [
+      0,
+      0.01,
+      0.02
+    ],
+    "exit_multiples": [
+      18,
+      22,
+      26
+    ],
+    "horizons": [
+      5,
+      10
+    ]
+  },
+  "limitations": [
+    "Market cap observations from existing research snapshot are approximate and asynchronous. No fresh price quote used.",
+    "US GAAP CFO includes interest; do not subtract existing interest twice. Finance lease principal and maintenance versus growth capex not separately normalized.",
+    "Working-capital normalization is a scenario, not cash available for distribution. POWL contract receipts may finance future project work.",
+    "SBC expense and future net dilution are alternative diagnostics, not simultaneously deducted in return scenarios.",
+    "NVT TTM excludes post-close Maverick operations. Transaction bridge ignores closing adjustments, fees, acquired cash, and subsequent activity; not actual post-close balance sheet.",
+    "NVT annual gross acquisition financing interest stress is not incremental to the exact TTM interest already recognized; subtracting full-year gross stress is deliberately conservative and excludes acquired FCF.",
+    "Historical source byte hashes and exact publication timestamps not verified in this pass. Not a tradable feature."
+  ]
+}
