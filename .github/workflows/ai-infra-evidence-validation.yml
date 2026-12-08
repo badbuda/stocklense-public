@@ -8,6 +8,9 @@ on:
       - "research/data/hpsa_quarterly_panel_2024q4_2026q3.json"
       - "research/data/hpsa_quarterly_panel_2023q4_2026q3.json"
       - "research/analyze_hpsa_quarterly_panel.py"
+      - "research/data/hps_dated_release_20261208.json"
+      - "research/hps_dated_release_study.py"
+      - "tests/test_hps_dated_release_study.py"
       - "tests/test_hpsa_quarterly_panel.py"
       - "research/reports/SUPPLY_CHAIN_BOTTLENECK_MAP_20261207.md"
       - "research/validate_ai_infra_evidence.py"
@@ -18,6 +21,9 @@ on:
     paths:
       - "research/data/hpsa_quarterly_panel_2023q4_2026q3.json"
       - "research/analyze_hpsa_quarterly_panel.py"
+      - "research/data/hps_dated_release_20261208.json"
+      - "research/hps_dated_release_study.py"
+      - "tests/test_hps_dated_release_study.py"
       - "tests/test_hpsa_quarterly_panel.py"
       - "research/reports/supply_chain_evidence_register_20261207.json"
       - "research/reports/AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json"
@@ -58,4 +64,18 @@ jobs:
           assert round(r['rows'][-1]['adjusted_ebitda_margin_pct'], 1) == 18.8
           assert round(r['rows'][-1]['ttm_cfo_to_adjusted_ebitda_pct'], 1) == 52.1
           print('PASS: 12-quarter HPS panel, derived margins and trailing-four-quarter cash conversion')
+          PY
+      - name: Test and rebuild HPS dated-release operating study
+        run: |
+          python -m unittest discover -s tests -p "test_hps_dated_release_study.py" -v
+          python research/hps_dated_release_study.py --input research/data/hps_dated_release_20261208.json --output /tmp/hps_dated_release_study.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('/tmp/hps_dated_release_study.json').read_text())
+          assert x['next_quarter_pairs']==7
+          assert x['acceleration_direction_correct']==3
+          assert x['strict_pit_eligible']==0
+          assert round(x['persistence_mae_pp'],2)==14.97
+          print('PASS: dated-release operating study; no equity-return claims')
           PY
