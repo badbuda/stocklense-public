@@ -20,20 +20,20 @@ def match(actual, expected, label):
     check(abs(float(actual) - expected) < 1e-7, label)
 
 
-def load():
-    source = json.loads((ROOT / "input.json").read_text())
+def load(root=ROOT):
+    source = json.loads((root / "input.json").read_text())
     tables = []
     for name in ("sessions.csv", "trades.csv"):
-        data = (ROOT / name).read_bytes()
+        data = (root / name).read_bytes()
         check(hashlib.sha256(data).hexdigest() == source["manifest"][name], name)
         tables.append(list(csv.DictReader(data.decode().splitlines())))
     return tables[0], tables[1], source["daily"]
 
 
-def bridge(rows, trades, history):
+def bridge(rows, trades, history, *, through="2026-12-04"):
     daily = history[1:]
-    check(len(rows) == len(daily) == 8 and history[0]["date"] == "2026-11-23"
-          and daily[-1]["date"] == "2026-12-04", "window")
+    check(len(rows) == len(daily) >= 8 and history[0]["date"] == "2026-11-23"
+          and daily[-1]["date"] == through, "window")
     navs = _run(daily)["navs"]
     state = paper.new_state()
     cash, fees, slip, cursor = 100000., 0., 0., 0
