@@ -626,6 +626,15 @@
     ".github/workflows/epoch5-daily-audit.yml": "66d47582d99d73847052dad251df680e773960e1",
     "infra/aws/epoch5_daily_audit.py": "55e01a8264dc8a36132c8200579ee011e4bce721",
     "tests/test_epoch5_daily_accounting.py": "fa8bab219c848b5df18fdd2dd6588a7e7c719728",
-    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15"
+    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15",
+    ".github/workflows/ai-infra-evidence-validation.yml": "3e2cca6865f2848fb17b18f21bfece7a3463debd",
+    "research/validate_ai_infra_evidence.py": "00fda14d1dccb10bebdc1e71ee89fea7b4b9dda2",
+    "research/analyze_hpsa_quarterly_panel.py": "e8690bfd2772c591b8a119028df5827a9281e9ae",
+    "tests/test_hpsa_quarterly_panel.py": "cb7b7fc6e41cb0a92fbe58410b8567d82f07b9c2",
+    "research/hps_dated_release_study.py": "711d7d858485a419c6b393f177846ef9db9c8c32",
+    "tests/test_hps_dated_release_study.py": "a57dd0888b6fb64a68f828c906831d41f4ef41f9",
+    "research/hps_event_returns.py": "f3e2bd336c299d3a422012b98ce312abe0cddd73",
+    "tests/test_hps_event_returns.py": "8a8bb4f30859401b82e97d188058dcd99defb1c4",
+    ".github/workflows/hps-event-returns.yml": "1ab81aa5f1c2166e022f016315f7ace35c7c99b6"
   }
 }

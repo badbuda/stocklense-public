@@ -1,0 +1,1217 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "purpose": "Point-in-time evidence register for AI infrastructure and semiconductor supply-chain bottlenecks. Research prioritization only; not a securities recommendation.",
+  "valuation_reviewed": false,
+  "direct_supplier_relationships_assumed": false,
+  "sources": [
+    {
+      "id": "SKHYNIX_Q3_2026",
+      "company": "SK hynix",
+      "segment": "HBM and high-value server memory",
+      "published": "2026-10-28",
+      "source_type": "company earnings release",
+      "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+      "reported_facts": [
+        "Q3 2026 revenue KRW 104.6155 trillion; operating profit KRW 83.3338 trillion; reported operating margin 80%.",
+        "HBM4 shipments began in earnest; management expected HBM4 to become the mainstream product from Q4 2026.",
+        "Long-term agreements with 14 major customers covered more than 50% of total production capacity for 2027 and 2028."
+      ],
+      "management_outlook": [
+        "Management expected memory demand to exceed supply through 2030.",
+        "M15X was planned to ramp to maximum capacity by year-end to increase HBM4 production."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "The shortage-through-2030 statement is management guidance, not an independently verified future outcome.",
+        "An 80% quarterly operating margin may be cyclical and should not be extrapolated.",
+        "Need customer concentration, HBM4 yield, capacity additions, ASPs, capex and competitive supply from Samsung and Micron."
+      ],
+      "next_data": [
+        "Quarterly HBM bit shipments and revenue mix",
+        "HBM3E/HBM4 pricing and yield disclosures",
+        "2027-2028 capacity and customer LTA conversion",
+        "Capex, free cash flow and memory-cycle sensitivity"
+      ]
+    },
+    {
+      "id": "TSMC_Q3_2026_TRANSCRIPT",
+      "company": "TSMC",
+      "segment": "Advanced packaging and leading-edge foundry",
+      "published": "2026-10-15",
+      "source_type": "company earnings-call transcript hosted by TSMC investor relations",
+      "url": "https://investor.tsmc.com/schinese/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+      "reported_facts": [
+        "Q3 2026 revenue was USD 46.7 billion, up 16.2% sequentially in USD terms.",
+        "Management said 5x-reticle-size advanced packaging was in production, with 9x and 14x solutions in development.",
+        "Management said CoWoS remained the number-one customer choice at that time."
+      ],
+      "management_outlook": [
+        "Management said customer demand was far above current supply capability.",
+        "TSMC expected 2026-2028 capex to be significantly higher than the prior three years."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The transcript is management commentary; the exact capacity gap and customer-specific allocation are not quantified.",
+        "Alternative packaging architectures may reduce dependence on CoWoS over time.",
+        "Overseas fab expansion, capex returns, power availability and geopolitical concentration require separate analysis."
+      ],
+      "next_data": [
+        "CoWoS capacity, wafer starts and monthly utilization",
+        "Packaging revenue and gross-margin contribution",
+        "Customer demand by accelerator generation",
+        "Capex conversion, overseas margin dilution and alternative packaging adoption"
+      ]
+    },
+    {
+      "id": "ASML_Q3_2026",
+      "company": "ASML",
+      "segment": "Lithography equipment",
+      "published": "2026-10-14",
+      "source_type": "company quarterly earnings release",
+      "url": "https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+      "reported_facts": [
+        "Q3 2026 net sales were EUR 11.7 billion and net income EUR 5.0 billion.",
+        "Management described quarter-end order-book momentum as increasing quarter on quarter."
+      ],
+      "management_outlook": [
+        "ASML said planned 2027 and 2028 supply would not fully meet customer demand.",
+        "The company was investigating capacity increases for 2028 beyond the previously communicated 30% increase.",
+        "Some customers had expressed interest in orders for 2029 and 2030; these expressions of interest are not the same as firm orders."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Customer interest for 2029-2030 may not convert into orders.",
+        "Export controls, order push-outs, cancellations, supplier capacity and customer capex cycles are material risks.",
+        "ASML is a dominant incumbent; bottleneck strength does not imply a 10x equity outcome."
+      ],
+      "next_data": [
+        "EUV/DUV order intake, backlog and cancellations",
+        "System shipment capacity and supplier bottlenecks",
+        "High-NA adoption timing and customer capex",
+        "Service revenue and installed-base productivity upgrades"
+      ]
+    },
+    {
+      "id": "LUMENTUM_FY27_Q1",
+      "company": "Lumentum",
+      "segment": "Optical interconnect, NPO/CPO and optical circuit switching",
+      "published": "2026-11-02",
+      "source_type": "company quarterly earnings release",
+      "url": "https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
+      "reported_facts": [
+        "Fiscal Q1 2027 revenue was USD 1.2626 billion, up 136.5% year over year and 25.5% sequentially.",
+        "GAAP operating margin was 28.5%; non-GAAP operating margin was 42.3%.",
+        "Management guided fiscal Q2 2027 revenue to USD 1.575-1.625 billion."
+      ],
+      "management_outlook": [
+        "Management described a second major NPO/CPO win backed by purchase commitments exceeding USD 5 billion.",
+        "Management said OCS demand visibility had expanded and described optical switching as a potential multi-billion-dollar annual revenue stream."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "The USD 5 billion purchase-commitment statement is management commentary and should not be treated as recognized revenue or audited backlog.",
+        "Need to verify customer concentration, delivery schedule, cancellation terms, production yields and margin durability.",
+        "Rapid growth can create working-capital, capex and execution risk."
+      ],
+      "next_data": [
+        "NPO/CPO and OCS revenue split",
+        "Firm backlog versus purchase commitments and expected delivery schedule",
+        "Customer concentration and cancellation terms",
+        "1.6T transceiver, laser and optical-switch capacity/yield"
+      ]
+    },
+    {
+      "id": "VERTIV_Q3_2026",
+      "company": "Vertiv",
+      "segment": "Data-center power, thermal management and liquid cooling",
+      "published": "2026-10-28",
+      "source_type": "company quarterly earnings release",
+      "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/",
+      "reported_facts": [
+        "Q3 2026 net sales were USD 4.313 billion, up 61% year over year; organic sales growth was 55%.",
+        "Organic orders grew more than 100% year over year.",
+        "Management raised full-year 2026 net-sales guidance to approximately USD 14.65 billion and organic growth guidance to approximately 38%."
+      ],
+      "management_outlook": [
+        "Management described strong broad-based global demand and continued capacity investment."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "Orders must convert into revenue; order growth can be volatile and may include customer pull-forwards.",
+        "Acquisitions contributed to reported growth and must be separated from organic growth.",
+        "Working capital, inventories, receivables, capacity ramp and valuation need review."
+      ],
+      "next_data": [
+        "Book-to-bill and backlog conversion",
+        "Organic orders by product and geography",
+        "Liquid-cooling revenue and service mix",
+        "Inventory, receivables, capex and free-cash-flow conversion"
+      ]
+    },
+    {
+      "id": "VERTIV_INFINION_800VDC",
+      "company": "Vertiv and Infineon",
+      "segment": "High-voltage DC power architecture for AI data centers",
+      "published": "2026-11-04",
+      "source_type": "company strategic partnership announcement",
+      "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-and-Infineon-Deepen-Strategic-Partnership-for-Critical-Power-Infrastructure/default.aspx",
+      "reported_facts": [
+        "The companies announced a three-year agreement covering silicon and silicon-carbide power semiconductors for Vertiv's global power portfolio, including 800 VDC systems."
+      ],
+      "evidence_strength": "moderate",
+      "research_priority": "medium",
+      "risks_and_unknowns": [
+        "A supply agreement confirms strategic importance but does not quantify revenue, margin or exclusivity.",
+        "Need product-level adoption and volumes for 800 VDC architectures."
+      ],
+      "next_data": [
+        "800 VDC deployment timelines",
+        "Power semiconductor content per MW of data-center capacity",
+        "Vertiv/Infineon revenue contribution and supplier alternatives"
+      ]
+    },
+    {
+      "id": "BROADCOM_FY26_Q3_10Q",
+      "company": "Broadcom",
+      "segment": "Custom AI accelerators and AI networking",
+      "published": "2026-09-10",
+      "source_type": "SEC Form 10-Q for quarter ended 2026-08-02",
+      "url": "https://investors.broadcom.com/static-files/96641754-401f-4090-a4ab-210728c83a28",
+      "reported_facts": [
+        "Quarterly semiconductor-solutions revenue was USD 20.839 billion versus USD 9.166 billion a year earlier.",
+        "Broadcom disclosed an AI XPV financing platform intended to enable more than 20 GW of custom-XPU compute and networking deployments through 2028.",
+        "The filing disclosed a maximum potential backstop exposure of approximately USD 29 billion upon full deployment of the relevant AI racks.",
+        "The filing said the top five end customers accounted for approximately 55% of quarterly net revenue."
+      ],
+      "management_outlook": [
+        "Broadcom described unprecedented customer demand but also stated that AI infrastructure deployment requires customers to access significant capital."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Financing availability and customer credit quality are central to deployment timing.",
+        "The backstop is a contingent exposure and should be stress-tested; it is not the same as an immediate cash liability.",
+        "Customer concentration and custom-silicon competition are material."
+      ],
+      "next_data": [
+        "XPU shipments and networking revenue",
+        "Financing-platform utilization and lease payment performance",
+        "Backstop exposure as racks are deployed and customers pay",
+        "Top-customer concentration and contract duration"
+      ]
+    },
+    {
+      "id": "DOE_GRID_EQUIPMENT_2026",
+      "company": "U.S. Department of Energy",
+      "segment": "Grid transformers, electrical steel and copper supply chain",
+      "published": "2026-10-26",
+      "source_type": "government supply-chain assessment",
+      "url": "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages",
+      "reported_facts": [
+        "DOE described multi-year lead times for power and distribution transformers.",
+        "The article stated that imports supply about 80% of U.S. power transformers and 50% of distribution transformers.",
+        "DOE identified electrical steel and copper availability, plus domestic manufacturing capacity, as supply-chain constraints."
+      ],
+      "evidence_strength": "strong_macro",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "This is a sector-level U.S. assessment, not evidence of a specific public company's backlog or margins.",
+        "Need to identify manufacturers with real domestic capacity, qualified products, customer orders and pricing power."
+      ],
+      "next_data": [
+        "Transformer manufacturer backlog and lead times",
+        "Domestic capacity additions and qualification timelines",
+        "Electrical steel and copper input-cost pass-through",
+        "Utility capex plans and data-center interconnection queues"
+      ]
+    },
+    {
+      "id": "SAMSUNG_HBM4_LAUNCH_2026",
+      "company": "Samsung Electronics",
+      "segment": "HBM4 memory",
+      "published": "2026-02-12",
+      "source_type": "company product and production announcement",
+      "url": "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+      "reported_facts": [
+        "Samsung announced HBM4 mass production and commercial shipments to customers.",
+        "The company reported HBM4 transfer speeds of 11.7 Gbps, with capability up to 13 Gbps.",
+        "Samsung expected HBM sales to more than triple in 2026 versus 2025 and planned to expand HBM4 capacity."
+      ],
+      "management_outlook": [
+        "HBM4E sampling was expected in the second half of 2026; custom HBM samples were expected in 2027."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The February announcement is an early-year launch statement; actual Q3 product mix and yields need to be checked.",
+        "Samsung's production ramp adds competitive supply and may reduce scarcity rents for incumbent HBM suppliers."
+      ],
+      "next_data": [
+        "Quarterly HBM4 revenue and bit shipments",
+        "HBM4 yields and customer qualifications",
+        "2027 capacity additions and pricing"
+      ]
+    },
+    {
+      "id": "SAMSUNG_Q3_2026",
+      "company": "Samsung Electronics",
+      "segment": "AI memory and HBM4",
+      "published": "2026-10-29",
+      "source_type": "company quarterly earnings release",
+      "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results?full=1",
+      "reported_facts": [
+        "Q3 2026 consolidated revenue was KRW 195.3 trillion and operating profit KRW 107.4 trillion.",
+        "The Device Solutions division reported KRW 147.1 trillion revenue and KRW 106.5 trillion operating profit.",
+        "The Memory Business recorded an all-time high quarterly revenue and operating profit amid capacity constraints; Samsung said HBM4 sales were significantly scaled up.",
+        "Q3 capex was KRW 29 trillion; full-year 2026 capex was expected to be approximately KRW 84.4 trillion, including KRW 76.8 trillion in Device Solutions."
+      ],
+      "management_outlook": [
+        "Samsung expected AI-driven demand in 2027 to far exceed industry supply compared with 2026 and planned to increase HBM, server DRAM and SSD sales."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The consolidated results include businesses outside memory; do not attribute total profit to HBM.",
+        "The demand/supply forecast is management outlook and must be separated from realized orders.",
+        "Large capacity investments by Samsung and peers can eventually ease scarcity."
+      ],
+      "next_data": [
+        "Memory-only revenue, operating profit and HBM mix",
+        "HBM4 capacity, yield, ASP and customer mix",
+        "2027 capex and supply additions"
+      ]
+    },
+    {
+      "id": "MICRON_FY26_Q4",
+      "company": "Micron",
+      "segment": "Memory, HBM and AI data-center memory",
+      "published": "2026-09-30",
+      "source_type": "company fiscal Q4 and full-year earnings release",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx",
+      "reported_facts": [
+        "Fiscal Q4 2026 revenue was USD 54.23 billion versus USD 11.32 billion in Q4 2025; FY2026 revenue was USD 133.19 billion versus USD 37.38 billion in FY2025.",
+        "Q4 GAAP gross margin was 86.8%; Q4 operating cash flow was USD 43.97 billion.",
+        "Q4 adjusted free cash flow was USD 33.20 billion; FY2026 adjusted free cash flow was USD 62.31 billion; FY2026 net capex was USD 27.37 billion.",
+        "Cloud Memory Business Unit Q4 revenue was USD 16.283 billion; Core Data Center Business Unit revenue was USD 18.002 billion.",
+        "Micron reported USD 12.747 billion in proceeds from customer contract-liability deposits during FY2026."
+      ],
+      "management_outlook": [
+        "Micron expected an even stronger FY2027 and said Strategic Customer Agreements increased confidence in performance durability."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "These exceptional margins and growth rates may reflect a cyclical peak and must not be extrapolated linearly.",
+        "Customer contract-liability deposits are not recognized revenue and create delivery obligations.",
+        "The release combines HBM with other memory products; HBM-specific revenue and margins need separate evidence."
+      ],
+      "next_data": [
+        "HBM-specific shipments, ASP and revenue mix",
+        "Strategic Customer Agreement terms, duration and cancellation conditions",
+        "Capacity additions, yield, capex and cash conversion",
+        "Customer concentration and supply from Samsung/SK hynix"
+      ]
+    },
+    {
+      "id": "FABRINET_FY27_Q1",
+      "company": "Fabrinet",
+      "segment": "Optical component manufacturing and advanced packaging",
+      "published": "2026-11-02",
+      "source_type": "company fiscal Q1 2027 earnings release",
+      "url": "https://investor.fabrinet.com/news-releases/news-release-details/fabrinet-announces-first-quarter-fiscal-year-2027-financial",
+      "reported_facts": [
+        "Fiscal Q1 2027 revenue was USD 1.4745 billion versus USD 978.1 million a year earlier, an increase of 51%.",
+        "GAAP net income was USD 103.5 million versus USD 95.9 million a year earlier, an increase of about 8%.",
+        "GAAP net margin therefore declined from approximately 9.8% to 7.0% despite rapid revenue growth.",
+        "Management guided fiscal Q2 2027 revenue to USD 1.6-1.65 billion."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Revenue growth does not translate one-for-one into earnings; mix, pricing and manufacturing costs matter.",
+        "Need to separate optical communications from other manufacturing programs and customer concentration."
+      ],
+      "next_data": [
+        "Optical communications revenue and program mix",
+        "Gross margin and operating margin by quarter",
+        "Customer concentration, backlog and new-program ramps",
+        "Capex and working-capital conversion"
+      ]
+    },
+    {
+      "id": "SCHNEIDER_Q3_2026",
+      "company": "Schneider Electric",
+      "segment": "Data-center electrical infrastructure and energy management",
+      "published": "2026-10-16",
+      "source_type": "company Q3 2026 revenue release",
+      "url": "https://www.se.com/ww/en/about-us/investor-relations/financial-results/",
+      "reported_facts": [
+        "Q3 2026 revenue was EUR 11.5 billion, up 17% organically, a record quarterly result.",
+        "Schneider said data-center demand grew at a triple-digit rate in the quarter and backlog reached a record level.",
+        "The company upgraded its 2026 financial target."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The cited financial-results page includes company commentary; obtain the complete Q3 release and detailed segment split for modeling.",
+        "Data-center demand is only one part of the group; do not attribute all revenue growth to AI."
+      ],
+      "next_data": [
+        "Data-center-specific revenue and backlog",
+        "Energy Management orders and backlog conversion",
+        "North America versus Europe mix",
+        "Margins, capex and cash conversion"
+      ]
+    },
+    {
+      "id": "SCHNEIDER_LIQUID_COOLING_EXPANSION",
+      "company": "Schneider Electric",
+      "segment": "Liquid cooling manufacturing capacity",
+      "published": "2026-11-25",
+      "source_type": "company manufacturing-capacity announcement",
+      "url": "https://www.se.com/uk/en/about-us/newsroom/news/press-releases/Schneider-Electric-industrialises-European-liquid-cooling-manufacturing-capacity-to-underpin-AI-data-centre-demand-6b06a4e7e9b60ef0230a1d8f/",
+      "reported_facts": [
+        "Schneider said it would increase Cooling Distribution Unit manufacturing capacity by 100% at its Italian facility, with expansion expected from January 2027.",
+        "Chiller manufacturing capacity was planned to increase by 50% by the end of 2026.",
+        "A new cooling test laboratory was planned to triple testing capacity by December 2027."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Capacity announcements are supply-response evidence, not proof of orders or utilization.",
+        "The expansion follows the Motivair acquisition; organic versus acquired contribution must be separated."
+      ],
+      "next_data": [
+        "CDU and chiller utilization after expansion",
+        "Order backlog and shipments by product",
+        "Customer concentration and gross margins",
+        "Capex and incremental return on invested capital"
+      ]
+    },
+    {
+      "id": "CREDO_FY27_Q2",
+      "company": "Credo Technology Group",
+      "segment": "Active electrical cables, optical connectivity, retimers and AI fabric connectivity",
+      "published": "2026-12-01",
+      "source_type": "company fiscal Q2 2027 earnings release and SEC 10-Q",
+      "url": "https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Technology-Group-Holding-Ltd-Reports-Second-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm",
+      "reported_facts": [
+        "Fiscal Q2 2027 revenue was USD 540.2M, up 101.5% year over year and 12.8% sequentially.",
+        "GAAP gross margin was 63.9%, down from 67.5% a year earlier; non-GAAP gross margin was 67.6%.",
+        "GAAP net income was USD 157.0M; non-GAAP net income was USD 271.1M; cash and short-term investments were USD 872.6M.",
+        "Q3 FY2027 revenue guidance was USD 645-655M.",
+        "Q2 share-based compensation was USD 95.96M versus USD 44.97M a year earlier; weighted-average basic shares were 188.2M versus 175.3M."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "Non-GAAP net income materially exceeds GAAP net income because of stock-based compensation and other adjustments.",
+        "Gross margin declined year over year despite rapid growth.",
+        "The stock is already a large-cap growth company; forward P/S and P/FCF remain substantial."
+      ],
+      "next_data": [
+        "AEC versus optical versus retimer revenue mix",
+        "Customer concentration and contract duration",
+        "SBC as a share of revenue and fully diluted share growth",
+        "Gross-margin trajectory and FCF conversion"
+      ]
+    },
+    {
+      "id": "ASTERA_Q3_2026",
+      "company": "Astera Labs",
+      "segment": "PCIe/CXL connectivity, fabric switches, retimers and rack-scale AI connectivity",
+      "published": "2026-11-03",
+      "source_type": "company Q3 2026 earnings release and 10-Q",
+      "url": "https://ir.asteralabs.com/news-releases/news-release-details/astera-labs-reports-third-quarter-2026-financial-results",
+      "sec_url": "https://ir.asteralabs.com/static-files/b121afe5-f702-4a62-bbb4-636064b405f1",
+      "reported_facts": [
+        "Q3 2026 revenue was USD 584.9M, up 154% year over year and 49% sequentially.",
+        "GAAP gross margin was 72.3%, GAAP operating margin 30.6%, and GAAP net income USD 182.9M.",
+        "Scorpio fabric switches became the largest product family by revenue, led by high-volume production of the 320-lane X-Series.",
+        "Q4 revenue guidance was USD 730-750M.",
+        "Customer A accounted for 53% of Q3 revenue and 58% of accounts receivable; Customer A represented 40% of nine-month revenue."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Customer and receivables concentration are unusually high.",
+        "The forward P/S and price-to-free-cash-flow multiples are high; execution must remain exceptional.",
+        "Gross margin decreased 390 basis points year over year."
+      ],
+      "next_data": [
+        "Customer A concentration and end-customer exposure",
+        "Scorpio volume ramp and product gross margin",
+        "Cash conversion, receivables and inventory",
+        "Aries 7 sampling and PCIe 7 design wins"
+      ]
+    },
+    {
+      "id": "AOI_Q3_2026",
+      "company": "Applied Optoelectronics",
+      "segment": "800G/1.6T optical transceivers and laser diodes",
+      "published": "2026-11-05",
+      "source_type": "company Q3 2026 earnings release",
+      "url": "https://investors.ao-inc.com/2026-11-05-Applied-Optoelectronics-Reports-Third-Quarter-2026-Results",
+      "reported_facts": [
+        "Q3 2026 GAAP revenue was USD 269.9M versus USD 118.6M a year earlier and USD 191.9M in Q2 2026.",
+        "Management reported manufacturing equipment capacity approaching 330,000 units per month.",
+        "Management expected to have sufficient equipment installed to produce more than 500,000 800G/1.6T pieces per month by year-end 2026 and more than 1 million per month by year-end 2027.",
+        "Management said the 2027 US capacity expansion was taking longer than expected partly because of delays in obtaining electrical power.",
+        "Q3 data-center revenue was USD 155.6M, 57.7% of total revenue, up 254.2% year over year; nine-month data-center revenue was USD 344.7M, up 185.4%.",
+        "Nine-month 2026 capital expenditures were approximately USD 702.1M; inventory increased by approximately USD 186.6M during the nine months.",
+        "Cash and cash equivalents were USD 605.4M at September 30, 2026; accounts receivable were USD 413.8M and inventories USD 378.0M.",
+        "Top ten customers represented 99% of nine-month revenue. Digicomm represented 56.7% of accounts receivable and 41.9% of nine-month revenue, primarily CATV revenue; this is not the unnamed Tier-1 hyperscaler LTA customer."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "The capacity targets are forward-looking and depend on power availability and construction execution.",
+        "The company remained unprofitable on a trailing basis in the 2026-12-04 market snapshot.",
+        "Shares outstanding increased sharply year over year; financing and dilution must be modeled.",
+        "Nine-month capex exceeded nine-month revenue, and inventory/receivables grew sharply during the ramp.",
+        "Customer concentration is high; the named Digicomm exposure is primarily CATV, while the Tier-1 data-center LTA customer is undisclosed. Do not conflate them."
+      ],
+      "next_data": [
+        "Monthly installed and qualified capacity versus actual shipments",
+        "800G/1.6T mix, yield and gross margin",
+        "Capex, cash runway, debt and share issuance",
+        "Customer LTA shipment and payment performance",
+        "Quarterly capex, cash conversion and financing runway",
+        "800G/1.6T backlog, shipment conversion and customer-level concentration"
+      ],
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm"
+    },
+    {
+      "id": "AOI_TIER1_LTA_2026",
+      "company": "Applied Optoelectronics",
+      "segment": "800G transceivers and laser diodes",
+      "published": "2026-11-24",
+      "source_type": "company multiyear customer agreement announcement",
+      "url": "https://investors.ao-inc.com/2026-11-24-AOI-Announces-Multi-Year-Long-Term-Agreement-with-Tier-1-Hyperscale-Datacenter-Customer",
+      "reported_facts": [
+        "AOI announced a four-year LTA with an existing Tier-1 hyperscale data-center customer, covering December 2026 through December 2030.",
+        "The customer committed to a minimum purchase of approximately USD 1.5B of 800G transceivers in 2027 and approximately USD 0.7B of laser diodes across 2028-2029.",
+        "The customer made no commitment of capital as part of the LTA; AOI agreed to contribute a USD 2M one-time qualification expense."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "The customer did not commit capital, so AOI must fund the capacity ramp and bear execution risk.",
+        "The identity of the customer is not disclosed in the announcement.",
+        "Need to verify contract cancellation terms, minimum-purchase enforcement, pricing, margins, delivery schedule and customer credit.",
+        "The minimum 2027 800G purchase commitment is roughly 3.3x annualized nine-month 2026 data-center revenue, making capacity funding and shipment execution critical.",
+        "The potential >USD 10B demand beyond the stated minimums is customer forecast only; AOI explicitly cautioned that it may not become orders or additional commitments."
+      ],
+      "next_data": [
+        "SEC filing terms and any material contract exhibits",
+        "Quarterly LTA shipment and revenue recognition",
+        "Capex and working-capital funding needs",
+        "Customer concentration and collection performance",
+        "Actual Q1 2027 shipments versus minimum purchase schedule",
+        "Evidence of additional purchase orders beyond the USD 2.2B minimums"
+      ],
+      "management_outlook": [
+        "Management said the customer forecast could imply demand beyond the specified USD 2.2B minimum purchase commitments exceeding USD 10B over the four-year term; this is a forecast, not a purchase commitment.",
+        "AOI expected to begin supplying agreed volumes, including US-manufactured products, in Q1 2027 with production ramping through the year.",
+        "AOI said some laser diodes may be used in co-packaged optics architectures starting in 2028."
+      ]
+    },
+    {
+      "id": "AOI_10Q_2026Q3",
+      "company": "Applied Optoelectronics",
+      "segment": "Financial capacity, customer concentration and optical manufacturing ramp",
+      "published": "2026-11-05",
+      "source_type": "SEC Form 10-Q for quarter ended 2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+      "reported_facts": [
+        "Nine-month 2026 capital expenditures were approximately USD 702.1M, compared with nine-month revenue of USD 612.9M.",
+        "Inventory increased by approximately USD 186.6M over the first nine months of 2026; accounts payable increased by approximately USD 347.5M.",
+        "Cash and cash equivalents were USD 605.4M at September 30, 2026; accounts receivable were USD 413.8M and inventory USD 378.0M.",
+        "Top ten customers represented 99% of nine-month revenue. Digicomm represented 56.7% of accounts receivable and 41.9% of nine-month revenue, primarily CATV revenue.",
+        "Nine-month data-center revenue was USD 344.7M, up 185.4% year over year.",
+        "Subsequent to September 30, 2026, AOI disclosed a three-year LTA with a major hyperscale data-center customer under which the customer is obligated, subject to specified conditions, to purchase 10% of certain 1.6T transceiver products over June 2026-May 2029.",
+        "AOI is obligated to supply the 1.6T products and build any additional manufacturing capacity needed; the agreement includes maximum pricing levels and actual volumes depend on demand, conditions and AOI's ability to supply."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "highest",
+      "risks_and_unknowns": [
+        "Capital expenditure is exceptionally high relative to current revenue, and inventory/receivables are absorbing working capital.",
+        "Digicomm concentration relates primarily to CATV; the Tier-1 hyperscaler customer in the new optical LTA is not identified and should not be assumed to be Digicomm.",
+        "Need to reconcile customer prepayments, convertible notes, capex commitments and cash runway before inferring funding sufficiency.",
+        "The 1.6T LTA's 10% share applies only to certain covered products, is subject to conditions and maximum pricing, and is not a disclosed dollar minimum.",
+        "The 1.6T agreement requires AOI to fund and build capacity; it adds execution and capital intensity rather than eliminating it."
+      ],
+      "next_data": [
+        "Cash flow from operations and capex guidance for Q4 2026 and FY2027",
+        "Convertible-note maturity, conversion price and dilution sensitivity",
+        "Accounts receivable aging and collection timing",
+        "Customer-by-customer data-center revenue and LTA delivery schedule",
+        "Identify the exact covered 1.6T product scope and conditional purchase triggers",
+        "Track shipments, maximum pricing, capacity milestones and customer acceptance under the 1.6T LTA"
+      ]
+    },
+    {
+      "id": "POWELL_FY26_10K",
+      "company": "Powell Industries",
+      "segment": "Medium-voltage switchgear, power control rooms, e-houses and grid/data-center electrical infrastructure",
+      "published": "2026-11-17",
+      "source_type": "company FY2026 Form 10-K",
+      "url": "https://powellindustriesinc.gcs-web.com/static-files/cc233bb6-498d-49b5-a312-590b25fdf468",
+      "reported_facts": [
+        "FY2026 revenue was approximately USD 1.3B, up 14%; net income was USD 221.0M; cash from operating activities was USD 433.7M.",
+        "FY2026 gross margin rose to 31% from 29%; commercial and other industrial revenue increased 65% to USD 294.3M, while electric utility revenue increased 21% to USD 338.7M.",
+        "Backlog at September 30, 2026 was USD 2.7B, up 96% year over year; bookings were USD 2.6B, up 124%.",
+        "Management expected approximately USD 1.3B of ending backlog to be recognized as revenue in FY2027.",
+        "Powell was awarded more than USD 900M in data-center infrastructure projects during FY2026, including one award above USD 400M and three additional awards above USD 75M each.",
+        "Cash, cash equivalents and short-term investments were USD 860.8M at September 30, 2026.",
+        "Following year-end, the Jacintoport expansion added 335,000 square feet of productive capacity, a 62% increase in prior yard capacity; an additional 80,000 square feet was planned, and a new 275,000-square-foot Houston facility was authorized."
+      ],
+      "management_outlook": [
+        "Management expects data-center and electric-utility end markets to remain strong, but did not disclose data-center revenue as a separate percentage of backlog.",
+        "Approximately USD 1.3B of backlog was expected to convert to revenue during FY2027."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "Data centers are included within the broader commercial and other industrial category, which represented 35% of total backlog; do not treat all of that category as AI data-center backlog.",
+        "Backlog may be canceled, delayed or modified; the company says its methodology may not be comparable with other issuers.",
+        "Growth in backlog challenges manufacturing capacity and skilled labor availability; failure to meet delivery dates can create penalties or liquidated damages.",
+        "Raw materials were approximately 45% of revenue in FY2026; fixed-price contracts can limit cost pass-through.",
+        "FY2026 bookings and backlog are diversified across commercial/industrial, oil and gas, petrochemical and electric utility end markets; the AI theme is not the whole company."
+      ],
+      "next_data": [
+        "Quarterly data-center awards and backlog share, separately from broader commercial/industrial",
+        "Backlog conversion against the USD 1.3B FY2027 guide",
+        "Capacity expansion completion, hiring and on-time delivery",
+        "Gross margin and cash conversion as data-center mix increases",
+        "Customer project concentration and cancellation/change-order terms"
+      ]
+    },
+    {
+      "id": "MODINE_FY27_Q2",
+      "company": "Modine",
+      "segment": "Data-center thermal management, cooling systems and commercial HVAC",
+      "published": "2026-11-03",
+      "source_type": "company fiscal Q2 2027 earnings release",
+      "url": "https://investors.modine.com/news/news-details/2026/Modine-Reports-Second-Quarter-Fiscal-2027-Results/default.aspx",
+      "reported_facts": [
+        "Q2 FY2027 net sales were USD 994.4M, up 35% year over year; adjusted EBITDA was USD 136.2M, up 31%; operating income was USD 97.8M, up 33%.",
+        "Data Centers segment sales were USD 439.7M, up 95% year over year; segment operating income was USD 61.2M, up 70%.",
+        "Data Centers gross margin was 19.7%, down 470 basis points year over year, primarily due to higher material, component and tariff costs.",
+        "Management reported record orders and backlog in the Data Centers segment and long-term agreements with multiple strategic suppliers to secure critical components.",
+        "Six-month operating cash flow was negative USD 57.1M and free cash flow was negative USD 145.6M; higher capex and working capital/inventory were cited as key reasons.",
+        "At September 30, 2026, total debt was USD 724.3M, cash USD 150.6M and net debt USD 573.7M.",
+        "FY2027 continuing-business outlook after the Performance Technologies spin-off was revenue of USD 3.1-3.2B and adjusted EBITDA of USD 470-500M."
+      ],
+      "management_outlook": [
+        "Management expected FY2027 continuing-business revenue to grow 50-55% and adjusted EBITDA to grow more than 50% versus the comparable prior-year continuing business.",
+        "Management described data-center demand as very robust, with record orders and backlog."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "Rapid data-center growth has not yet translated into strong free cash flow; six-month FCF was negative USD 145.6M.",
+        "Data-center gross margin compressed by 470 bps despite 95% revenue growth, indicating input-cost and mix pressure.",
+        "Net debt increased to USD 573.7M as capex and working capital expanded.",
+        "Reported net earnings were reduced by a one-time USD 29.5M tax expense related to legal-entity restructuring; distinguish this from operating trends.",
+        "Post-spin guidance excludes Performance Technologies; historical comparisons must be normalized to the continuing business."
+      ],
+      "next_data": [
+        "Data-center orders and backlog value, not just management's record descriptor",
+        "Quarterly segment margin recovery and price/cost pass-through",
+        "Working-capital days, inventory turns and FCF conversion",
+        "Capex intensity and incremental returns on the cooling capacity build-out",
+        "Post-spin comparable historical revenue and EBITDA series"
+      ]
+    },
+    {
+      "id": "INFINEON_FY26_AI_POWER",
+      "company": "Infineon",
+      "segment": "Power semiconductors, GaN/SiC and data-center power conversion",
+      "published": "2026-11-10",
+      "source_type": "CEO annual press conference and FY2026 company results",
+      "url": "https://www.infineon.com/assets/row/public/documents/corporate/press/2026/hanebeck-speech-apc-2026.pdf",
+      "reported_facts": [
+        "FY2026 group revenue was EUR 16.353B, up approximately 12% year over year; adjusted free cash flow was EUR 1.9B.",
+        "FY2026 AI data-center power-supply revenue was EUR 1.7B, more than double the prior year; conventional data-center power-supply revenue added approximately EUR 0.5B.",
+        "Management said it had expanded production but was still unable to meet all customer requests for AI data-center power solutions.",
+        "Infineon said it collaborates with NVIDIA on GaN-based power-conversion systems for next-generation 800V AI data centers.",
+        "Infineon invested approximately EUR 1.1B in Villach for power semiconductors and plans high-volume GaN production on 300mm wafers."
+      ],
+      "management_outlook": [
+        "Management expected FY2027 revenue from AI and conventional data-center power solutions to rise from EUR 2.2B to close to EUR 4B.",
+        "Management said multi-year supply agreements and capacity reservations already signed and currently under negotiation had a combined revenue volume exceeding EUR 10B; this figure includes agreements under negotiation and is not all firm contracted backlog.",
+        "Management forecast FY2027 group revenue of approximately EUR 20B and a mid-twenties segment result margin."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "Infineon is a diversified large-cap semiconductor company; AI data-center power is a meaningful growth engine but not the entire business.",
+        "The >EUR 10B supply-agreement/capacity-reservation figure includes agreements under negotiation and must not be modeled as firm contracted revenue.",
+        "Power-semiconductor demand is subject to capacity, customer qualification, architecture transitions and semiconductor-cycle risks.",
+        "FY2027 guidance and revenue forecasts are management outlook, not realized outcomes."
+      ],
+      "next_data": [
+        "Quarterly AI power revenue and share of group revenue",
+        "Signed agreements versus negotiations and customer capacity reservations",
+        "GaN 300mm capacity ramp, yields and utilization",
+        "800V architecture adoption and Infineon content per MW",
+        "Incremental gross margin and FCF contribution"
+      ]
+    },
+    {
+      "id": "NAVITAS_Q3_2026",
+      "company": "Navitas Semiconductor",
+      "segment": "GaN/SiC power semiconductors and integrated voltage regulation for AI power",
+      "published": "2026-11-03",
+      "source_type": "company Q3 2026 Form 10-Q and earnings release",
+      "url": "https://www.sec.gov/Archives/edgar/data/1821769/000162828026069551/nvts-20260930.htm",
+      "reported_facts": [
+        "Q3 2026 revenue was USD 13.991M, up 38% year over year; gross margin was approximately 39%.",
+        "Q3 operating loss was approximately USD 34.4M and net loss approximately USD 37.1M.",
+        "Nine-month 2026 net loss was USD 299.1M, including a non-cash USD 211.0M loss from the change in fair value of an earnout liability; nine-month operating cash use was USD 66.9M.",
+        "Cash and cash equivalents were USD 531.5M at September 30, 2026; 269.5M Class A shares were outstanding on November 2, 2026.",
+        "Nine-month 2026 net proceeds from at-the-market equity offerings were approximately USD 373.1M; share count had increased approximately 22% year over year by the market snapshot.",
+        "On October 6, 2026, Navitas acquired Claros for approximately USD 126M cash and issued approximately 6.9M shares."
+      ],
+      "management_outlook": [
+        "Management said AI infrastructure, including AI data centers and grid/energy infrastructure, was expected to represent more than 40% of sales by year-end and contribute to momentum in 2027.",
+        "Management described record backlog but did not quantify a firm AI-only backlog in the release."
+      ],
+      "evidence_strength": "moderate",
+      "research_priority": "watch_only",
+      "risks_and_unknowns": [
+        "Current revenue remains very small relative to the approximately USD 2B market capitalization; valuation is roughly 54x trailing sales in the 4 December snapshot.",
+        "Operating losses and cash burn remain substantial; the company has relied heavily on equity issuance.",
+        "Share dilution, the Claros acquisition integration and an outstanding Wolfspeed patent infringement suit are material risks.",
+        "AI-related sales and backlog are not separately quantified enough to support an earnings forecast."
+      ],
+      "next_data": [
+        "Quarterly AI-specific revenue and firm customer design wins",
+        "Backlog conversion into recognized shipments",
+        "Operating loss and cash burn reduction",
+        "Share count, ATM issuance and acquisition integration",
+        "Patent litigation exposure and foundry/supply-chain concentration"
+      ]
+    },
+    {
+      "id": "NVENT_Q3_2026",
+      "company": "nVent",
+      "segment": "Data-center liquid cooling, engineered buildings and electrical power distribution",
+      "published": "2026-10-30",
+      "source_type": "company Q3 2026 earnings release, investor presentation and SEC 10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/1720635/000162828026068391/q32026nvtpressrelease.htm",
+      "reported_facts": [
+        "Q3 2026 sales were USD 1.515B, up 44% reported and organically; adjusted operating income was USD 335M, up 57%; adjusted EPS was USD 1.52, up 67%.",
+        "Q3 free cash flow was USD 267.9M, up 6%; nine-month free cash flow was USD 489M.",
+        "Q3 orders were at a record and backlog increased sequentially to USD 2.6B.",
+        "nVent said it had deployed more than 4GW of liquid cooling and accepted significant pre-orders for a 2.3MW modular coolant distribution unit.",
+        "After acquiring Maverick Power, nVent said its total data-center content opportunity expanded to approximately USD 2M per MW.",
+        "nVent completed the USD 1.75B Maverick Power acquisition on October 1, 2026, with up to USD 550M additional cash consideration tied to performance metrics in 2027-2028."
+      ],
+      "management_outlook": [
+        "Management raised FY2026 reported sales growth guidance to 48-49% and organic growth to 38-39%; adjusted EPS guidance to USD 5.36-5.39.",
+        "Management expected infrastructure, data centers and power utilities to remain leading growth verticals."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "nVent is already an approximately USD 18B market-cap company; it is a high-quality infrastructure compounder candidate rather than a small-cap discovery.",
+        "Maverick acquisition materially increased debt: the 10-Q documents USD 250M revolver borrowing and USD 600M term-loan borrowing on October 1 to partially finance the acquisition.",
+        "The USD 2M/MW content opportunity is management's estimate of addressable content, not realized revenue per MW.",
+        "Liquid-cooling deployments and pre-orders are not the same as recognized revenue or firm backlog."
+      ],
+      "next_data": [
+        "Organic versus acquired revenue growth after Maverick consolidation",
+        "Liquid-cooling revenue, orders, backlog and margins",
+        "Debt/EBITDA and integration progress after the Maverick acquisition",
+        "Conversion of the USD 2.6B group backlog into revenue and FCF",
+        "Realized data-center content per MW"
+      ]
+    },
+    {
+      "id": "BEL_FUSE_Q3_2026",
+      "company": "Bel Fuse",
+      "segment": "Power, protection and connectivity components for industrial, networking and data infrastructure",
+      "published": "2026-10-28",
+      "source_type": "company Q3 2026 earnings release and Form 10-Q",
+      "url": "https://ir.belfuse.com/news-releases/news-release-details/bel-reports-third-quarter-2026-results",
+      "reported_facts": [
+        "Q3 2026 net sales were USD 220.5M, up 23.2% year over year; gross margin was 40.9%, up from 39.7%.",
+        "Q3 GAAP net earnings were USD 26.3M and adjusted EBITDA USD 52.5M, or 23.8% of sales.",
+        "Industrial Technology & Data Solutions Q3 sales were USD 113.9M, up 37.8%; segment gross margin was 42.7%, up from 38.0%.",
+        "Nine-month Industrial Technology & Data Solutions revenue was USD 292.8M, up 28.3%; this segment serves industrial, networking and data infrastructure markets.",
+        "Bel did not disclose an AI-data-center revenue breakout in the cited release."
+      ],
+      "management_outlook": [
+        "Management guided Q4 2026 sales to USD 220-240M and gross margin to 40-42%."
+      ],
+      "evidence_strength": "strong_adjacent",
+      "research_priority": "medium",
+      "risks_and_unknowns": [
+        "Data Solutions is broader than AI data centers and includes networking and industrial applications; do not attribute the segment's growth to AI alone.",
+        "The company is exposed to defense/aerospace and other markets as well as data infrastructure.",
+        "Market capitalization has already grown substantially; current valuation is not distressed."
+      ],
+      "next_data": [
+        "Data Solutions revenue split between networking, cloud/data infrastructure and other industrial markets",
+        "Customer concentration and hyperscaler exposure",
+        "Power and high-speed connectivity product mix",
+        "Segment operating margins and free-cash-flow conversion"
+      ]
+    },
+    {
+      "id": "VICOR_Q3_2026",
+      "company": "Vicor",
+      "segment": "High-density power conversion, vertical power delivery and power-system IP licensing",
+      "published": "2026-10-20",
+      "source_type": "company Q3 2026 Form 10-Q and earnings release",
+      "url": "https://www.sec.gov/Archives/edgar/data/751978/000119312526431231/vicr-20260930.htm",
+      "reported_facts": [
+        "Q3 2026 total revenue was USD 197.1M, up 78.5% year over year and 37.5% sequentially.",
+        "Q3 product revenue was USD 130.5M and royalty revenue USD 66.6M; royalties therefore represented approximately 33.8% of total quarterly revenue.",
+        "Q3 gross margin was 68.3% and net income USD 63.3M.",
+        "Nine-month revenue was USD 453.4M, up 50.9%; cash and cash equivalents were USD 513.1M at September 30, 2026.",
+        "Backlog for product orders scheduled to ship within the next 12 months was approximately USD 406.0M at September 30, 2026.",
+        "Q3 royalty growth was primarily due to a new license agreement entered into during the quarter; management said licensing revenue can be lumpy."
+      ],
+      "management_outlook": [
+        "On November 30, 2026, Vicor announced a new non-exclusive VPD license to a major hyperscaler effective January 1, 2027; the announcement said it did not include payment or a release for prior infringement by suppliers, including Delta."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "medium_high",
+      "risks_and_unknowns": [
+        "Royalty revenue is lumpy and cannot be assumed to recur at the Q3 run rate.",
+        "The November 30 license announcement explicitly stated that it did not include payment; it is not evidence of incremental license revenue by itself.",
+        "At an approximately USD 6.5B market cap, valuation was around 11.6x trailing sales and 128x price/free cash flow in the December 4 snapshot.",
+        "Power-conversion IP and products are relevant to AI systems, but the company does not disclose AI-only revenue."
+      ],
+      "next_data": [
+        "Separate recurring product revenue from licensing royalties and litigation recoveries",
+        "Track license terms, cash receipts and any incremental royalties",
+        "Customer and end-market concentration",
+        "Manufacturing yield, product backlog conversion and FCF",
+        "Valuation sensitivity to normalized royalty revenue"
+      ]
+    },
+    {
+      "id": "HAMMOND_Q3_2026",
+      "company": "Hammond Power Solutions",
+      "segment": "Dry-type transformers, power magnetics, UPS and integrated electrical systems",
+      "published": "2026-10-29",
+      "source_type": "company Q3 2026 report and earnings release",
+      "url": "https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+      "reported_facts": [
+        "Q3 2026 consolidated sales were CAD 446.3M, up 104.4% year over year; this was the first full quarter including AEG, acquired June 29, 2026.",
+        "Power Magnetics sales were CAD 355.5M, up 66.1% year over year; US and Mexico Power Magnetics sales were CAD 288.7M, up 87.9%. Management explicitly attributed the US growth to increased data-center shipments alongside modest industrial improvement.",
+        "Power Magnetics backlog was 61.1% higher than Q3 2025, primarily due to large project orders driven by data-center activity; backlog declined 3.8% sequentially as shipments (excluding AEG) rose 12%.",
+        "Power Magnetics gross margin was 34.3%, up 460 basis points from 29.7% in Q3 2025; consolidated gross margin was 34.4%.",
+        "Q3 adjusted EBITDA was CAD 84.0M, or 18.8% of sales; cash generated from operations was CAD 76.0M.",
+        "Power Magnetics backlog tenor is typically 6-8 weeks for standard/configured products and six months for custom products; weighted average backlog tenor is approximately 2-3 quarters.",
+        "Integrated Electrical Solutions (principally AEG) generated CAD 90.8M Q3 sales across oil and gas, power generation and offshore wind, with notable shipments in nuclear and data centers; AI/data-center revenue is not separately disclosed.",
+        "AEG was acquired for CAD 323.1M cash. At September 26, 2026, gross borrowings were CAD 496.9M and net debt excluding capital leases was CAD 352.9M.",
+        "Management announced an approximately CAD 50M Fort Worth, Texas manufacturing facility investment; it had invested more than CAD 100M in Canadian and Mexican operations over the preceding three years.",
+        "Selected Annual and Quarterly Information, page 30: eight-quarter panel from 2024-Q4 through 2026-Q3; used to cross-check the four-quarter overlap in the extended 12-quarter panel."
+      ],
+      "management_outlook": [
+        "Management said data-center quoting activity remained robust and identified data centers, energy and utilities as opportunities for AEG's integrated electrical solutions.",
+        "Management expects capacity expansion and manufacturing efficiency to support higher shipments, shorter lead times and customer responsiveness."
+      ],
+      "evidence_strength": "very_strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "Consolidated Q3 growth of 104.4% includes AEG; Power Magnetics growth of 66.1% is a more relevant transformer comparison, but still includes non-data-center demand.",
+        "The company does not disclose an exact AI/data-center share of Power Magnetics sales or backlog.",
+        "Backlog fell 3.8% sequentially as shipments accelerated; the average tenor is only 2-3 quarters, so backlog should be monitored rather than treated as multi-year contracted revenue.",
+        "AEG integration, CAD 352.9M net debt, floating-rate borrowing and acquisition-related interest/FX costs reduce equity cash flow.",
+        "Q3 net earnings were CAD 27.7M, but nine-month net earnings were CAD 56.7M versus CAD 57.0M in the prior year despite higher sales, reflecting acquisition, finance and FX effects."
+      ],
+      "next_data": [
+        "Quarterly Power Magnetics backlog dollars, orders, shipments and data-center end-market split",
+        "Organic Power Magnetics growth excluding acquisition effects",
+        "AEG IES data-center orders and shipments separately from other end markets",
+        "Net debt/EBITDA, cash interest, debt paydown and acquisition integration",
+        "Fort Worth capacity commissioning, utilization and incremental return on invested capital"
+      ]
+    },
+    {
+      "id": "HAMMOND_Q2_2026",
+      "company": "Hammond Power Solutions",
+      "segment": "Power Magnetics transformers and data-center electrical infrastructure",
+      "published": "2026-07-30",
+      "source_type": "company Q2 2026 earnings release",
+      "url": "https://emea.hammondpowersolutions.com/news/2026/july/Quarter-2-2026-Financial-Results",
+      "reported_facts": [
+        "Q2 2026 sales were CAD 324.8M, up 44.7% year over year; gross margin was 31.5% versus 30.1% in Q1 2026.",
+        "Q2 adjusted EBITDA was CAD 53M, or 16.4% of sales.",
+        "Power Magnetics backlog was 96.9% higher than Q2 2025.",
+        "US/Mexico sales were CAD 272.7M, up 73.0% year over year; management attributed US growth to increased data-center shipments, electrification and power-infrastructure spending.",
+        "Backlog declined 3.1% from Q4 2025 and 6.9% from Q1 2026 as shipments exceeded new order bookings; management said backlog remained at historic levels."
+      ],
+      "management_outlook": [
+        "Management said expanded manufacturing footprint was supporting demand from data centers, electrification and power infrastructure."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "very_high",
+      "risks_and_unknowns": [
+        "Data-center shipments are identified as a driver but are not disclosed as a separate revenue amount.",
+        "Backlog percentage growth is a year-over-year comparison; absolute backlog dollars are not provided in the release.",
+        "Sequential backlog declines in Q2 and Q3 should be interpreted alongside shipment growth, new bookings and backlog tenor, not as a standalone demand signal."
+      ],
+      "next_data": [
+        "Absolute Power Magnetics backlog dollars and orders",
+        "Quarterly data-center shipment share and project concentration",
+        "Backlog cancellation and firm-date composition",
+        "Capacity utilization and shipment conversion"
+      ]
+    },
+    {
+      "id": "HAMMOND_FORT_WORTH_CAPACITY_2026",
+      "company": "Hammond Power Solutions",
+      "segment": "North American transformer manufacturing capacity expansion",
+      "published": "2026-09-22",
+      "source_type": "company manufacturing expansion announcement",
+      "url": "https://americas.hammondpowersolutions.com/news/2026/september/hps-increases-north-american-capacity",
+      "reported_facts": [
+        "HPS signed a long-term lease for a new manufacturing facility in Fort Worth, Texas, to serve US customers requiring large standard and custom-engineered transformers.",
+        "The initial production phase is expected to add approximately CAD 250M of manufacturing capacity when fully operational; the site could support approximately CAD 400M of annual capacity subject to demand and future investment.",
+        "HPS expects to invest approximately CAD 50M to equip and commission the initial production phase.",
+        "Production activities are expected to commence in stages beginning Q4 2027, with full production anticipated in Q1 2028.",
+        "The company said transformer demand is increasing particularly from large projects tied to data centers, electrification and power infrastructure."
+      ],
+      "management_outlook": [
+        "Management said the facility is intended to improve responsiveness, shorten delivery distances for some US customers and support long-term demand."
+      ],
+      "evidence_strength": "strong",
+      "research_priority": "high",
+      "risks_and_unknowns": [
+        "The announced capacity is not revenue, backlog or guaranteed utilization; it depends on demand and execution.",
+        "The facility serves multiple end markets, not only data centers.",
+        "The CAD 50M investment is expected to be funded through existing cash and credit facilities, adding to capital requirements while AEG debt is still being integrated."
+      ],
+      "next_data": [
+        "Construction and equipment milestones",
+        "Initial customer qualification and first shipments",
+        "Utilization ramp versus the CAD 250M capacity estimate",
+        "Incremental gross margin and return on invested capital"
+      ]
+    },
+    {
+      "id": "HPS_VALUATION_20261207",
+      "company": "Hammond Power Solutions",
+      "segment": "Public-market valuation and balance-sheet cross-check",
+      "published": "2026-12-07",
+      "source_type": "third-party exchange/filing-derived valuation aggregator",
+      "url": "https://www.aephel.com/research/equities/HPS-A.TO",
+      "reported_facts": [
+        "At the 2026-12-07 snapshot, market capitalization was approximately USD 1.61B, price/sales 1.8x and trailing P/E 31.84x.",
+        "Enterprise value/sales was 2.0x, EV/EBITDA 14.5x and EV/free cash flow 32.6x.",
+        "FCF yield was 3.54%; net debt/EBITDA was 1.94x."
+      ],
+      "evidence_strength": "moderate_third_party",
+      "research_priority": "medium",
+      "risks_and_unknowns": [
+        "Aggregator ratios may use differing TTM periods, currencies and adjustments; verify against filings before a decision.",
+        "Trailing P/E and EV/FCF differ materially from forward estimates, showing sensitivity to acquisition timing and earnings normalization."
+      ],
+      "next_data": [
+        "Reconcile trailing versus forward EBITDA and FCF after AEG",
+        "Validate net debt and share count directly against Q3 filings",
+        "Build a normalized mid-cycle valuation rather than relying on one snapshot"
+      ]
+    },
+    {
+      "id": "HPS_Q3_2025",
+      "company": "Hammond Power Solutions",
+      "published": "2025-10-23",
+      "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/HPS-Q3-2025-Report---102325-FP.pdf",
+      "reported_facts": [
+        "Selected Annual and Quarterly Information, page 21: eight quarterly periods from 2023-Q4 through 2025-Q3 including revenue, operating income, EBITDA, adjusted EBITDA, net income, assets, liabilities, equity, operating cash/debt, operating cash flow, EPS, dividends and FX."
+      ]
+    }
+  ],
+  "methodology_rules": [
+    "Separate reported historical facts from management guidance and forward-looking statements.",
+    "Store publication date separately from fiscal period end and do not use information before its public timestamp.",
+    "Do not infer direct supplier-customer relationships from thematic adjacency.",
+    "Do not convert purchase commitments, customer interest or financing-enabled capacity into recognized revenue or firm backlog without evidence.",
+    "A bottleneck score is not an equity-return forecast; valuation, dilution, capex, customer concentration and free-cash-flow conversion must be analyzed separately."
+  ],
+  "valuation_snapshot": {
+    "retrieved_at": "2026-12-07",
+    "provider": "StockAnalysis; financial statistics attributed on the provider pages to S&P Global Market Intelligence",
+    "note": "Approximate third-party market-cap and valuation snapshots. Most US-listed quotes are as of 2026-12-04 close; Powell, Modine, Infineon, Navitas and Bel Fuse include 2026-12-07 intraday or current snapshots. Currencies and providers differ; figures are not synchronized. Forward multiples depend on consensus estimates and are especially unstable at cyclical earnings peaks. Not a valuation recommendation. Hammond Power Solutions uses a CAD-denominated 2026-12-07 snapshot.",
+    "values": [
+      {
+        "company": "Lumentum",
+        "ticker": "LITE",
+        "market_cap": 52.4,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 19.77,
+        "forward_ps": 6.82,
+        "p_fcf": 147.08,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/lite/statistics/"
+      },
+      {
+        "company": "Fabrinet",
+        "ticker": "FN",
+        "market_cap": 11.54,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 15.43,
+        "forward_ps": 2.25,
+        "p_fcf": null,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/fn/statistics/"
+      },
+      {
+        "company": "SK hynix",
+        "ticker": "SKHY",
+        "market_cap": 675.8,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 3.39,
+        "forward_ps": 3.4,
+        "p_fcf": 7.2,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/skhy/statistics/"
+      },
+      {
+        "company": "Micron",
+        "ticker": "MU",
+        "market_cap": 825.19,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 4.15,
+        "forward_ps": 6.2,
+        "p_fcf": 14,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/mu/statistics/"
+      },
+      {
+        "company": "Vertiv",
+        "ticker": "VRT",
+        "market_cap": 73.75,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 20.61,
+        "forward_ps": 5.62,
+        "p_fcf": 23.43,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/vrt/statistics/"
+      },
+      {
+        "company": "Broadcom",
+        "ticker": "AVGO",
+        "market_cap": 1514.1,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 18.29,
+        "forward_ps": 16.99,
+        "p_fcf": 38.43,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/avgo/statistics/"
+      },
+      {
+        "company": "TSMC",
+        "ticker": "TSM",
+        "market_cap": 1680,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 17.22,
+        "forward_ps": 10.82,
+        "p_fcf": 37.41,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/tsm/statistics/"
+      },
+      {
+        "company": "ASML",
+        "ticker": "ASML",
+        "market_cap": 511.88,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 21.62,
+        "forward_ps": 11.38,
+        "p_fcf": 22.34,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/asml/statistics/"
+      },
+      {
+        "company": "Schneider Electric",
+        "ticker": "SU",
+        "market_cap": 135.1,
+        "market_cap_currency": "EUR billions",
+        "forward_pe": 19.2,
+        "forward_ps": 3.24,
+        "p_fcf": 21.98,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/epa/SU/statistics/"
+      },
+      {
+        "company": "Samsung Electronics",
+        "ticker": "005930.KS",
+        "market_cap": 1185.06,
+        "market_cap_currency": "KRW trillions",
+        "forward_pe": 2.65,
+        "forward_ps": 1.97,
+        "p_fcf": 5.72,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/krx/005930/financials/ratios/"
+      },
+      {
+        "company": "Credo Technology Group",
+        "ticker": "CRDO",
+        "market_cap": 19.33,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 12.3,
+        "forward_ps": 5.81,
+        "p_fcf": 37.04,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/crdo/statistics/"
+      },
+      {
+        "company": "Astera Labs",
+        "ticker": "ALAB",
+        "market_cap": 35.21,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 29.28,
+        "forward_ps": 10.93,
+        "p_fcf": 102.14,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/alab/statistics/"
+      },
+      {
+        "company": "Applied Optoelectronics",
+        "ticker": "AAOI",
+        "market_cap": 3.56,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 14.01,
+        "forward_ps": 1.74,
+        "p_fcf": null,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/aaoi/statistics/",
+        "additional_risks": [
+          "Trailing net income negative USD 32.78M",
+          "Shares outstanding increased 44.89% year over year",
+          "Beta 4.11"
+        ]
+      },
+      {
+        "company": "Powell Industries",
+        "ticker": "POWL",
+        "market_cap": 6.16,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 22.86,
+        "forward_ps": 5.33,
+        "p_fcf": null,
+        "snapshot_date": "2026-12-04",
+        "url": "https://finance.yahoo.com/quote/POWL/key-statistics/"
+      },
+      {
+        "company": "Modine",
+        "ticker": "MOD",
+        "market_cap": 7.59,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 13.43,
+        "forward_ps": 2.2,
+        "p_fcf": null,
+        "snapshot_date": "2026-12-07",
+        "url": "https://finance.yahoo.com/quote/MOD/key-statistics/"
+      },
+      {
+        "company": "Infineon",
+        "ticker": "IFX",
+        "market_cap": 58.57,
+        "market_cap_currency": "EUR billions",
+        "forward_pe": 16.41,
+        "forward_ps": 3.74,
+        "p_fcf": 30.96,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/etr/IFX/financials/ratios/"
+      },
+      {
+        "company": "Navitas Semiconductor",
+        "ticker": "NVTS",
+        "market_cap": 2.03,
+        "market_cap_currency": "USD billions",
+        "forward_pe": null,
+        "forward_ps": 30.83,
+        "p_fcf": null,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/stocks/nvts/statistics/"
+      },
+      {
+        "company": "nVent",
+        "ticker": "NVT",
+        "market_cap": 18.11,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 17.17,
+        "forward_ps": 2.5,
+        "p_fcf": 30.09,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/nvt/statistics/"
+      },
+      {
+        "company": "Bel Fuse",
+        "ticker": "BELFB",
+        "market_cap": 2.95,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 19.31,
+        "forward_ps": 3.34,
+        "p_fcf": 38.3,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/stocks/belfb/statistics/"
+      },
+      {
+        "company": "Vicor",
+        "ticker": "VICR",
+        "market_cap": 6.5,
+        "market_cap_currency": "USD billions",
+        "forward_pe": 25.76,
+        "forward_ps": 11.58,
+        "p_fcf": 127.79,
+        "snapshot_date": "2026-12-04",
+        "url": "https://stockanalysis.com/stocks/vicr/statistics/"
+      },
+      {
+        "company": "Hammond Power Solutions",
+        "ticker": "HPS.A",
+        "market_cap": 2.18,
+        "market_cap_currency": "CAD billions",
+        "forward_pe": 16.36,
+        "forward_ps": 1.77,
+        "p_fcf": 27.55,
+        "snapshot_date": "2026-12-07",
+        "url": "https://stockanalysis.com/quote/tsx/HPS.A/statistics/",
+        "additional_risks": [
+          "Net debt approximately CAD 352.9M at September 26, 2026",
+          "Five-year share-price return approximately +1,589% to December 4, 2026; substantial prior rerating"
+        ],
+        "trailing_pe": 31.84,
+        "ev_sales": 2,
+        "ev_ebitda": 14.5,
+        "ev_free_cash_flow": 32.6,
+        "fcf_yield_pct": 3.54,
+        "net_debt_ebitda": 1.94,
+        "cross_check_url": "https://www.aephel.com/research/equities/HPS-A.TO"
+      }
+    ]
+  },
+  "data_artifacts": [
+    {
+      "id": "HPSA_8Q_PANEL_2024Q4_2026Q3",
+      "path": "research/data/hpsa_quarterly_panel_2024q4_2026q3.json",
+      "periods": 8,
+      "source_published": "2026-10-29",
+      "description": "As-published eight-quarter financial panel, including sales, operating income, EBITDA, adjusted EBITDA, net income, assets, liabilities, operating cash, EPS, and FX; acquisition and debt caveats retained."
+    },
+    {
+      "id": "HPSA_12Q_PANEL_2023Q4_2026Q3",
+      "path": "research/data/hpsa_quarterly_panel_2023q4_2026q3.json",
+      "periods": 12,
+      "source_published": "2026-10-29",
+      "description": "As-published 12-quarter HPS operating/cash-flow panel from 2023-Q4 through 2026-Q3; includes four-quarter cross-report overlap, quarterly CFO, adjusted EBITDA, margins and acquisition caveats. CFO is not FCF."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "title": "AI infrastructure bottleneck-to-equity evidence matrix",
+  "purpose": "Separate proof of a physical bottleneck from proof that a listed supplier captures durable, per-share free cash flow. Research triage only; not an investment recommendation.",
+  "scoring_policy": {
+    "no_single_composite_score": true,
+    "dimensions": [
+      "AI revenue visibility",
+      "orders/backlog quality",
+      "margin direction",
+      "cash conversion",
+      "funding/dilution risk",
+      "valuation pressure"
+    ],
+    "statuses": "Qualitative labels are evidence descriptors, not numeric ratings. Unknown means not disclosed in the cited sources, not zero.",
+    "rule": "Do not promote a company to an investable signal until AI-specific revenue, contract conversion, margins, cash flow, dilution and valuation can be tested on point-in-time quarterly history."
+  },
+  "companies": [
+    {
+      "ticker": "AAOI",
+      "company": "Applied Optoelectronics",
+      "ai_revenue_visibility": "direct_segment",
+      "orders_visibility": "quantified_minimum_commitments_plus_conditional_share",
+      "margin_direction": "not_sufficiently_disclosed",
+      "cash_conversion": "weak_negative",
+      "funding_dilution_risk": "high",
+      "valuation_pressure": "mixed_low_sales_multiple_but_unprofitable",
+      "evidence_summary": "Data-center revenue was 57.7% of Q3 sales and grew 254.2% YoY; 2027 800G minimum purchases of USD 1.5B plus USD 0.7B laser-diode minimums in 2028-29; separate 1.6T LTA is conditional and requires AOI-funded capacity.",
+      "next_gate": "Reconcile shipment schedule, minimum purchase enforceability, customer concentration, capex, power availability, yield, working capital and fully diluted shares."
+    },
+    {
+      "ticker": "POWL",
+      "company": "Powell Industries",
+      "ai_revenue_visibility": "partial_awards_not_separate_revenue",
+      "orders_visibility": "quantified_group_backlog_and_data_center_awards",
+      "margin_direction": "improving",
+      "cash_conversion": "strong_positive",
+      "funding_dilution_risk": "low",
+      "valuation_pressure": "moderate_to_high",
+      "evidence_summary": "USD 2.7B backlog (+96%), USD 2.6B bookings (+124%), >USD 900M data-center project awards, 31% gross margin and USD 433.7M FY26 operating cash flow; exact AI share of backlog is not disclosed.",
+      "next_gate": "Track data-center-specific backlog and awards, FY27 conversion, manufacturing throughput, labor, on-time delivery and gross margin."
+    },
+    {
+      "ticker": "HPS.A",
+      "company": "Hammond Power Solutions",
+      "ai_revenue_visibility": "partial_power_magnetics_data_center_shipments_not_separately_split",
+      "orders_visibility": "power_magnetics_backlog_up_61_percent_yoy_driven_by_data_center_projects",
+      "margin_direction": "improving",
+      "cash_conversion": "strong_positive_quarterly_operating_cash",
+      "funding_dilution_risk": "moderate_due_to_acquisition_debt",
+      "valuation_pressure": "moderate_to_high_after_prior_rerating",
+      "evidence_summary": "Q3 Power Magnetics sales CAD 355.5M (+66.1% YoY), US/Mexico +87.9% with management citing data-center shipments; backlog +61.1% YoY due to data-center project orders; 34.3% segment gross margin (+460 bps) and CAD 76M Q3 operating cash. Consolidated growth includes AEG acquisition.",
+      "next_gate": "Separate data-center orders/backlog from other transformer demand; track 2-3 quarter backlog conversion, debt paydown, organic growth and Fort Worth capacity utilization."
+    },
+    {
+      "ticker": "MOD",
+      "company": "Modine",
+      "ai_revenue_visibility": "direct_segment",
+      "orders_visibility": "qualitative_record_orders_and_backlog",
+      "margin_direction": "compressing",
+      "cash_conversion": "negative",
+      "funding_dilution_risk": "moderate_to_high",
+      "valuation_pressure": "moderate_sales_multiple_but_high_ev_ebitda",
+      "evidence_summary": "Q2 FY27 data-center segment revenue USD 439.7M (+95%) and operating income USD 61.2M (+70%); gross margin fell 470 bps to 19.7%, six-month FCF was negative USD 145.6M and net debt USD 573.7M.",
+      "next_gate": "Require segment margin stabilization, working-capital reversal and positive post-spin FCF before promoting."
+    },
+    {
+      "ticker": "NVT",
+      "company": "nVent",
+      "ai_revenue_visibility": "partial_platform_deployments_and_content_estimate",
+      "orders_visibility": "quantified_group_backlog",
+      "margin_direction": "improving_group_level",
+      "cash_conversion": "strong_positive",
+      "funding_dilution_risk": "moderate_to_high_after_acquisition",
+      "valuation_pressure": "moderate_to_high",
+      "evidence_summary": "Q3 sales +44% organic, USD 2.6B group backlog, USD 267.9M Q3 FCF and >4GW liquid cooling deployed; Maverick adds ~USD 2M/MW estimated content but was funded partly with USD 850M new debt.",
+      "next_gate": "Measure acquired versus organic data-center revenue, realized content/MW, debt/EBITDA, integration and FCF."
+    },
+    {
+      "ticker": "IFX",
+      "company": "Infineon",
+      "ai_revenue_visibility": "direct_company_disclosed_ai_revenue",
+      "orders_visibility": "multi_year_agreements_mixed_with_negotiations",
+      "margin_direction": "improving",
+      "cash_conversion": "strong_positive",
+      "funding_dilution_risk": "low",
+      "valuation_pressure": "moderate",
+      "evidence_summary": "FY26 AI data-center power revenue EUR 1.7B; AI plus conventional data-center power expected close to EUR 4B in FY27; >EUR 10B agreement figure includes negotiations, not only signed firm orders.",
+      "next_gate": "Split signed reservations from negotiations, track GaN/SiC yields, utilization, AI revenue and incremental FCF."
+    },
+    {
+      "ticker": "NVTS",
+      "company": "Navitas Semiconductor",
+      "ai_revenue_visibility": "not_separately_disclosed",
+      "orders_visibility": "unquantified_record_backlog_claim",
+      "margin_direction": "early_gross_margin_improvement_but_operating_losses",
+      "cash_conversion": "negative",
+      "funding_dilution_risk": "very_high",
+      "valuation_pressure": "very_high",
+      "evidence_summary": "Q3 revenue USD 14.0M, operating loss USD 34.4M, nine-month operating cash use USD 66.9M, substantial ATM proceeds and 22% share-count growth; AI/grid sales target >40% is management outlook.",
+      "next_gate": "Require material AI-specific shipments, quantified firm backlog, operating-loss reduction, lower cash burn and controlled dilution."
+    },
+    {
+      "ticker": "BELFB",
+      "company": "Bel Fuse",
+      "ai_revenue_visibility": "adjacent_segment_no_ai_split",
+      "orders_visibility": "not_disclosed",
+      "margin_direction": "improving_in_data_solutions",
+      "cash_conversion": "not_enough_point_in_time_data",
+      "funding_dilution_risk": "moderate",
+      "valuation_pressure": "high_fcf_multiple",
+      "evidence_summary": "Industrial Technology & Data Solutions Q3 revenue USD 113.9M (+37.8%) and gross margin 42.7%; segment also includes industrial and networking, not just AI data centers.",
+      "next_gate": "Get data-center/networking split, top customers, design wins, product margins and cash conversion."
+    },
+    {
+      "ticker": "VICR",
+      "company": "Vicor",
+      "ai_revenue_visibility": "not_separately_disclosed",
+      "orders_visibility": "quantified_product_backlog_plus_lumpy_licensing",
+      "margin_direction": "improving",
+      "cash_conversion": "positive_but_royalty_sensitive",
+      "funding_dilution_risk": "low_to_moderate",
+      "valuation_pressure": "very_high",
+      "evidence_summary": "Q3 revenue USD 197.1M (+78.5%), with USD 66.6M royalties (~34% of revenue), 68.3% gross margin and USD 406M product backlog; later hyperscaler license announcement explicitly included no payment.",
+      "next_gate": "Separate recurring product economics from royalties, verify cash receipts and licensing recurrence, and normalize valuation."
+    },
+    {
+      "ticker": "LITE",
+      "company": "Lumentum",
+      "ai_revenue_visibility": "partial_company_and_product_wins",
+      "orders_visibility": "management_reported_purchase_commitments",
+      "margin_direction": "strong_growth_needs_mix_validation",
+      "cash_conversion": "weak_relative_to_valuation",
+      "funding_dilution_risk": "moderate",
+      "valuation_pressure": "very_high",
+      "evidence_summary": "Q1 FY27 revenue +136.5% YoY and management described >USD 5B NPO/CPO purchase commitments; these are not necessarily recognized revenue or audited backlog; P/FCF snapshot ~147x.",
+      "next_gate": "Verify firm backlog, customer concentration, product gross margin, shipment timing and cash conversion."
+    },
+    {
+      "ticker": "CRDO",
+      "company": "Credo Technology",
+      "ai_revenue_visibility": "not_separately_disclosed",
+      "orders_visibility": "not_quantified_in_available_sources",
+      "margin_direction": "compressing_gaap_gross_margin",
+      "cash_conversion": "needs_sbc_adjustment",
+      "funding_dilution_risk": "moderate_to_high",
+      "valuation_pressure": "high",
+      "evidence_summary": "Q2 FY27 revenue USD 540.2M (+101.5% YoY), GAAP gross margin 63.9% versus 67.5% a year earlier, quarterly SBC ~USD 96M.",
+      "next_gate": "Normalize SBC and fully diluted shares; split AEC/optical/retimer/fabric revenue and quantify customer and FCF exposure."
+    },
+    {
+      "ticker": "ALAB",
+      "company": "Astera Labs",
+      "ai_revenue_visibility": "not_separately_disclosed",
+      "orders_visibility": "not_quantified_in_available_sources",
+      "margin_direction": "strong_but_margin_compression",
+      "cash_conversion": "needs_customer_and_receivables_audit",
+      "funding_dilution_risk": "high_customer_concentration",
+      "valuation_pressure": "very_high",
+      "evidence_summary": "Q3 revenue USD 584.9M (+154% YoY), GAAP gross margin 72.3%, but one customer represented 53% of revenue and 58% of receivables; forward P/S snapshot ~10.9x.",
+      "next_gate": "Test customer concentration persistence, receivable collection, Scorpio volume, product margins and valuation."
+    }
+  ]
+}

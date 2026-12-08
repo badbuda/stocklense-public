@@ -1,0 +1,81 @@
+name: AI infrastructure evidence validation
+
+on:
+  pull_request:
+    paths:
+      - "research/reports/supply_chain_evidence_register_20261207.json"
+      - "research/reports/AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json"
+      - "research/data/hpsa_quarterly_panel_2024q4_2026q3.json"
+      - "research/data/hpsa_quarterly_panel_2023q4_2026q3.json"
+      - "research/analyze_hpsa_quarterly_panel.py"
+      - "research/data/hps_dated_release_20261208.json"
+      - "research/hps_dated_release_study.py"
+      - "tests/test_hps_dated_release_study.py"
+      - "tests/test_hpsa_quarterly_panel.py"
+      - "research/reports/SUPPLY_CHAIN_BOTTLENECK_MAP_20261207.md"
+      - "research/validate_ai_infra_evidence.py"
+      - ".github/workflows/ai-infra-evidence-validation.yml"
+  push:
+    branches:
+      - "research/supply-chain-bottleneck-map-dec07"
+    paths:
+      - "research/data/hpsa_quarterly_panel_2023q4_2026q3.json"
+      - "research/analyze_hpsa_quarterly_panel.py"
+      - "research/data/hps_dated_release_20261208.json"
+      - "research/hps_dated_release_study.py"
+      - "tests/test_hps_dated_release_study.py"
+      - "tests/test_hpsa_quarterly_panel.py"
+      - "research/reports/supply_chain_evidence_register_20261207.json"
+      - "research/reports/AI_INFRA_BOTTLENECK_EQUITY_EVIDENCE_MATRIX_20261207.json"
+      - "research/data/hpsa_quarterly_panel_2024q4_2026q3.json"
+      - "research/validate_ai_infra_evidence.py"
+      - ".github/workflows/ai-infra-evidence-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate source register, company matrix and HPS twelve-quarter panel
+        run: python research/validate_ai_infra_evidence.py
+      - name: Run HPS twelve-quarter panel tests
+        run: python -m unittest discover -s tests -p "test_hpsa_quarterly_panel.py" -v
+      - name: Rebuild HPS operating and cash-conversion metrics
+        run: |
+          python research/analyze_hpsa_quarterly_panel.py \
+            --input research/data/hpsa_quarterly_panel_2023q4_2026q3.json \
+            --output-dir /tmp/hpsa-quarterly-panel
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/hpsa-quarterly-panel/hpsa_12q_operating_cash_conversion.json').read_text())
+          assert len(r['rows']) == 12
+          assert round(r['rows'][-1]['ttm_sales'], 3) == 1289.997
+          assert round(r['rows'][-1]['ttm_adjusted_ebitda'], 3) == 217.060
+          assert round(r['rows'][-1]['ttm_operating_cash_flow'], 3) == 113.091
+          assert round(r['rows'][-1]['adjusted_ebitda_margin_pct'], 1) == 18.8
+          assert round(r['rows'][-1]['ttm_cfo_to_adjusted_ebitda_pct'], 1) == 52.1
+          print('PASS: 12-quarter HPS panel, derived margins and trailing-four-quarter cash conversion')
+          PY
+      - name: Test and rebuild HPS dated-release operating study
+        run: |
+          python -m unittest discover -s tests -p "test_hps_dated_release_study.py" -v
+          python research/hps_dated_release_study.py --input research/data/hps_dated_release_20261208.json --output /tmp/hps_dated_release_study.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('/tmp/hps_dated_release_study.json').read_text())
+          assert x['next_quarter_pairs']==7
+          assert x['acceleration_direction_correct']==3
+          assert x['strict_pit_eligible']==0
+          assert round(x['persistence_mae_pp'],2)==14.97
+          print('PASS: dated-release operating study; no equity-return claims')
+          PY
