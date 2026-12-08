@@ -1,0 +1,29 @@
+name: HPS observed event return feasibility
+on:
+  pull_request:
+    paths:
+      - 'research/hps_event_returns.py'
+      - 'tests/test_hps_event_returns.py'
+      - 'research/data/hps_dated_release_20261208.json'
+      - '.github/workflows/hps-event-returns.yml'
+      - 'ci_transfer_manifest.json'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_hps_event_returns.py' -v
+      - name: Attempt observed historical price labels
+        run: python research/hps_event_returns.py --register research/data/hps_dated_release_20261208.json --output /tmp/hps_event_returns.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hps-event-return-feasibility
+          path: /tmp/hps_event_returns.json
