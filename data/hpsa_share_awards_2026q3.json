@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "ticker": "HPS.A",
+  "period": "2026-09-26",
+  "availability_date": "2026-10-29",
+  "currency": "CAD",
+  "units": "CAD millions except units and CAD per unit",
+  "source": {
+    "source_id": "HPS_Q3_2026",
+    "url": "https://asia.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+    "publication_date": "2026-10-29",
+    "references": [
+      "Note 11(b) Deferred Share Units, page 43",
+      "Note 11(c) Long Term Incentive Plan, page 44",
+      "Cash flow statement, page 34",
+      "Note 17 Change in non-cash operating working capital, page 51"
+    ]
+  },
+  "dsus": {
+    "opening_liability_m": 23.195,
+    "expense_m": 18.662,
+    "units_issued": 2861,
+    "units_settled": 49074,
+    "settlement_price_cad": 288.35,
+    "closing_liability_m": 27.707,
+    "settlement_method": "unit_count_times_reported_settlement_price; independently reconciles to liability roll-forward"
+  },
+  "psu_rsu": {
+    "opening_liability_m": 10.567,
+    "expense_m": 7.888,
+    "units_issued": 12552,
+    "issued_units_settled": 39394,
+    "vested_units_settled": 51214,
+    "closing_liability_m": 8.085,
+    "settlement_method": "implied from opening liability + expense - closing liability; issuer does not disclose a separate cash settlement amount in this table"
+  },
+  "cash_flow_context": {
+    "share_based_compensation_addback_m": 26.55,
+    "accounts_payable_and_accrued_liabilities_working_capital_source_m": 29.891,
+    "total_non_cash_working_capital_change_m": -45.547,
+    "reported_fcf_m": 57.586,
+    "pre_working_capital_fcf_m": 103.133
+  },
+  "caveats": [
+    "DSU settlement price and units imply cash settlement; amount is cross-checked against opening liability + expense - closing liability.",
+    "PSU/RSU cash settlement is inferred from the liability roll-forward, not directly disclosed as a cash amount.",
+    "DSU and PSU/RSU liabilities are included in accounts payable and accrued liabilities, a component of the working-capital bridge.",
+    "The settlement-adjusted and expense-adjusted pre-working-capital FCF measures are analytical diagnostics, not issuer-defined FCF or owner earnings.",
+    "Do not subtract the award settlements again from reported FCF; the reported cash flow already includes operating cash movements."
+  ]
+}

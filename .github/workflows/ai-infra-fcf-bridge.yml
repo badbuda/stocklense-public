@@ -1,0 +1,131 @@
+name: AI infrastructure FCF bridge validation
+
+on:
+  pull_request:
+    paths:
+      - "data/ai_infra_fcf_snapshot_20261207.json"
+      - "data/ai_infra_fcf_history_20241231_to_20260930.json"
+      - "data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json"
+      - "data/hpsa_quarterly_fcf_ytd_2023q3_2026q3.json"
+      - "data/hpsa_quarterly_fcf_2023q4_2026q3.json"
+      - "data/hpsa_share_awards_2026q3.json"
+      - "data/hpsa_share_awards_2026q3_output.json"
+      - "data/hpsa_ttm_equity_fcf_20261208.json"
+      - "data/powl_nvt_owner_fcf_20261208.json"
+      - "tests/test_powl_nvt_owner_fcf.py"
+      - "tests/test_hpsa_quarterly_fcf_from_ytd.py"
+      - "tests/test_hpsa_share_awards_bridge.py"
+      - "tests/test_hpsa_ttm_equity_fcf.py"
+      - "research/fcf/**"
+      - "tests/test_ai_infra_fcf_bridge.py"
+      - "tests/test_ai_infra_fcf_history.py"
+      - ".github/workflows/ai-infra-fcf-bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_ai_infra_fcf_*.py" -v
+      - name: Rebuild current FCF bridge
+        run: |
+          python research/fcf/ai_infra_fcf_bridge.py \
+            --snapshot data/ai_infra_fcf_snapshot_20261207.json \
+            --output-dir /tmp/stocklens-ai-infra-fcf
+      - name: Rebuild historical FCF panel
+        run: |
+          python research/fcf/ai_infra_fcf_history.py \
+            --snapshot data/ai_infra_fcf_history_20241231_to_20260930.json \
+            --output-dir /tmp/stocklens-ai-infra-fcf-history
+      - name: Run HPS discrete-quarter FCF tests
+        run: python -m unittest discover -s tests -p "test_hpsa_quarterly_fcf_from_ytd.py" -v
+      - name: Rebuild HPS quarterly FCF from YTD statements
+        run: |
+          python research/fcf/hpsa_quarterly_fcf_from_ytd.py \
+            --input data/hpsa_quarterly_fcf_ytd_2025q1_2026q3.json \
+            --output-dir /tmp/stocklens-hpsa-quarterly-fcf-six
+          python research/fcf/hpsa_quarterly_fcf_from_ytd.py \
+            --input data/hpsa_quarterly_fcf_ytd_2023q3_2026q3.json \
+            --output-dir /tmp/stocklens-hpsa-quarterly-fcf-twelve
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          six_dir=Path('/tmp/stocklens-hpsa-quarterly-fcf-six')
+          twelve_dir=Path('/tmp/stocklens-hpsa-quarterly-fcf-twelve')
+          six=json.loads((six_dir/'hpsa_quarterly_fcf_2025q1_2026q3.json').read_text())
+          twelve=json.loads((twelve_dir/'hpsa_quarterly_fcf_2023q4_2026q3.json').read_text())
+          committed=json.loads(Path('data/hpsa_quarterly_fcf_2023q4_2026q3.json').read_text())
+          assert len(six['rows'])==6
+          assert len(twelve['rows'])==12
+          assert twelve==committed
+          assert round(sum(x['reported_fcf_m'] for x in six['rows'] if x['fiscal_year']==2025),3)==-32.151
+          assert round(sum(x['pre_working_capital_fcf_m'] for x in six['rows'] if x['fiscal_year']==2026),3)==103.133
+          assert round(sum(x['reported_fcf_m'] for x in twelve['rows'] if x['fiscal_year']==2024),3)==24.047
+          assert round(sum(x['reported_fcf_m'] for x in twelve['rows'] if x['fiscal_year']==2025),3)==-8.782
+          assert twelve['rows'][0]['availability_date']=='2024-10-29'
+          assert round(twelve['rows'][-1]['net_change_in_non_cash_working_capital_m'],3)==22.685
+          print('PASS: six-quarter and twelve-quarter HPS panels rebuild and reconcile')
+          PY
+      - name: Run HPS share-award bridge tests
+        run: python -m unittest discover -s tests -p "test_hpsa_share_awards_bridge.py" -v
+      - name: Rebuild HPS share-award settlement bridge
+        run: |
+          python research/fcf/hpsa_share_awards_bridge.py \
+            --input data/hpsa_share_awards_2026q3.json \
+            --output /tmp/hpsa_share_awards_2026q3_output.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          built=json.loads(Path('/tmp/hpsa_share_awards_2026q3_output.json').read_text())
+          committed=json.loads(Path('data/hpsa_share_awards_2026q3_output.json').read_text())
+          assert built==committed
+          assert round(built['dsu_cash_settlement_m'],3)==14.150
+          assert round(built['psu_rsu_cash_settlement_m'],3)==10.370
+          assert round(built['expense_adjusted_pre_working_capital_fcf_m'],3)==76.583
+          print('PASS: HPS share-award expense, settlement and liability bridge')
+          PY
+      - name: Run HPS TTM equity FCF tests
+        run: python -m unittest discover -s tests -p "test_hpsa_ttm_equity_fcf.py" -v
+      - name: Rebuild HPS TTM per-share FCF valuation
+        run: |
+          python research/fcf/hpsa_ttm_equity_fcf.py \
+            --input data/hpsa_ttm_equity_fcf_20261208.json \
+            --output /tmp/hpsa_ttm_equity_fcf_20261208.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result=json.loads(Path('/tmp/hpsa_ttm_equity_fcf_20261208.json').read_text())
+          assert round(result['ttm']['cash_to_equity_fcf_after_interest_and_leases_m'],3)==62.529
+          assert round(result['ttm']['normalized_cash_to_equity_fcf_m'],3)==62.979
+          assert round(result['per_share_and_multiples']['normalized_cash_to_equity_fcf_per_share_cad'],2)==5.29
+          assert round(result['per_share_and_multiples']['price_to_normalized_cash_to_equity_fcf'],1)==34.1
+          assert round(next(x for x in result['ten_x_hurdle'] if x['terminal_price_to_fcf']==22)['required_10y_fcf_per_share_cagr_pct'],1)==31.5
+          print('PASS: HPS TTM equity FCF and 10x hurdle')
+          PY
+      - name: Verify issuer and historical coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          current=json.loads(Path('/tmp/stocklens-ai-infra-fcf/ai_infra_fcf_bridge.json').read_text())['rows']
+          history=json.loads(Path('/tmp/stocklens-ai-infra-fcf-history/ai_infra_fcf_history.json').read_text())['rows']
+          assert len(current)==3 and len(history)==7
+          by={r['ticker']:r for r in current}
+          assert round(by['HPS.A']['reported_fcf_yield']*100,2)==3.52
+          assert round(by['POWL']['pre_working_capital_fcf_yield']*100,2)==3.96
+          assert round(by['NVT']['reported_fcf_yield']*100,2)==3.68
+          p=[r for r in history if r['ticker']=='POWL']
+          assert round(p[-1]['pre_wc_fcf_growth_vs_prior_same_basis']*100,1)==32.1
+          print('PASS: current bridge + seven historical periods')
+          PY
+      - name: Validate POWL and NVT owner FCF sensitivities
+        run: |
+          python -m unittest discover -s tests -p "test_powl_nvt_owner_fcf.py" -v
+          python research/fcf/powl_nvt_owner_fcf.py --input data/powl_nvt_owner_fcf_20261208.json --output /tmp/powl_nvt_owner_fcf.json

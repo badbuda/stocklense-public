@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-07",
+  "ticker": "HPS.A",
+  "company": "Hammond Power Solutions",
+  "currency": "CAD",
+  "methodology": {
+    "units": "CAD millions",
+    "ytd_months": [
+      3,
+      6,
+      9
+    ],
+    "quarter_derivation": "Discrete-quarter values are differences between consecutive YTD cash-flow statements within the same fiscal year. Q1 is the 3M YTD amount; Q2 is 6M minus 3M; Q3 is 9M minus 6M.",
+    "cash_flow_sign": "net_change_in_non_cash_working_capital_m is positive for a cash source and negative for a cash use.",
+    "reported_fcf": "net cash from operating activities - PP&E capex - intangible asset capex + asset-sale proceeds",
+    "pre_working_capital_fcf": "reported FCF - net change in non-cash working capital",
+    "caveats": [
+      "This panel covers six quarters only (2025-Q1 through 2026-Q3); it is not yet a 12-quarter FCF series.",
+      "Q3 2026 is the first full quarter including AEG following the 2026-06-29 acquisition.",
+      "Q1-Q3 2025 include Micron, acquired in Q4 2024.",
+      "Working-capital-normalized FCF is a diagnostic, not a forecast or a claim that working capital can be permanently removed from the business model."
+    ]
+  },
+  "sources": [
+    {
+      "id": "HPS_Q1_2025",
+      "published": "2025-05-01",
+      "url": "https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2025-HPS-Q1-Report_FINAL.pdf",
+      "location": "Condensed Consolidated Statements of Cash Flows, page 24"
+    },
+    {
+      "id": "HPS_Q2_2025",
+      "published": "2025-07-24",
+      "url": "https://americas.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2025-HPS-Q2-Report.pdf",
+      "location": "Condensed Consolidated Statements of Cash Flows, page 29"
+    },
+    {
+      "id": "HPS_Q3_2025",
+      "published": "2025-10-23",
+      "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/HPS-Q3-2025-Report---102325-FP.pdf",
+      "location": "Condensed Consolidated Statements of Cash Flows, page 33"
+    },
+    {
+      "id": "HPS_Q1_2026",
+      "published": "2026-05-05",
+      "url": "https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/Q1-2026/2026-HPS-Q1-Report_FINAL.pdf",
+      "location": "Condensed Consolidated Statements of Cash Flows, page 27"
+    },
+    {
+      "id": "HPS_Q2_2026",
+      "published": "2026-07-30",
+      "url": "https://www.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/Q2-2026/2026-HPS-Q2-Report_FINAL.pdf",
+      "location": "Condensed Consolidated Statements of Cash Flows, page 30"
+    },
+    {
+      "id": "HPS_Q3_2026",
+      "published": "2026-10-29",
+      "url": "https://emea.hammondpowersolutions.com/-/media/Project/HPS/shared/Investor-Relations/2026-YEAR-ITEMS/HPS-Q3-2026-Report.pdf",
+      "location": "Condensed Consolidated Statements of Cash Flows, page 34"
+    }
+  ],
+  "ytd_periods": [
+    {
+      "fiscal_year": 2025,
+      "ytd_months": 3,
+      "period_end": "2025-03-29",
+      "net_cash_from_operations_m": -3.008,
+      "net_change_in_non_cash_working_capital_m": -30.351,
+      "ppe_capex_m": 7.922,
+      "intangible_capex_m": 0,
+      "asset_sale_proceeds_m": 0,
+      "source_id": "HPS_Q1_2025"
+    },
+    {
+      "fiscal_year": 2025,
+      "ytd_months": 6,
+      "period_end": "2025-06-28",
+      "net_cash_from_operations_m": -2.966,
+      "net_change_in_non_cash_working_capital_m": -53.359,
+      "ppe_capex_m": 19.682,
+      "intangible_capex_m": 0,
+      "asset_sale_proceeds_m": 0,
+      "source_id": "HPS_Q2_2025"
+    },
+    {
+      "fiscal_year": 2025,
+      "ytd_months": 9,
+      "period_end": "2025-09-27",
+      "net_cash_from_operations_m": -5.103,
+      "net_change_in_non_cash_working_capital_m": -73.558,
+      "ppe_capex_m": 27.048,
+      "intangible_capex_m": 0,
+      "asset_sale_proceeds_m": 0,
+      "source_id": "HPS_Q3_2025"
+    },
+    {
+      "fiscal_year": 2026,
+      "ytd_months": 3,
+      "period_end": "2026-03-28",
+      "net_cash_from_operations_m": 11.353,
+      "net_change_in_non_cash_working_capital_m": -23.966,
+      "ppe_capex_m": 8.678,
+      "intangible_capex_m": 0.009,
+      "asset_sale_proceeds_m": 0,
+      "source_id": "HPS_Q1_2026"
+    },
+    {
+      "fiscal_year": 2026,
+      "ytd_months": 6,
+      "period_end": "2026-06-27",
+      "net_cash_from_operations_m": 4.953,
+      "net_change_in_non_cash_working_capital_m": -68.232,
+      "ppe_capex_m": 14.895,
+      "intangible_capex_m": 0.036,
+      "asset_sale_proceeds_m": 0,
+      "source_id": "HPS_Q2_2026"
+    },
+    {
+      "fiscal_year": 2026,
+      "ytd_months": 9,
+      "period_end": "2026-09-26",
+      "net_cash_from_operations_m": 81.04,
+      "net_change_in_non_cash_working_capital_m": -45.547,
+      "ppe_capex_m": 21.533,
+      "intangible_capex_m": 1.921,
+      "asset_sale_proceeds_m": 0,
+      "source_id": "HPS_Q3_2026"
+    }
+  ]
+}
