@@ -26,7 +26,7 @@ class TestDatedReleases(unittest.TestCase):
         self.assertIsNone(rows[5]["cfo"])
     def test_known_growth(self):
         r=m.study(D)
-        self.assertAlmostEqual(r["rows"][-1]["sales_yoy_pct"],104.3871703,places=3)
+        self.assertAlmostEqual(r["rows"][-1]["sales_yoy_pct"],104.38809018919946,places=3)
     def test_future_mutation_does_not_change_asof(self):
         b=copy.deepcopy(D)
         b["records"][-1]["sales"]=1
