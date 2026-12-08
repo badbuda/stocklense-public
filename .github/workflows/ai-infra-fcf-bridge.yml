@@ -11,6 +11,8 @@ on:
       - "data/hpsa_share_awards_2026q3.json"
       - "data/hpsa_share_awards_2026q3_output.json"
       - "data/hpsa_ttm_equity_fcf_20261208.json"
+      - "data/powl_nvt_owner_fcf_20261208.json"
+      - "tests/test_powl_nvt_owner_fcf.py"
       - "tests/test_hpsa_quarterly_fcf_from_ytd.py"
       - "tests/test_hpsa_share_awards_bridge.py"
       - "tests/test_hpsa_ttm_equity_fcf.py"
@@ -123,3 +125,7 @@ jobs:
           assert round(p[-1]['pre_wc_fcf_growth_vs_prior_same_basis']*100,1)==32.1
           print('PASS: current bridge + seven historical periods')
           PY
+      - name: Validate POWL and NVT owner FCF sensitivities
+        run: |
+          python -m unittest discover -s tests -p "test_powl_nvt_owner_fcf.py" -v
+          python research/fcf/powl_nvt_owner_fcf.py --input data/powl_nvt_owner_fcf_20261208.json --output /tmp/powl_nvt_owner_fcf.json
