@@ -2,6 +2,41 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "306a743",
+      "date": "2026-12-07T19:22:05+02:00",
+      "title": "Remove unreviewed evidence matrix from default branch",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "a6d4f19",
+      "date": "2026-12-07T19:19:49+02:00",
+      "title": "Add transparent bottleneck-to-equity evidence matrix",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "d9b07ed",
+      "date": "2026-12-06T12:34:41+02:00",
+      "title": "SL-13 SL-51 Reconcile eight sessions and separate rebalance policy, execution path and closing marks (#238)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "7f3718a",
+      "date": "2026-12-05T12:33:31+02:00",
+      "title": "SL-43 SL-11 Recheck publication after ST signal and verify Shadow decision parity (#236)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "c82a97a",
+      "date": "2026-12-05T04:34:28Z",
+      "title": "shadow: record prospective evidence 2026-12-04",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "34bc90a",
       "date": "2026-12-04T11:52:39Z",
       "title": "shadow: record prospective evidence 2026-12-03",
@@ -47,47 +82,47 @@
       "short_sha": "85f2f1b",
       "date": "2026-12-02T12:35:35+02:00",
       "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "281f83b",
-      "date": "2026-12-01T12:11:56Z",
-      "title": "shadow: record prospective evidence 2026-11-30",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "36acb66",
-      "date": "2026-12-01T12:41:08+02:00",
-      "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "c3a56bb",
-      "date": "2026-11-30T12:32:45+02:00",
-      "title": "SL-29 archive exact price inputs with each generated Shadow decision (#230)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "bf56ee3",
-      "date": "2026-11-28T09:57:34+02:00",
-      "title": "SL-30 SL-32 audit the active ST receipt chain and reconstruct modeled NAV (#229)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "a5c6b7a",
-      "date": "2026-11-28T09:51:22+02:00",
-      "title": "SL-51 measure unchanged-target drift with Paper sizing; document SL-21, SL-22, SL-42 and SL-45 controls (#228)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "306a743",
+      "date": "2026-12-07T19:22:05+02:00",
+      "title": "Remove unreviewed evidence matrix from default branch",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "a6d4f19",
+      "date": "2026-12-07T19:19:49+02:00",
+      "title": "Add transparent bottleneck-to-equity evidence matrix",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "d9b07ed",
+      "date": "2026-12-06T12:34:41+02:00",
+      "title": "SL-13 SL-51 Reconcile eight sessions and separate rebalance policy, execution path and closing marks (#238)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "7f3718a",
+      "date": "2026-12-05T12:33:31+02:00",
+      "title": "SL-43 SL-11 Recheck publication after ST signal and verify Shadow decision parity (#236)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "c82a97a",
+      "date": "2026-12-05T04:34:28Z",
+      "title": "shadow: record prospective evidence 2026-12-04",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "34bc90a",
       "date": "2026-12-04T11:52:39Z",
       "title": "shadow: record prospective evidence 2026-12-03",
@@ -135,62 +170,27 @@
       "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "281f83b",
-      "date": "2026-12-01T12:11:56Z",
-      "title": "shadow: record prospective evidence 2026-11-30",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "36acb66",
-      "date": "2026-12-01T12:41:08+02:00",
-      "title": "Reconcile four ST sessions with dated prices and FX, and verify signed execution costs (#231)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "c3a56bb",
-      "date": "2026-11-30T12:32:45+02:00",
-      "title": "SL-29 archive exact price inputs with each generated Shadow decision (#230)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "bf56ee3",
-      "date": "2026-11-28T09:57:34+02:00",
-      "title": "SL-30 SL-32 audit the active ST receipt chain and reconstruct modeled NAV (#229)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "a5c6b7a",
-      "date": "2026-11-28T09:51:22+02:00",
-      "title": "SL-51 measure unchanged-target drift with Paper sizing; document SL-21, SL-22, SL-42 and SL-45 controls (#228)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
-      "short_sha": "34bc90a",
-      "date": "2026-12-04T11:52:39Z",
-      "title": "shadow: record prospective evidence 2026-12-03",
+      "short_sha": "306a743",
+      "date": "2026-12-07T19:22:05+02:00",
+      "title": "Remove unreviewed evidence matrix from default branch",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "3c10947",
-      "date": "2026-12-04T12:36:07+02:00",
-      "title": "Export reconciled ST history from genesis with trade costs, decision indicators, and QQQ comparison (#235)",
+      "short_sha": "a6d4f19",
+      "date": "2026-12-07T19:19:49+02:00",
+      "title": "Add transparent bottleneck-to-equity evidence matrix",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "3580515",
-      "date": "2026-12-03T22:24:52Z",
-      "title": "shadow: record prospective evidence 2026-12-02",
+      "short_sha": "d9b07ed",
+      "date": "2026-12-06T12:34:41+02:00",
+      "title": "SL-13 SL-51 Reconcile eight sessions and separate rebalance policy, execution path and closing marks (#238)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }

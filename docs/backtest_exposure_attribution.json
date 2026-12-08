@@ -2,26 +2,26 @@
   "schema_version": 1,
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "34bc90af4f7d880a6013d4c6d660de361734d1f6",
+    "git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "267dc83a47dfab4f44533509d078166299b327002d833961768d96397c9a6217",
+    "replay_rows_sha256": "b66350d25812126a71e7fb5e2c8d2d0835b37e088f6d6b0e60772fbe1a5bdc13",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "71a0809360d46652238ec08ca919a81cf924fe631759441fb189ef93d286df1c"
+    "generation_id": "c8e6ef825fc91284938d81b2634fde891735714c8aed33aa1fa1fd268560ca38"
   },
   "status": "PASS",
   "exposure_buckets": {
     "1.25": {
-      "sessions": 28,
-      "qqq_return_sum": 0.12999326079118612,
-      "gross_strategy_return_sum": 0.16249157598898264,
+      "sessions": 29,
+      "qqq_return_sum": 0.1035858567368193,
+      "gross_strategy_return_sum": 0.12948232092102413,
       "positive_gross_sum": 0.39068315526584685,
-      "negative_gross_sum": -0.2281915792768642,
+      "negative_gross_sum": -0.2612008343448227,
       "positive_sessions": 17,
-      "negative_sessions": 11,
-      "session_share": 0.11155378486055777,
-      "positive_gross_share": 0.10935642491579227,
-      "negative_gross_magnitude_share": 0.06627380873605608
+      "negative_sessions": 12,
+      "session_share": 0.11553784860557768,
+      "positive_gross_share": 0.1093564429310813,
+      "negative_gross_magnitude_share": 0.07520072317123513
     },
     "2.0": {
       "sessions": 18,
@@ -32,20 +32,20 @@
       "positive_sessions": 8,
       "negative_sessions": 10,
       "session_share": 0.07171314741035857,
-      "positive_gross_share": 0.05488770580224777,
-      "negative_gross_magnitude_share": 0.07709251523397441
+      "positive_gross_share": 0.054887714844404044,
+      "negative_gross_magnitude_share": 0.07642181650222837
     },
     "3.0": {
-      "sessions": 205,
-      "qqq_return_sum": 0.012087925473025174,
-      "gross_strategy_return_sum": 0.03626377641907552,
-      "positive_gross_sum": 2.985793841509117,
-      "negative_gross_sum": -2.9495300650900407,
+      "sessions": 204,
+      "qqq_return_sum": 0.013018099039746267,
+      "gross_strategy_return_sum": 0.0390542971192388,
+      "positive_gross_sum": 2.9857932529674147,
+      "negative_gross_sum": -2.946738955848175,
       "positive_sessions": 106,
-      "negative_sessions": 99,
-      "session_share": 0.8167330677290837,
-      "positive_gross_share": 0.8357558692819599,
-      "negative_gross_magnitude_share": 0.8566336760299695
+      "negative_sessions": 98,
+      "session_share": 0.8127490039840638,
+      "positive_gross_share": 0.8357558422245146,
+      "negative_gross_magnitude_share": 0.8483774603265365
     }
   },
   "semantics": "Gross frozen-replay attribution by prior-session target exposure. Return sums are diagnostics, not compounded standalone sleeve returns or causal alpha.",

@@ -2,69 +2,62 @@
   "schema_version": 1,
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "34bc90af4f7d880a6013d4c6d660de361734d1f6",
+    "git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "267dc83a47dfab4f44533509d078166299b327002d833961768d96397c9a6217",
+    "replay_rows_sha256": "b66350d25812126a71e7fb5e2c8d2d0835b37e088f6d6b0e60772fbe1a5bdc13",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "71a0809360d46652238ec08ca919a81cf924fe631759441fb189ef93d286df1c"
+    "generation_id": "c8e6ef825fc91284938d81b2634fde891735714c8aed33aa1fa1fd268560ca38"
   },
   "status": "PASS",
-  "episode_count": 13,
+  "episode_count": 12,
   "deepest_episode": {
     "peak_date": "2026-10-06",
     "trough_date": "2026-11-20",
-    "max_drawdown": -0.4626235018392253,
+    "max_drawdown": -0.4626235018392256,
     "recovery_date": null,
-    "underwater_sessions": 41
+    "underwater_sessions": 42
   },
   "longest_episode": {
     "peak_date": "2026-06-02",
     "trough_date": "2026-07-29",
-    "max_drawdown": -0.3260799960774512,
+    "max_drawdown": -0.3260799960774513,
     "recovery_date": "2026-10-06",
     "underwater_sessions": 87
   },
   "open_underwater_episode": {
     "peak_date": "2026-10-06",
     "trough_date": "2026-11-20",
-    "max_drawdown": -0.4626235018392253,
+    "max_drawdown": -0.4626235018392256,
     "recovery_date": null,
-    "underwater_sessions": 41
+    "underwater_sessions": 42
   },
   "episodes": [
     {
-      "peak_date": "2025-12-03",
-      "trough_date": "2025-12-04",
-      "max_drawdown": -0.0027908203577939883,
-      "recovery_date": "2025-12-05",
-      "underwater_sessions": 2
-    },
-    {
       "peak_date": "2025-12-05",
       "trough_date": "2025-12-08",
-      "max_drawdown": -0.005755622091894619,
+      "max_drawdown": -0.0057553285367687446,
       "recovery_date": "2025-12-10",
       "underwater_sessions": 3
     },
     {
       "peak_date": "2025-12-10",
       "trough_date": "2025-12-17",
-      "max_drawdown": -0.12652730206691198,
+      "max_drawdown": -0.12652729332551904,
       "recovery_date": "2026-01-27",
       "underwater_sessions": 31
     },
     {
       "peak_date": "2026-01-28",
       "trough_date": "2026-03-30",
-      "max_drawdown": -0.27179818273807754,
+      "max_drawdown": -0.27179818273807776,
       "recovery_date": "2026-04-22",
       "underwater_sessions": 58
     },
     {
       "peak_date": "2026-04-22",
       "trough_date": "2026-04-23",
-      "max_drawdown": -0.01689827998633109,
+      "max_drawdown": -0.016898279986330977,
       "recovery_date": "2026-04-24",
       "underwater_sessions": 2
     },
@@ -92,7 +85,7 @@
     {
       "peak_date": "2026-05-11",
       "trough_date": "2026-05-12",
-      "max_drawdown": -0.025445390591757655,
+      "max_drawdown": -0.025445390591757766,
       "recovery_date": "2026-05-13",
       "underwater_sessions": 2
     },
@@ -113,16 +106,16 @@
     {
       "peak_date": "2026-06-02",
       "trough_date": "2026-07-29",
-      "max_drawdown": -0.3260799960774512,
+      "max_drawdown": -0.3260799960774513,
       "recovery_date": "2026-10-06",
       "underwater_sessions": 87
     },
     {
       "peak_date": "2026-10-06",
       "trough_date": "2026-11-20",
-      "max_drawdown": -0.4626235018392253,
+      "max_drawdown": -0.4626235018392256,
       "recovery_date": null,
-      "underwater_sessions": 41
+      "underwater_sessions": 42
     }
   ],
   "semantics": "Gross frozen-replay underwater episodes measured in replay sessions. Recovery means prior NAV peak regained; no execution-parity claim.",

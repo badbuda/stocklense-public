@@ -3,41 +3,41 @@
   "alerts": [],
   "diagnostics": {
     "close": {
-      "relative_change": 0.02640740405436684,
+      "relative_change": 0.01566296422829151,
       "absolute_limit": 0.15,
       "rolling_median_change": 0.00929428453454644,
-      "rolling_mad": 0.004712651825693855,
+      "rolling_mad": 0.004789047190273491,
       "effective_limit": 0.15
     },
     "sma50": {
-      "relative_change": 0.0024767482286062207,
+      "relative_change": 0.0028738495675856876,
       "absolute_limit": 0.05,
-      "rolling_median_change": 0.0010179816031020761,
-      "rolling_mad": 0.0006889124400364796,
+      "rolling_median_change": 0.0010293113255677709,
+      "rolling_mad": 0.0007213856001415826,
       "effective_limit": 0.05
     },
     "sma200": {
-      "relative_change": 0.00038730245617277226,
+      "relative_change": 0.00027337753694579067,
       "absolute_limit": 0.02,
-      "rolling_median_change": 0.0007083519863596496,
-      "rolling_mad": 0.00022036461132218812,
+      "rolling_median_change": 0.000697910484956817,
+      "rolling_mad": 0.00022884201039156368,
       "effective_limit": 0.02
     },
     "vol20": {
-      "relative_change": 0.10605974692237383,
+      "relative_change": 0.002141067412227325,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.01967264490624684,
-      "rolling_mad": 0.013320090622361483,
+      "rolling_median_change": 0.020715575974283022,
+      "rolling_mad": 0.014363021690397665,
       "effective_limit": 0.75
     },
     "mom12": {
-      "relative_change": 0.3645335469715473,
+      "relative_change": 0.2854594073354168,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.052550636749006154,
-      "rolling_mad": 0.03916289442960984,
+      "rolling_median_change": 0.0525512600117668,
+      "rolling_mad": 0.03976471896055455,
       "effective_limit": 0.75
     }
   },
-  "sessions_available": 252,
+  "sessions_available": 251,
   "policy": "absolute safety limits plus robust rolling baseline; never changes frozen model"
 }

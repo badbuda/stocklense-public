@@ -1,0 +1,62 @@
+{
+  "version": "8.0.2-shadow-completed-session-guard",
+  "generated_at_utc": "2026-12-08T08:28:38.377797+00:00",
+  "mode": "SHADOW_ONLY_NO_BROKER_ACTIONS",
+  "signal_source": "QQQ_ADJUSTED_DAILY_CLOSE",
+  "state_replay": "EXACT_FROM_2009_09_01_WITH_PRESTART_WARMUP",
+  "latest": {
+    "asof_date": "2026-12-07",
+    "level": 1,
+    "defense_active": false,
+    "target_leverage": 1.25,
+    "qqq_weight": 0.861875,
+    "tqqq_weight": 0.123125,
+    "invested_fraction": 0.985,
+    "features": {
+      "close": 644.1599731445312,
+      "sma50": 696.2902014160156,
+      "sma200": 684.5213037109374,
+      "vol20": 0.43124092628480715,
+      "mom12": 0.03892279967188128
+    }
+  },
+  "previous": {
+    "asof_date": "2026-12-04",
+    "level": 1,
+    "defense_active": false,
+    "target_leverage": 1.25,
+    "qqq_weight": 0.861875,
+    "tqqq_weight": 0.123125,
+    "invested_fraction": 0.985,
+    "features": {
+      "close": 654.4099731445312,
+      "sma50": 698.297001953125,
+      "sma200": 684.3342218017578,
+      "vol20": 0.43031958304869833,
+      "mom12": 0.05447248213951683
+    }
+  },
+  "action": "NO_CHANGE",
+  "execution_plan": {
+    "signal_basis": "LATEST_COMPLETED_QQQ_DAILY_CLOSE",
+    "reductions": "NEXT_SESSION_OPEN_PLUS_1_MIN",
+    "additions": "NEXT_SESSION_OPEN_PLUS_2_MIN",
+    "broker_actions_enabled": false
+  },
+  "data_audit": {
+    "rows": 4763,
+    "first_date": "2008-01-02",
+    "last_date": "2026-12-07",
+    "last_close": 644.1599731445312,
+    "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
+    "raw_rows": 4763,
+    "completed_rows": 4763,
+    "feature_window_sessions": 253,
+    "feature_window_sha256": "14b59597d61e7d410c850f0615f2d8dc7c8dc4b27663d07c4b919ccadb700ade",
+    "raw_last_date": "2026-12-07",
+    "last_completed_date": "2026-12-07",
+    "dropped_incomplete_current_session": false,
+    "ny_time_at_validation": "2026-12-08T03:28:38.042926-05:00",
+    "safe_after_ny_time": "18:00"
+  }
+}
