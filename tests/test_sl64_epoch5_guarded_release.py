@@ -414,3 +414,52 @@ def test_arm_change_set_accepts_only_identical_scoped_permissions(fault):
     else:
         release._change_set({"cloudformation": cfn}, armed, "arm", stage=False)
         assert cfn.execute_change_set.call_args.kwargs["ChangeSetName"] == "checked-id"
+
+
+def _snapshot_receipt():
+    s3,_,_=setup()
+    runtime.run_current_session(s3,now="2026-11-20T23:40:00Z",
+                                market_fetch=lambda _,day:market(day))
+    key=store.key_for("sessions","2026-11-20")
+    return s3,json.loads(s3.items[key][0])
+
+
+def test_selected_snapshot_saved_and_watchdog_and_retry_verify():
+    s3,paper=_snapshot_receipt()
+    ev=paper["market_evidence"]
+    assert ev["selected_quote_snapshot"]["prices_0932"]["TQQQ"]==50.
+    assert ev["raw_vendor_payload_archived"] is False
+    expected="SELECTED_INPUTS_DIGEST_AND_RECEIPT_MATCH_SINGLE_VENDOR"
+    assert runtime.verify_receipt_quote_snapshot(paper,"2026-11-20")==expected
+    assert watchdog.check(s3,"2026-11-20T23:58:00Z")["quote_snapshot_status"]==expected
+    assert runtime.run_current_session(s3,now="2026-11-20T23:45:00Z",
+        market_fetch=lambda *_: pytest.fail("refetch forbidden"))["quote_snapshot_status"]==expected
+
+
+def test_legacy_hash_only_is_not_reconstructed():
+    _,paper=_snapshot_receipt()
+    ev=paper["market_evidence"]
+    ev.pop("selected_quote_snapshot")
+    ev.pop("raw_vendor_payload_archived")
+    assert runtime.verify_receipt_quote_snapshot(paper,"2026-11-20")=="LEGACY_HASH_ONLY_NOT_REPLAYABLE"
+
+
+@pytest.mark.parametrize("fault,error",[
+    ("digest","DIGEST_MISMATCH"),("price","DIGEST_MISMATCH"),
+    ("close","CLOSE_MISMATCH"),("trade","FILL_MISMATCH"),
+    ("session","IDENTITY_MISMATCH"),("missing","SNAPSHOT_MISSING"),
+    ("nan","INVALID_VALUES"),("hash_format","VENDOR_EVIDENCE_UNVERIFIED")])
+def test_quote_snapshot_faults(fault,error):
+    _,paper=_snapshot_receipt()
+    ev=paper["market_evidence"]
+    q=ev["selected_quote_snapshot"]
+    if fault=="digest": ev["quotes_and_actions_sha256"]="0"*64
+    elif fault=="price": q["prices_0932"]["TQQQ"]+=1
+    elif fault=="close": paper["row"]["qqq_close"]+=1
+    elif fault=="trade": paper["trades"][0]["reference_price"]+=1
+    elif fault=="session": q["session"]="2026-11-19"
+    elif fault=="missing": ev.pop("selected_quote_snapshot")
+    elif fault=="nan": q["closes"]["QQQ"]=float("nan")
+    elif fault=="hash_format": ev["quotes_and_actions_sha256"]="z"*64
+    with pytest.raises(runtime.ProspectivePaperBlocked,match=error):
+        runtime.verify_receipt_quote_snapshot(paper,"2026-11-20")

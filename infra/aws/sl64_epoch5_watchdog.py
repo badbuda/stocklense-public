@@ -36,6 +36,7 @@ def check(s3,now):
               ev.get("paper_version_id")==paper["version_id"] and
               ev.get("paper_key")==paper["key"],
               "WATCHDOG_CONTINUITY_PAPER_VERSION_HASH_MISMATCH")
+    snapshot_status=p.verify_receipt_quote_snapshot(pp,session)
     source=pp.get("market_evidence") or {}
     p.require(source.get("schema")==p.SOURCE_SCHEMA and
               source.get("single_vendor")==p.VENDOR and
@@ -49,6 +50,7 @@ def check(s3,now):
             "continuity_version_id":continuity["version_id"],
             "continuity_sha256":continuity["sha256"],
             "broker_orders":False,
+            "quote_snapshot_status":snapshot_status,
             "independent_second_vendor_verified":False}
 
 
