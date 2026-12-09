@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from datetime import datetime,timedelta,timezone
 import hashlib
+from copy import deepcopy
 import json
 import math
 from zoneinfo import ZoneInfo
@@ -82,10 +83,64 @@ def _quote_payload(market):
         "fully_covered_regular_session_by_model_fetch":True,
         "modeled_fill_bar_minutes_et":["09:31","09:32"],
         "quotes_and_actions_sha256":hashlib.sha256(raw).hexdigest(),
+        "selected_quote_snapshot":deepcopy(quote),
+        "raw_vendor_payload_archived":False,
         "independent_second_vendor_verified":False,
         "broker_fill_verified":False,
         "synthetic_quotes":False,
     }
+
+
+
+def verify_receipt_quote_snapshot(paper, session):
+    """Check stored selected inputs against digest and receipt; never attest a vendor.
+
+    Historical receipts contain only a digest. Do not fabricate missing inputs
+    or rewrite those receipts. Their snapshot status remains explicitly unknown.
+    """
+    ev=paper.get("market_evidence") or {}
+    digest=ev.get("quotes_and_actions_sha256")
+    require(ev.get("schema")==SOURCE_SCHEMA and
+            ev.get("single_vendor")==VENDOR and
+            ev.get("synthetic_quotes") is False and
+            ev.get("independent_second_vendor_verified") is False and
+            isinstance(digest,str) and store.SHA_RE.fullmatch(digest) is not None,
+            "PAPER_VENDOR_EVIDENCE_UNVERIFIED")
+    if "selected_quote_snapshot" not in ev:
+        require("raw_vendor_payload_archived" not in ev,
+                "PAPER_QUOTE_SNAPSHOT_MISSING")
+        return "LEGACY_HASH_ONLY_NOT_REPLAYABLE"
+    q=ev["selected_quote_snapshot"]
+    kinds=("prices_0931","prices_0932","closes","dividends","split_ratios")
+    require(type(q) is dict and set(q)=={"session","vendor",*kinds} and
+            q["session"]==session and q["vendor"]==VENDOR and
+            ev.get("raw_vendor_payload_archived") is False,
+            "PAPER_QUOTE_SNAPSHOT_IDENTITY_MISMATCH")
+    for kind in kinds:
+        values=q[kind]
+        require(type(values) is dict and set(values)==set(model.SYMBOLS) and
+                all(type(v) in (int,float) and math.isfinite(v) and
+                    (v>0 if kind in kinds[:3] else v>=0)
+                    for v in values.values()), "PAPER_QUOTE_SNAPSHOT_INVALID_VALUES")
+    require(store.digest(store.canonical(q))==digest,
+            "PAPER_QUOTE_SNAPSHOT_DIGEST_MISMATCH")
+    row=paper.get("row") or {}
+    for symbol in model.SYMBOLS:
+        require(row.get(symbol.lower()+"_close")==q["closes"][symbol],
+                "PAPER_QUOTE_SNAPSHOT_CLOSE_MISMATCH")
+    trades=paper.get("trades")
+    require(type(trades) is list,"PAPER_QUOTE_SNAPSHOT_TRADES_MISSING")
+    for trade in trades:
+        require(type(trade) is dict,"PAPER_QUOTE_SNAPSHOT_TRADE_INVALID")
+        symbol=trade.get("symbol")
+        side=trade.get("side")
+        field={"SELL":"prices_0931","BUY":"prices_0932"}.get(side)
+        require(symbol in model.SYMBOLS and field is not None and
+                trade.get("time_et")==("09:31" if side=="SELL" else "09:32") and
+                trade.get("execution_session")==session and
+                trade.get("reference_price")==q[field][symbol],
+                "PAPER_QUOTE_SNAPSHOT_FILL_MISMATCH")
+    return "SELECTED_INPUTS_DIGEST_AND_RECEIPT_MATCH_SINGLE_VENDOR"
 
 
 def _s3_missing(exc):
@@ -150,13 +205,7 @@ def resume_existing_paper_if_any(s3,session,now):
             and p.get("prior_continuity_sha256")==(
                 prev_continuity["sha256"] if prev_continuity else None),
             "EXISTING_PAPER_PRIOR_CHAIN_DRIFT")
-    ev=p.get("market_evidence") or {}
-    require(ev.get("schema")==SOURCE_SCHEMA and
-            ev.get("single_vendor")==VENDOR and
-            ev.get("synthetic_quotes") is False and
-            ev.get("independent_second_vendor_verified") is False and
-            len(ev.get("quotes_and_actions_sha256",""))==64,
-            "PAPER_VENDOR_EVIDENCE_UNVERIFIED")
+    snapshot_status=verify_receipt_quote_snapshot(p,session)
     # This reference is deliberately deterministic and based on stored
     # Paper version/hash. A 500 after the Paper write cannot double-trade.
     cont={
@@ -183,6 +232,7 @@ def resume_existing_paper_if_any(s3,session,now):
         "continuity_sha256":stored.sha256,
         "continuity_created_now":stored.created,
         "economic_model_reexecuted":False,
+        "quote_snapshot_status":snapshot_status,
         "new_paper_written":False,
         "independent_vendor_verified":False,
         "broker_orders":False,
