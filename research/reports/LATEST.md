@@ -1,6 +1,6 @@
 # StockLens Research — Latest Human Report
 
-Generated: 2026-12-08T08:28:57.897293+00:00
+Generated: 2026-12-09T07:56:45.411070+00:00
 
 ## שורה תחתונה
 StockLens 8.0 נשאר קפוא ולא שונה. אין קידום אוטומטי של אף challenger.
@@ -14,7 +14,7 @@ StockLens 8.0 נשאר קפוא ולא שונה. אין קידום אוטומט�
 ## מחקר פעיל
 - **SL9-007-UPSHIFT-CONFIRMATION** — PREDECLARED_OBJECTIVE_MET_NOT_PROMOTED.
   Holdout: excess CAGR 0.80%; MaxDD -41.66%; improvement vs baseline 2.15%.
-  Prospective tracking inception: 2026-09-26; כרגע 50 sessions עתידיים אמיתיים. רק completed XNYS sessions עם date > inception נספרים; אין backfill של יום ה-inception או קודם ואין pre-close ingest.
+  Prospective tracking inception: 2026-09-26; כרגע 51 sessions עתידיים אמיתיים. רק completed XNYS sessions עם date > inception נספרים; אין backfill של יום ה-inception או קודם ואין pre-close ingest.
   חשוב: היעד המוגדר מראש עשוי לעבור, אבל robustness מלא עדיין לא עבר ולכן אין promotion.
 
 ## ניסויים שנסגרו

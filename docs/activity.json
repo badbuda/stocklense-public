@@ -2,6 +2,34 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "aa91018",
+      "date": "2026-12-09T08:40:22+02:00",
+      "title": "SL-27 SL-13 SL-43: retain selected Epoch5 quote inputs and verify receipt consistency (#246)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "8d8dd93",
+      "date": "2026-12-09T08:30:09+02:00",
+      "title": "SL-27 SL-13: isolate December 7 quote counterfactuals and quantity boundaries (#245)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "4ff42b7",
+      "date": "2026-12-08T12:36:00+02:00",
+      "title": "SL-27 SL-13 SL-51 Reproduce Dec 7 TQQQ minute price and quantity mismatch (#244)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "5ae6cfe",
+      "date": "2026-12-08T08:28:58Z",
+      "title": "shadow: record prospective evidence 2026-12-07",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "306a743",
       "date": "2026-12-07T19:22:05+02:00",
       "title": "Remove unreviewed evidence matrix from default branch",
@@ -54,40 +82,40 @@
       "short_sha": "3580515",
       "date": "2026-12-03T22:24:52Z",
       "title": "shadow: record prospective evidence 2026-12-02",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "c4dd7cd",
-      "date": "2026-12-03T12:36:36+02:00",
-      "title": "Verify unique ST receipt versions and exercise outage, gap, duplicate and stale-input drills (#234)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "d2f71a4",
-      "date": "2026-12-02T18:34:47Z",
-      "title": "shadow: record prospective evidence 2026-12-01",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "8cb8746",
-      "date": "2026-12-02T12:38:25+02:00",
-      "title": "Match five ST Paper sessions against frozen research execution with equal starting capital (#233)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "85f2f1b",
-      "date": "2026-12-02T12:35:35+02:00",
-      "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "aa91018",
+      "date": "2026-12-09T08:40:22+02:00",
+      "title": "SL-27 SL-13 SL-43: retain selected Epoch5 quote inputs and verify receipt consistency (#246)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "8d8dd93",
+      "date": "2026-12-09T08:30:09+02:00",
+      "title": "SL-27 SL-13: isolate December 7 quote counterfactuals and quantity boundaries (#245)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "4ff42b7",
+      "date": "2026-12-08T12:36:00+02:00",
+      "title": "SL-27 SL-13 SL-51 Reproduce Dec 7 TQQQ minute price and quantity mismatch (#244)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "5ae6cfe",
+      "date": "2026-12-08T08:28:58Z",
+      "title": "shadow: record prospective evidence 2026-12-07",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "306a743",
       "date": "2026-12-07T19:22:05+02:00",
       "title": "Remove unreviewed evidence matrix from default branch",
@@ -142,55 +170,27 @@
       "title": "shadow: record prospective evidence 2026-12-02",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "c4dd7cd",
-      "date": "2026-12-03T12:36:36+02:00",
-      "title": "Verify unique ST receipt versions and exercise outage, gap, duplicate and stale-input drills (#234)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "d2f71a4",
-      "date": "2026-12-02T18:34:47Z",
-      "title": "shadow: record prospective evidence 2026-12-01",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "8cb8746",
-      "date": "2026-12-02T12:38:25+02:00",
-      "title": "Match five ST Paper sessions against frozen research execution with equal starting capital (#233)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "85f2f1b",
-      "date": "2026-12-02T12:35:35+02:00",
-      "title": "Audit five ST sessions, pinned decision fingerprints and continuous alarm state (#232)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
-      "short_sha": "306a743",
-      "date": "2026-12-07T19:22:05+02:00",
-      "title": "Remove unreviewed evidence matrix from default branch",
+      "short_sha": "aa91018",
+      "date": "2026-12-09T08:40:22+02:00",
+      "title": "SL-27 SL-13 SL-43: retain selected Epoch5 quote inputs and verify receipt consistency (#246)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "a6d4f19",
-      "date": "2026-12-07T19:19:49+02:00",
-      "title": "Add transparent bottleneck-to-equity evidence matrix",
+      "short_sha": "8d8dd93",
+      "date": "2026-12-09T08:30:09+02:00",
+      "title": "SL-27 SL-13: isolate December 7 quote counterfactuals and quantity boundaries (#245)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "d9b07ed",
-      "date": "2026-12-06T12:34:41+02:00",
-      "title": "SL-13 SL-51 Reconcile eight sessions and separate rebalance policy, execution path and closing marks (#238)",
+      "short_sha": "4ff42b7",
+      "date": "2026-12-08T12:36:00+02:00",
+      "title": "SL-27 SL-13 SL-51 Reproduce Dec 7 TQQQ minute price and quantity mismatch (#244)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }

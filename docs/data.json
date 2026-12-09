@@ -3,7 +3,7 @@
   "model": "StockLens 8.0",
   "mode": "SHADOW_FROZEN",
   "signal": {
-    "asof_date": "2026-12-07",
+    "asof_date": "2026-12-08",
     "action": "NO_CHANGE",
     "level": 1,
     "defense_active": false,
@@ -11,18 +11,18 @@
     "qqq_weight": 0.861875,
     "tqqq_weight": 0.123125,
     "cash_weight": 0.015000000000000055,
-    "generated_at_utc": "2026-12-08T08:28:38.377797+00:00",
+    "generated_at_utc": "2026-12-09T07:56:27.673639+00:00",
     "source": null,
     "features": {
-      "close": 644.1599731445312,
-      "sma50": 696.2902014160156,
-      "sma200": 684.5213037109374,
-      "vol20": 0.43124092628480715,
-      "mom12": 0.03892279967188128
+      "close": 649.72998046875,
+      "sma50": 694.5542004394531,
+      "sma200": 684.7731082153321,
+      "vol20": 0.4116114417702501,
+      "mom12": 0.04365084500497063
     }
   },
   "market_prices": {
-    "qqq_adjusted_close": 644.1599731445312,
+    "qqq_adjusted_close": 649.72998046875,
     "tqqq_reference_price": 81.27999877929688,
     "price_session": "2026-10-09",
     "source": "YFINANCE_1M_RAW"
@@ -132,7 +132,7 @@
     "anomaly_status": "CLEAR",
     "artifact_integrity_status": "PASS",
     "integrity_evidence_phase": "POST_READINESS_VALIDATION",
-    "signal_date": "2026-12-07",
+    "signal_date": "2026-12-08",
     "action": "NO_CHANGE",
     "execution_required": false,
     "execution_note": "No exposure change required.",
@@ -142,15 +142,15 @@
     "schema_version": 2,
     "mode": "OBSERVATIONAL_ONLY",
     "affects_frozen_signal": false,
-    "asof_date": "2026-12-07",
+    "asof_date": "2026-12-08",
     "vix": {
-      "value": 23.260000228881836,
+      "value": 21.829999923706055,
       "regime": "NORMAL",
       "source": "Yahoo Finance ^VIX",
       "status": "AVAILABLE"
     },
     "fear_greed": null,
-    "generated_at_utc": "2026-12-08T08:28:45.902481+00:00",
+    "generated_at_utc": "2026-12-09T07:56:34.078879+00:00",
     "notes": [
       "Context is observational only.",
       "Missing context never changes or blocks StockLens 8.0.",
@@ -167,21 +167,21 @@
       "trend_reentry_ratio": 1.01
     },
     "distances": {
-      "vol_to_32": -0.11124092628480714,
-      "vol_to_28": 0.15124092628480712,
-      "vol_to_42": -0.011240926284807162,
-      "vol_to_38": 0.05124092628480714,
-      "close_vs_retention_floor_pct": -0.04945742957519872,
-      "close_vs_reentry_threshold_pct": -0.0682800547321255,
-      "sma50_vs_sma200_pct": 0.017192887410919733,
-      "mom12": 0.03892279967188128
+      "vol_to_32": -0.0916114417702501,
+      "vol_to_28": 0.13161144177025008,
+      "vol_to_42": 0.008388558229749876,
+      "vol_to_38": 0.031611441770250104,
+      "close_vs_retention_floor_pct": -0.04159070838100476,
+      "close_vs_reentry_threshold_pct": -0.06056911019524236,
+      "sma50_vs_sma200_pct": 0.014283697923846095,
+      "mom12": 0.04365084500497063
     },
     "flags": [],
     "observational_only": true
   },
   "data_quality": {
     "status": "PASS",
-    "signal_date": "2026-12-07",
+    "signal_date": "2026-12-08",
     "source": null,
     "health": "GREEN",
     "qc_cross_provider_diagnostic": "EXPOSURE_ALIGNMENT_ONLY_NOT_LEAN_INPUT_PARITY",
@@ -192,7 +192,7 @@
     "lean_yahoo_exposure_overlap_days": 3662,
     "lean_same_input_parity_proven": false,
     "qc_session_coverage": 1.0,
-    "sma200_upper_hysteresis_margin_bps": -682.8005473212551,
+    "sma200_upper_hysteresis_margin_bps": -605.6911019524237,
     "sma200_upper_threshold_within_10bps": false,
     "sma200_threshold_diagnostic": "NOT_NEAR_UPPER_THRESHOLD",
     "sma200_threshold_data_source": "QQQ_ADJUSTED_SIGNAL_VENDOR_NOT_LEAN_PARITY",
@@ -212,41 +212,41 @@
   },
   "event_journal": {
     "latest": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "action": "NO_CHANGE",
       "level": 1,
       "target_leverage": 1.25,
       "reasons": [
-        "QQQ -5.90% vs SMA200",
-        "VOL20 43.12%",
-        "MOM12 +3.89%",
+        "QQQ -5.12% vs SMA200",
+        "VOL20 41.16%",
+        "MOM12 +4.37%",
         "Defense OFF"
       ]
     }
   },
   "regime_analytics": {
     "status": "ACTIVE",
-    "sessions": 251,
+    "sessions": 252,
     "level_counts": {
       "3": 202,
-      "1": 31,
+      "1": 32,
       "2": 18
     },
     "defense_sessions": 0,
     "state_transitions": 7,
     "current_level": 1,
-    "current_level_streak_sessions": 15
+    "current_level_streak_sessions": 16
   },
   "change_digest": {
     "status": "UNCHANGED",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "action": "NO_CHANGE",
     "changes": []
   },
   "daily_digest": {
     "schema_version": 2,
-    "summary": "2026-12-07 | L1 1.25x | NO_CHANGE | Health GREEN | READY",
-    "signal_date": "2026-12-07",
+    "summary": "2026-12-08 | L1 1.25x | NO_CHANGE | Health GREEN | READY",
+    "signal_date": "2026-12-08",
     "level": 1,
     "leverage": 1.25,
     "action": "NO_CHANGE",
@@ -380,25 +380,25 @@
     "human_attention_required": false
   },
   "slo": {
-    "signal_sessions_recorded": 29,
+    "signal_sessions_recorded": 30,
     "duplicate_signal_sessions": 0,
-    "latest_canonical_completed_session": "2026-12-07",
-    "latest_persisted_signal_session": "2026-12-07",
+    "latest_canonical_completed_session": "2026-12-08",
+    "latest_persisted_signal_session": "2026-12-08",
     "stale_vs_canonical_completed_session": false,
     "target": "one immutable validated signal per canonical completed market session",
     "status": "PASS"
   },
   "transition_explanation": {
-    "primary": "VOL20 is 5.12 pp above L1\u2192L2 and 15.12 pp above L1\u2192L3.",
-    "trend_retention_floor": 677.6760906738281,
-    "trend_reentry_threshold": 691.3665167480468,
-    "close": 644.1599731445312,
+    "primary": "VOL20 is 3.16 pp above L1\u2192L2 and 13.16 pp above L1\u2192L3.",
+    "trend_retention_floor": 677.9253771331787,
+    "trend_reentry_threshold": 691.6208392974854,
+    "close": 649.72998046875,
     "observational_only": true
   },
   "evidence_maturity": {
     "stage": "BOOTSTRAP",
     "prospective_sessions": 2,
-    "prospective_signal_sessions": 29,
+    "prospective_signal_sessions": 30,
     "prospective_transitions": 3,
     "performance_interpretation_allowed": false,
     "strong_live_claims_allowed": false,
@@ -437,42 +437,42 @@
     "alerts": [],
     "diagnostics": {
       "close": {
-        "relative_change": 0.01566296422829151,
+        "relative_change": 0.0086469317505529,
         "absolute_limit": 0.15,
-        "rolling_median_change": 0.00929428453454644,
-        "rolling_mad": 0.004789047190273491,
+        "rolling_median_change": 0.009953998146518064,
+        "rolling_mad": 0.005543753416944453,
         "effective_limit": 0.15
       },
       "sma50": {
-        "relative_change": 0.0028738495675856876,
+        "relative_change": 0.0024932147156919706,
         "absolute_limit": 0.05,
-        "rolling_median_change": 0.0010293113255677709,
-        "rolling_mad": 0.0007213856001415826,
+        "rolling_median_change": 0.0010392310607462095,
+        "rolling_mad": 0.0007205937334739034,
         "effective_limit": 0.05
       },
       "sma200": {
-        "relative_change": 0.00027337753694579067,
+        "relative_change": 0.00036785800503386226,
         "absolute_limit": 0.02,
-        "rolling_median_change": 0.000697910484956817,
-        "rolling_mad": 0.00022884201039156368,
+        "rolling_median_change": 0.0006903838116044791,
+        "rolling_mad": 0.00023636868331696034,
         "effective_limit": 0.02
       },
       "vol20": {
-        "relative_change": 0.002141067412227325,
+        "relative_change": 0.045518602985267255,
         "absolute_limit": 0.75,
-        "rolling_median_change": 0.020715575974283022,
-        "rolling_mad": 0.014363021690397665,
+        "rolling_median_change": 0.01967264490624684,
+        "rolling_mad": 0.014556202251942457,
         "effective_limit": 0.75
       },
       "mom12": {
-        "relative_change": 0.2854594073354168,
+        "relative_change": 0.12147238566975427,
         "absolute_limit": 0.75,
-        "rolling_median_change": 0.0525512600117668,
-        "rolling_mad": 0.03976471896055455,
+        "rolling_median_change": 0.058779232181616195,
+        "rolling_mad": 0.04539149748343914,
         "effective_limit": 0.75
       }
     },
-    "sessions_available": 251,
+    "sessions_available": 252,
     "policy": "absolute safety limits plus robust rolling baseline; never changes frozen model"
   },
   "recovery_plan": {
@@ -485,11 +485,11 @@
   "data_provenance": {
     "status": "COMPLETE",
     "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
-    "raw_rows": 4763,
-    "completed_rows": 4763,
-    "last_completed_date": "2026-12-07",
+    "raw_rows": 4764,
+    "completed_rows": 4764,
+    "last_completed_date": "2026-12-08",
     "feature_window_sessions": 253,
-    "feature_window_sha256": "14b59597d61e7d410c850f0615f2d8dc7c8dc4b27663d07c4b919ccadb700ade",
+    "feature_window_sha256": "3e9f707dfab82ce16d7f619947c68da13824f862974c88611f52a58e09dd779b",
     "dropped_incomplete_current_session": false
   },
   "forward_path": {
@@ -569,7 +569,7 @@
   },
   "execution_plan": {
     "status": "PLAN_READY",
-    "signal_date": "2026-12-07",
+    "signal_date": "2026-12-08",
     "signal_action": "NO_CHANGE",
     "bootstrap": false,
     "execution_required": false,
@@ -690,14 +690,14 @@
       "prior_execution_audit_clean": true
     },
     "execution_required": false,
-    "signal_date": "2026-12-07",
+    "signal_date": "2026-12-08",
     "broker_authorized": false,
     "capital_scaling_authorized": false,
     "note": "Readiness for prospective paper accounting only; never authorizes broker trading or capital scaling."
   },
   "automation_guard": {
     "status": "SAFE_PAPER_AUTOMATION",
-    "generated_at_utc": "2026-12-08T08:28:51.551780+00:00",
+    "generated_at_utc": "2026-12-09T07:56:40.081359+00:00",
     "broker_mode": "PAPER",
     "live_trading_enabled": false,
     "checks": {
@@ -708,7 +708,7 @@
       "broker_not_authorized": true
     },
     "execution_required": false,
-    "signal_date": "2026-12-07",
+    "signal_date": "2026-12-08",
     "policy": {
       "reductions": "09:31 ET reference open",
       "additions": "09:32 ET reference open",
@@ -731,33 +731,33 @@
       "TQQQ": 1197
     },
     "target_positions": {
-      "QQQ": 132,
+      "QQQ": 130,
       "TQQQ": 149
     },
     "reference_prices": {
-      "QQQ": 644.1599731445312,
+      "QQQ": 649.72998046875,
       "TQQQ": 81.27999877929688
     },
     "orders": [
       {
-        "session": "2026-12-08",
+        "session": "2026-12-09",
         "symbol": "TQQQ",
         "side": "SELL",
         "quantity": 1048,
         "reason": "TARGET_REBALANCE",
         "target_leverage": 1.25,
-        "idempotency_key": "64aa85951eea32add939f23c85105026d5f7aa3b15d2315b9f3a3df096602b22",
+        "idempotency_key": "c4a24d9d5fa5f11908b51dfc76f93d95f8564f403555259cc8722a8c467486f6",
         "status": "PLANNED",
         "dry_run": true
       },
       {
-        "session": "2026-12-08",
+        "session": "2026-12-09",
         "symbol": "QQQ",
         "side": "BUY",
-        "quantity": 132,
+        "quantity": 130,
         "reason": "TARGET_REBALANCE",
         "target_leverage": 1.25,
-        "idempotency_key": "86f26f07f57388db6893d6b6510cd20e523f1b903a1fd6f7a04231f25f07aaab",
+        "idempotency_key": "f01e473aa69207e22aeef53cecdeee02e09e56550d046eb45857fde9d56b6974",
         "status": "PLANNED",
         "dry_run": true
       }
@@ -768,9 +768,9 @@
       "live_submission_authorized": false,
       "orders": [
         {
-          "order_id": "f2e884ab5ac12f3cb6d4",
-          "idempotency_key": "64aa85951eea32add939f23c85105026d5f7aa3b15d2315b9f3a3df096602b22",
-          "session": "2026-12-08",
+          "order_id": "6afebb256fdfddd69218",
+          "idempotency_key": "c4a24d9d5fa5f11908b51dfc76f93d95f8564f403555259cc8722a8c467486f6",
+          "session": "2026-12-09",
           "symbol": "TQQQ",
           "side": "SELL",
           "quantity": 1048,
@@ -779,12 +779,12 @@
           "filled_quantity": 0
         },
         {
-          "order_id": "a813b76763b55abd5a4a",
-          "idempotency_key": "86f26f07f57388db6893d6b6510cd20e523f1b903a1fd6f7a04231f25f07aaab",
-          "session": "2026-12-08",
+          "order_id": "f7933c09e052ad65f90c",
+          "idempotency_key": "f01e473aa69207e22aeef53cecdeee02e09e56550d046eb45857fde9d56b6974",
+          "session": "2026-12-09",
           "symbol": "QQQ",
           "side": "BUY",
-          "quantity": 132,
+          "quantity": 130,
           "status": "PLANNED",
           "broker_order_id": null,
           "filled_quantity": 0
@@ -796,9 +796,9 @@
       "differences": [
         {
           "symbol": "QQQ",
-          "expected": 132,
+          "expected": 130,
           "actual": 0,
-          "delta": -132
+          "delta": -130
         },
         {
           "symbol": "TQQQ",
@@ -819,21 +819,21 @@
     "execution_windows": {
       "sell": {
         "status": "UPCOMING",
-        "seconds_to_window": 21728,
-        "session": "2026-12-08",
+        "seconds_to_window": 23660,
+        "session": "2026-12-09",
         "side": "SELL",
-        "time_et": "2026-12-08T09:31:00-05:00",
-        "time_utc": "2026-12-08T14:31:00+00:00",
+        "time_et": "2026-12-09T09:31:00-05:00",
+        "time_utc": "2026-12-09T14:31:00+00:00",
         "market_timezone": "America/New_York",
         "calendar": "XNYS"
       },
       "buy": {
         "status": "UPCOMING",
-        "seconds_to_window": 21788,
-        "session": "2026-12-08",
+        "seconds_to_window": 23720,
+        "session": "2026-12-09",
         "side": "BUY",
-        "time_et": "2026-12-08T09:32:00-05:00",
-        "time_utc": "2026-12-08T14:32:00+00:00",
+        "time_et": "2026-12-09T09:32:00-05:00",
+        "time_utc": "2026-12-09T14:32:00+00:00",
         "market_timezone": "America/New_York",
         "calendar": "XNYS"
       }
@@ -843,21 +843,21 @@
       "windows": {
         "sell": {
           "status": "UPCOMING",
-          "seconds_to_window": 21728,
-          "session": "2026-12-08",
+          "seconds_to_window": 23660,
+          "session": "2026-12-09",
           "side": "SELL",
-          "time_et": "2026-12-08T09:31:00-05:00",
-          "time_utc": "2026-12-08T14:31:00+00:00",
+          "time_et": "2026-12-09T09:31:00-05:00",
+          "time_utc": "2026-12-09T14:31:00+00:00",
           "market_timezone": "America/New_York",
           "calendar": "XNYS"
         },
         "buy": {
           "status": "UPCOMING",
-          "seconds_to_window": 21788,
-          "session": "2026-12-08",
+          "seconds_to_window": 23720,
+          "session": "2026-12-09",
           "side": "BUY",
-          "time_et": "2026-12-08T09:32:00-05:00",
-          "time_utc": "2026-12-08T14:32:00+00:00",
+          "time_et": "2026-12-09T09:32:00-05:00",
+          "time_utc": "2026-12-09T14:32:00+00:00",
           "market_timezone": "America/New_York",
           "calendar": "XNYS"
         }
@@ -870,7 +870,7 @@
   },
   "execution_policy": {
     "schema_version": 1,
-    "generated_at_utc": "2026-12-08T08:28:51.409301+00:00",
+    "generated_at_utc": "2026-12-09T07:56:39.931886+00:00",
     "status": "PAPER_PLAN_READY",
     "next_action": "OBSERVE_SCHEDULED_WINDOWS",
     "window_statuses": {
@@ -888,15 +888,15 @@
     "schema_version": 2,
     "publication_identity": {
       "schema_version": 2,
-      "git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
+      "git_sha": "aa910188f73019ec848ac4b287739147638325c3",
       "signal_asof": null,
       "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-      "replay_rows_sha256": "b66350d25812126a71e7fb5e2c8d2d0835b37e088f6d6b0e60772fbe1a5bdc13",
+      "replay_rows_sha256": "5434722366cdd0df1d0b8e43974d28d96c6c21851f0bec881a658d7968d97243",
       "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-      "generation_id": "c8e6ef825fc91284938d81b2634fde891735714c8aed33aa1fa1fd268560ca38"
+      "generation_id": "749638b2c56f4d1df1805a4f50849d975babde65f8682e69a260fa27c5209685"
     },
     "stage": "SHADOW_ONLY",
-    "prospective_completed_sessions": 50,
+    "prospective_completed_sessions": 51,
     "qualified_forward_paired_sessions": 0,
     "original_rows_proxy_not_etf": true,
     "prospective_evidence": {
@@ -909,12 +909,12 @@
       "source_status": "AVAILABLE",
       "returns_csv": "research/data/SL9-007-UPSHIFT-CONFIRMATION.csv",
       "producer_current": true,
-      "producer_git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
-      "registry_updated_at_utc": "2026-12-08T08:28:48.627616+00:00",
+      "producer_git_sha": "aa910188f73019ec848ac4b287739147638325c3",
+      "registry_updated_at_utc": "2026-12-09T07:56:36.927585+00:00",
       "maturity_status": "ATTENTION",
       "experiment_id": "SL9-007-UPSHIFT-CONFIRMATION",
-      "accepted_completed_xnys_rows": 50,
-      "persisted_prospective_rows": 50,
+      "accepted_completed_xnys_rows": 51,
+      "persisted_prospective_rows": 51,
       "audit_schema_complete": true,
       "persistence_consistent": true,
       "gate": "STRICTLY_AFTER_INCEPTION_AND_COMPLETED_XNYS",
@@ -966,18 +966,18 @@
   },
   "prospective_maturity": {
     "schema_version": 6,
-    "producer_git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
-    "current_git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
+    "producer_git_sha": "aa910188f73019ec848ac4b287739147638325c3",
+    "current_git_sha": "aa910188f73019ec848ac4b287739147638325c3",
     "producer_current": true,
-    "registry_updated_at_utc": "2026-12-08T08:28:48.627616+00:00",
+    "registry_updated_at_utc": "2026-12-09T07:56:36.927585+00:00",
     "status": "ATTENTION",
     "experiments": [
       {
         "experiment_id": "SL9-007-UPSHIFT-CONFIRMATION",
         "status": "ACTIVE_RESEARCH_ONLY",
         "inception_date": "2026-09-26",
-        "accepted_completed_xnys_sessions": 50,
-        "persisted_prospective_sessions": 50,
+        "accepted_completed_xnys_sessions": 51,
+        "persisted_prospective_sessions": 51,
         "definition_current": true,
         "registered_definition_fingerprint": "b6c7a09db9bfb74ed323f36f8cfe1fbcc34d0962cea7fade1fdcfffbf7779fb7",
         "current_definition_fingerprint": "b6c7a09db9bfb74ed323f36f8cfe1fbcc34d0962cea7fade1fdcfffbf7779fb7",
@@ -1002,8 +1002,8 @@
     "status": "CLEAR",
     "severity": "NONE",
     "reasons": [],
-    "asof_date": "2026-12-07",
-    "generated_at_utc": "2026-12-08T08:28:53.086254+00:00",
+    "asof_date": "2026-12-08",
+    "generated_at_utc": "2026-12-09T07:56:41.726970+00:00",
     "auto_recovery": "Incident clears only when current evidence returns healthy; historical failures remain in CI history."
   },
   "publication_gate": {
@@ -1021,8 +1021,8 @@
       "provenance_generation_canonical": true,
       "manifest_generation_canonical": true
     },
-    "source_git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
-    "publication_generation": "c8e6ef825fc91284938d81b2634fde891735714c8aed33aa1fa1fd268560ca38",
+    "source_git_sha": "aa910188f73019ec848ac4b287739147638325c3",
+    "publication_generation": "749638b2c56f4d1df1805a4f50849d975babde65f8682e69a260fa27c5209685",
     "rule": "Evidence publication is allowed only from a complete internally consistent run. Remote branch freshness is enforced by workflow before push.",
     "authoritative": true
   },
@@ -1037,27 +1037,27 @@
     "schema_version": 2,
     "kind": "RESEARCH_PROVENANCE",
     "dataset_path": "docs/research.json",
-    "dataset_sha256": "b0415d87b9da783d296bb609a59632c9a1238e822b8c82983c91ed53cd977016",
-    "rows": 251,
+    "dataset_sha256": "7cb546e116256790d3d25ec503d320224059cd25d19aafc2392ca033d289612c",
+    "rows": 252,
     "first_date": "2025-12-08",
-    "last_date": "2026-12-07",
+    "last_date": "2026-12-08",
     "baseline": "StockLens 8.0 FROZEN",
     "mode": "RESEARCH_SANDBOX",
     "factor_coverage": {
       "vix": {
         "factor": "vix",
-        "sessions": 251,
-        "available_sessions": 26,
-        "coverage_ratio": 0.10358565737051793,
+        "sessions": 252,
+        "available_sessions": 27,
+        "coverage_ratio": 0.10714285714285714,
         "first_available": "2026-10-08",
-        "last_available": "2026-12-07",
+        "last_available": "2026-12-08",
         "status": "INSUFFICIENT"
       }
     },
-    "git_sha": "306a743e34f592d5c0bce080b0296a4f413cf482",
-    "github_run_id": "48017610220",
-    "github_run_number": "219",
-    "publication_generation": "c8e6ef825fc91284938d81b2634fde891735714c8aed33aa1fa1fd268560ca38",
+    "git_sha": "aa910188f73019ec848ac4b287739147638325c3",
+    "github_run_id": "48254149876",
+    "github_run_number": "220",
+    "publication_generation": "749638b2c56f4d1df1805a4f50849d975babde65f8682e69a260fa27c5209685",
     "promotion_allowed": false,
     "automatic_model_change": false
   },
@@ -1070,19 +1070,19 @@
     "status": "AVAILABLE",
     "vix_available": true,
     "vix_fresh_calendar_days": true,
-    "history_sessions": 27,
+    "history_sessions": 28,
     "affects_frozen_signal": false,
     "blocking": false,
     "interpretation": "Research context only; quality never gates StockLens 8.0 signal generation."
   },
   "context_analytics": {
     "status": "ACTIVE",
-    "sessions": 27,
+    "sessions": 28,
     "vix_min": 14.84000015258789,
     "vix_max": 28.290000915527344,
-    "vix_average": 21.032592490867334,
+    "vix_average": 21.06107132775443,
     "regime_counts": {
-      "NORMAL": 20,
+      "NORMAL": 21,
       "LOW": 1,
       "ELEVATED": 6
     },
@@ -1150,9 +1150,9 @@
       "info": [
         "NONMATERIAL_INPUT_REVISIONS:6"
       ],
-      "signal_rows": 29,
+      "signal_rows": 30,
       "paper_sessions": 2,
-      "asof_date": "2026-12-07"
+      "asof_date": "2026-12-08"
     },
     "nonmaterial_input_revisions": 6,
     "qc_reference": "LOCKED",
@@ -1184,46 +1184,39 @@
   "historical_context": {
     "kind": "HISTORICAL_REPLAY_NOT_PROSPECTIVE",
     "frozen_model": "StockLens 8.0",
-    "sessions": 251,
+    "sessions": 252,
     "first_date": "2025-12-08",
-    "last_date": "2026-12-07",
+    "last_date": "2026-12-08",
     "state_transitions": 7,
     "defense_sessions": 0,
     "level_counts": {
-      "1": 31,
+      "1": 32,
       "2": 18,
       "3": 202
     },
-    "dataset_sha256": "a5167e43f45586a6c8fb28991d19bc84ae14bf0b3e1b0ae234590a6ba15aa13b",
+    "dataset_sha256": "eca1b8f1a697f2be3c6ecbc67b36621839cac40aa98d5a2d7f52d5aaf5347dba",
     "source_audit": {
       "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
-      "raw_rows": 4763,
-      "completed_rows": 4763,
+      "raw_rows": 4764,
+      "completed_rows": 4764,
       "feature_window_sessions": 253,
-      "feature_window_sha256": "cb2e0e54da0ff6ec84b5cc35dbf86677e3f0389d1f6c0cd7149cd7cfe6711d34",
-      "raw_last_date": "2026-12-07",
-      "last_completed_date": "2026-12-07",
+      "feature_window_sha256": "d113648d2ab38171e82dff273b3d588c2958bd764f97231b42ae68daba6a493f",
+      "raw_last_date": "2026-12-08",
+      "last_completed_date": "2026-12-08",
       "dropped_incomplete_current_session": false,
-      "ny_time_at_validation": "2026-12-08T03:28:44.643626-05:00",
+      "ny_time_at_validation": "2026-12-09T02:56:32.807536-05:00",
       "safe_after_ny_time": "18:00"
     }
   },
   "why": {
-    "close_vs_sma200_pct": -0.05896285527944667,
-    "sma50_vs_sma200_pct": 0.017192887410919733,
-    "vol_to_level3_drop": -0.11124092628480714,
-    "mom12": 0.03892279967188128,
-    "trend_retention_floor": 677.6760906738281,
-    "trend_reentry_threshold": 691.3665167480468
+    "close_vs_sma200_pct": -0.05117480129719476,
+    "sma50_vs_sma200_pct": 0.014283697923846095,
+    "vol_to_level3_drop": -0.0916114417702501,
+    "mom12": 0.04365084500497063,
+    "trend_retention_floor": 677.9253771331787,
+    "trend_reentry_threshold": 691.6208392974854
   },
   "signal_history": [
-    {
-      "date": "2026-11-03",
-      "action": "NO_CHANGE",
-      "level": 3,
-      "defense": false,
-      "leverage": 3.0
-    },
     {
       "date": "2026-11-04",
       "action": "NO_CHANGE",
@@ -1356,18 +1349,16 @@
       "level": 1,
       "defense": false,
       "leverage": 1.25
+    },
+    {
+      "date": "2026-12-08",
+      "action": "NO_CHANGE",
+      "level": 1,
+      "defense": false,
+      "leverage": 1.25
     }
   ],
   "history_90": [
-    {
-      "date": "2026-07-31",
-      "level": 3,
-      "defense": false,
-      "leverage": 3.0,
-      "close": 687.2738647460938,
-      "vol20": 0.2383195920310088,
-      "mom12": 0.21704078341651356
-    },
     {
       "date": "2026-08-03",
       "level": 3,
@@ -1393,7 +1384,7 @@
       "leverage": 3.0,
       "close": 716.5533447265625,
       "vol20": 0.2655783634631336,
-      "mom12": 0.2777071206100077
+      "mom12": 0.2777073987249057
     },
     {
       "date": "2026-08-06",
@@ -1420,7 +1411,7 @@
       "leverage": 3.0,
       "close": 720.11962890625,
       "vol20": 0.25298905790264137,
-      "mom12": 0.27247166623616215
+      "mom12": 0.2724718034733151
     },
     {
       "date": "2026-08-11",
@@ -1438,7 +1429,7 @@
       "leverage": 3.0,
       "close": 722.9467163085938,
       "vol20": 0.2513684659507025,
-      "mom12": 0.2694169008535756
+      "mom12": 0.26941703689850827
     },
     {
       "date": "2026-08-13",
@@ -1465,7 +1456,7 @@
       "leverage": 3.0,
       "close": 729.1102294921875,
       "vol20": 0.23846985703123988,
-      "mom12": 0.26469683357369367
+      "mom12": 0.2646969674672812
     },
     {
       "date": "2026-08-18",
@@ -1474,7 +1465,7 @@
       "leverage": 3.0,
       "close": 716.7631225585938,
       "vol20": 0.24001833685289684,
-      "mom12": 0.24877134742967377
+      "mom12": 0.24877148022118245
     },
     {
       "date": "2026-08-19",
@@ -1492,7 +1483,7 @@
       "leverage": 3.0,
       "close": 710.18994140625,
       "vol20": 0.22977258849897142,
-      "mom12": 0.2548375254887565
+      "mom12": 0.25483766081455106
     },
     {
       "date": "2026-08-21",
@@ -1528,7 +1519,7 @@
       "leverage": 3.0,
       "close": 710.6295166015625,
       "vol20": 0.2078215737627054,
-      "mom12": 0.25332455798147957
+      "mom12": 0.2533244230653511
     },
     {
       "date": "2026-08-27",
@@ -1537,7 +1528,7 @@
       "leverage": 3.0,
       "close": 720.359375,
       "vol20": 0.18139207965348028,
-      "mom12": 0.2654039254174754
+      "mom12": 0.26540419676089355
     },
     {
       "date": "2026-08-28",
@@ -1546,7 +1537,7 @@
       "leverage": 3.0,
       "close": 715.6842651367188,
       "vol20": 0.18366816255538912,
-      "mom12": 0.25526263024299967
+      "mom12": 0.25526249586513217
     },
     {
       "date": "2026-08-31",
@@ -1564,7 +1555,7 @@
       "leverage": 3.0,
       "close": 706.9033813476562,
       "vol20": 0.13164514262700203,
-      "mom12": 0.246577990495922
+      "mom12": 0.2465781246670149
     },
     {
       "date": "2026-09-02",
@@ -1573,7 +1564,7 @@
       "leverage": 3.0,
       "close": 708.501708984375,
       "vol20": 0.1286746577958502,
-      "mom12": 0.25995520074190015
+      "mom12": 0.2599550639849779
     },
     {
       "date": "2026-09-03",
@@ -1582,7 +1573,7 @@
       "leverage": 3.0,
       "close": 716.9229125976562,
       "vol20": 0.13531246873404654,
-      "mom12": 0.26497859477659125
+      "mom12": 0.26497873100698155
     },
     {
       "date": "2026-09-04",
@@ -1591,7 +1582,7 @@
       "leverage": 3.0,
       "close": 718.2116088867188,
       "vol20": 0.12856087968438337,
-      "mom12": 0.25588486292738066
+      "mom12": 0.2558849969651953
     },
     {
       "date": "2026-09-08",
@@ -1600,7 +1591,7 @@
       "leverage": 3.0,
       "close": 717.6122436523438,
       "vol20": 0.1281796638661059,
-      "mom12": 0.25302885992136326
+      "mom12": 0.25302899346168406
     },
     {
       "date": "2026-09-09",
@@ -1609,7 +1600,7 @@
       "leverage": 3.0,
       "close": 715.5643920898438,
       "vol20": 0.12802464379579007,
-      "mom12": 0.24338784433681804
+      "mom12": 0.2433879762063973
     },
     {
       "date": "2026-09-10",
@@ -1618,7 +1609,7 @@
       "leverage": 3.0,
       "close": 707.9523315429688,
       "vol20": 0.1300505669680611,
-      "mom12": 0.2266854392449118
+      "mom12": 0.2266855689755367
     },
     {
       "date": "2026-09-11",
@@ -1627,7 +1618,7 @@
       "leverage": 3.0,
       "close": 714.1358642578125,
       "vol20": 0.12676478718291762,
-      "mom12": 0.23699502998816957
+      "mom12": 0.23699489921005257
     },
     {
       "date": "2026-09-14",
@@ -1681,7 +1672,7 @@
       "leverage": 3.0,
       "close": 741.469970703125,
       "vol20": 0.16581253707871568,
-      "mom12": 0.25280067205197887
+      "mom12": 0.2528008012484031
     },
     {
       "date": "2026-09-22",
@@ -1699,7 +1690,7 @@
       "leverage": 3.0,
       "close": 741.2100219726562,
       "vol20": 0.16509442326224227,
-      "mom12": 0.236619942048643
+      "mom12": 0.2366200679734558
     },
     {
       "date": "2026-09-24",
@@ -1708,7 +1699,7 @@
       "leverage": 3.0,
       "close": 741.0999755859375,
       "vol20": 0.16524773989048888,
-      "mom12": 0.24470411555011107
+      "mom12": 0.24470424314566963
     },
     {
       "date": "2026-09-25",
@@ -1717,7 +1708,7 @@
       "leverage": 3.0,
       "close": 744.5,
       "vol20": 0.1598887933237618,
-      "mom12": 0.25481985690930853
+      "mom12": 0.25481972782362483
     },
     {
       "date": "2026-09-28",
@@ -1726,7 +1717,7 @@
       "leverage": 3.0,
       "close": 736.530029296875,
       "vol20": 0.16341279139579432,
-      "mom12": 0.24676195761117548
+      "mom12": 0.24676182879908093
     },
     {
       "date": "2026-09-29",
@@ -1735,7 +1726,7 @@
       "leverage": 3.0,
       "close": 737.9299926757812,
       "vol20": 0.16337282559970334,
-      "mom12": 0.24401759534110967
+      "mom12": 0.24401772334347327
     },
     {
       "date": "2026-09-30",
@@ -1753,7 +1744,7 @@
       "leverage": 3.0,
       "close": 742.030029296875,
       "vol20": 0.15443399927403453,
-      "mom12": 0.24176175156614188
+      "mom12": 0.241761624732316
     },
     {
       "date": "2026-10-02",
@@ -1762,7 +1753,7 @@
       "leverage": 3.0,
       "close": 749.5800170898438,
       "vol20": 0.15314805034791698,
-      "mom12": 0.24840763748488293
+      "mom12": 0.2484077643887741
     },
     {
       "date": "2026-10-05",
@@ -1789,7 +1780,7 @@
       "leverage": 3.0,
       "close": 757.72998046875,
       "vol20": 0.15432005621727532,
-      "mom12": 0.25271948237354036
+      "mom12": 0.2527196087811727
     },
     {
       "date": "2026-10-08",
@@ -1834,7 +1825,7 @@
       "leverage": 3.0,
       "close": 728.9500122070312,
       "vol20": 0.17290950871594907,
-      "mom12": 0.21654949483590347
+      "mom12": 0.21654961875605117
     },
     {
       "date": "2026-10-15",
@@ -1843,7 +1834,7 @@
       "leverage": 3.0,
       "close": 728.0,
       "vol20": 0.16310810689729105,
-      "mom12": 0.22311135612540522
+      "mom12": 0.22311123070140915
     },
     {
       "date": "2026-10-16",
@@ -1852,7 +1843,7 @@
       "leverage": 3.0,
       "close": 709.7999877929688,
       "vol20": 0.18556893361804927,
-      "mom12": 0.18417700128983583
+      "mom12": 0.1841767601287534
     },
     {
       "date": "2026-10-19",
@@ -1861,7 +1852,7 @@
       "leverage": 3.0,
       "close": 718.3599853515625,
       "vol20": 0.1576452609926224,
-      "mom12": 0.20291214546132452
+      "mom12": 0.20291189957427558
     },
     {
       "date": "2026-10-20",
@@ -1870,7 +1861,7 @@
       "leverage": 3.0,
       "close": 717.6300048828125,
       "vol20": 0.15354151820356501,
-      "mom12": 0.19385003728988592
+      "mom12": 0.19384991606857316
     },
     {
       "date": "2026-10-21",
@@ -1879,7 +1870,7 @@
       "leverage": 3.0,
       "close": 725.2000122070312,
       "vol20": 0.1577477285005424,
-      "mom12": 0.19143043223868572
+      "mom12": 0.1914305517089101
     },
     {
       "date": "2026-10-22",
@@ -1915,7 +1906,7 @@
       "leverage": 3.0,
       "close": 721.25,
       "vol20": 0.19397801998509043,
-      "mom12": 0.17426478274885215
+      "mom12": 0.1742648994368936
     },
     {
       "date": "2026-10-28",
@@ -1924,7 +1915,7 @@
       "leverage": 3.0,
       "close": 725.6099853515625,
       "vol20": 0.19524908901861968,
-      "mom12": 0.1606923777022451
+      "mom12": 0.16069226438107953
     },
     {
       "date": "2026-10-29",
@@ -1969,7 +1960,7 @@
       "leverage": 3.0,
       "close": 691.9500122070312,
       "vol20": 0.2304657769947411,
-      "mom12": 0.09986253790782285
+      "mom12": 0.09986264461219174
     },
     {
       "date": "2026-11-05",
@@ -1996,7 +1987,7 @@
       "leverage": 1.25,
       "close": 679.3499755859375,
       "vol20": 0.3533541300102361,
-      "mom12": 0.11586634791464112
+      "mom12": 0.11586623604536861
     },
     {
       "date": "2026-11-10",
@@ -2005,7 +1996,7 @@
       "leverage": 1.25,
       "close": 674.760009765625,
       "vol20": 0.35342085559656417,
-      "mom12": 0.11183513016151037
+      "mom12": 0.11183524197946726
     },
     {
       "date": "2026-11-11",
@@ -2032,7 +2023,7 @@
       "leverage": 2.0,
       "close": 679.8900146484375,
       "vol20": 0.3539561784599649,
-      "mom12": 0.0998332574395342
+      "mom12": 0.09983336603086013
     },
     {
       "date": "2026-11-16",
@@ -2068,7 +2059,7 @@
       "leverage": 1.25,
       "close": 645.0399780273438,
       "vol20": 0.35232604410687085,
-      "mom12": 0.08680161994945834
+      "mom12": 0.08680173171142291
     },
     {
       "date": "2026-11-20",
@@ -2095,7 +2086,7 @@
       "leverage": 1.25,
       "close": 638.0999755859375,
       "vol20": 0.47883159293188,
-      "mom12": 0.08647797827091841
+      "mom12": 0.08647809118113337
     },
     {
       "date": "2026-11-25",
@@ -2104,7 +2095,7 @@
       "leverage": 1.25,
       "close": 633.9299926757812,
       "vol20": 0.47682629928907083,
-      "mom12": 0.05246310687472233
+      "mom12": 0.05246300022678052
     },
     {
       "date": "2026-11-27",
@@ -2168,6 +2159,15 @@
       "close": 644.1599731445312,
       "vol20": 0.43124092628480715,
       "mom12": 0.03892279967188128
+    },
+    {
+      "date": "2026-12-08",
+      "level": 1,
+      "defense": false,
+      "leverage": 1.25,
+      "close": 649.72998046875,
+      "vol20": 0.4116114417702501,
+      "mom12": 0.04365084500497063
     }
   ]
 }
