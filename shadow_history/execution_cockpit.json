@@ -12,29 +12,29 @@
     "TQQQ": 149
   },
   "reference_prices": {
-    "QQQ": 649.72998046875,
+    "QQQ": 653.6900024414062,
     "TQQQ": 81.27999877929688
   },
   "orders": [
     {
-      "session": "2026-12-09",
+      "session": "2026-12-10",
       "symbol": "TQQQ",
       "side": "SELL",
       "quantity": 1048,
       "reason": "TARGET_REBALANCE",
       "target_leverage": 1.25,
-      "idempotency_key": "c4a24d9d5fa5f11908b51dfc76f93d95f8564f403555259cc8722a8c467486f6",
+      "idempotency_key": "1699f96988836a1002262225a669d89f2e4088a51cfaa485830903fccff1708d",
       "status": "PLANNED",
       "dry_run": true
     },
     {
-      "session": "2026-12-09",
+      "session": "2026-12-10",
       "symbol": "QQQ",
       "side": "BUY",
       "quantity": 130,
       "reason": "TARGET_REBALANCE",
       "target_leverage": 1.25,
-      "idempotency_key": "f01e473aa69207e22aeef53cecdeee02e09e56550d046eb45857fde9d56b6974",
+      "idempotency_key": "2e18751d74e4b47e6a99293b037216cd0d9ce8cd5e1ca3966256af81f9d5c60a",
       "status": "PLANNED",
       "dry_run": true
     }
@@ -45,9 +45,9 @@
     "live_submission_authorized": false,
     "orders": [
       {
-        "order_id": "6afebb256fdfddd69218",
-        "idempotency_key": "c4a24d9d5fa5f11908b51dfc76f93d95f8564f403555259cc8722a8c467486f6",
-        "session": "2026-12-09",
+        "order_id": "e5069dbf56fde147efcc",
+        "idempotency_key": "1699f96988836a1002262225a669d89f2e4088a51cfaa485830903fccff1708d",
+        "session": "2026-12-10",
         "symbol": "TQQQ",
         "side": "SELL",
         "quantity": 1048,
@@ -56,9 +56,9 @@
         "filled_quantity": 0
       },
       {
-        "order_id": "f7933c09e052ad65f90c",
-        "idempotency_key": "f01e473aa69207e22aeef53cecdeee02e09e56550d046eb45857fde9d56b6974",
-        "session": "2026-12-09",
+        "order_id": "45deaf7ca92cde2d01d3",
+        "idempotency_key": "2e18751d74e4b47e6a99293b037216cd0d9ce8cd5e1ca3966256af81f9d5c60a",
+        "session": "2026-12-10",
         "symbol": "QQQ",
         "side": "BUY",
         "quantity": 130,
@@ -96,21 +96,21 @@
   "execution_windows": {
     "sell": {
       "status": "UPCOMING",
-      "seconds_to_window": 23660,
-      "session": "2026-12-09",
+      "seconds_to_window": 10464,
+      "session": "2026-12-10",
       "side": "SELL",
-      "time_et": "2026-12-09T09:31:00-05:00",
-      "time_utc": "2026-12-09T14:31:00+00:00",
+      "time_et": "2026-12-10T09:31:00-05:00",
+      "time_utc": "2026-12-10T14:31:00+00:00",
       "market_timezone": "America/New_York",
       "calendar": "XNYS"
     },
     "buy": {
       "status": "UPCOMING",
-      "seconds_to_window": 23720,
-      "session": "2026-12-09",
+      "seconds_to_window": 10524,
+      "session": "2026-12-10",
       "side": "BUY",
-      "time_et": "2026-12-09T09:32:00-05:00",
-      "time_utc": "2026-12-09T14:32:00+00:00",
+      "time_et": "2026-12-10T09:32:00-05:00",
+      "time_utc": "2026-12-10T14:32:00+00:00",
       "market_timezone": "America/New_York",
       "calendar": "XNYS"
     }
@@ -120,21 +120,21 @@
     "windows": {
       "sell": {
         "status": "UPCOMING",
-        "seconds_to_window": 23660,
-        "session": "2026-12-09",
+        "seconds_to_window": 10464,
+        "session": "2026-12-10",
         "side": "SELL",
-        "time_et": "2026-12-09T09:31:00-05:00",
-        "time_utc": "2026-12-09T14:31:00+00:00",
+        "time_et": "2026-12-10T09:31:00-05:00",
+        "time_utc": "2026-12-10T14:31:00+00:00",
         "market_timezone": "America/New_York",
         "calendar": "XNYS"
       },
       "buy": {
         "status": "UPCOMING",
-        "seconds_to_window": 23720,
-        "session": "2026-12-09",
+        "seconds_to_window": 10524,
+        "session": "2026-12-10",
         "side": "BUY",
-        "time_et": "2026-12-09T09:32:00-05:00",
-        "time_utc": "2026-12-09T14:32:00+00:00",
+        "time_et": "2026-12-10T09:32:00-05:00",
+        "time_utc": "2026-12-10T14:32:00+00:00",
         "market_timezone": "America/New_York",
         "calendar": "XNYS"
       }
