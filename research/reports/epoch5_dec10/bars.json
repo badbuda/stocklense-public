@@ -1,0 +1,94 @@
+{
+  "days": {
+    "2026-12-08": {
+      "14:31": {
+        "QQQ": 645.6199951171875,
+        "TQQQ": 47.31999969482422
+      },
+      "14:32": {
+        "QQQ": 647.1699829101562,
+        "TQQQ": 47.630001068115234
+      },
+      "20:59": {
+        "QQQ": 649.6599731445312,
+        "TQQQ": 48.20000076293945
+      },
+      "daily": {
+        "QQQ": {
+          "open": 646.22998046875,
+          "close": 649.72998046875
+        },
+        "TQQQ": {
+          "open": 47.459999084472656,
+          "close": 48.189998626708984
+        }
+      }
+    },
+    "2026-12-09": {
+      "14:31": {
+        "QQQ": 648.989990234375,
+        "TQQQ": 48.04999923706055
+      },
+      "14:32": {
+        "QQQ": 650.0349731445312,
+        "TQQQ": 48.27000045776367
+      },
+      "20:59": {
+        "QQQ": 653.8099975585938,
+        "TQQQ": 49.11000061035156
+      },
+      "daily": {
+        "QQQ": {
+          "open": 646.6799926757812,
+          "close": 653.6900024414062
+        },
+        "TQQQ": {
+          "open": 47.52000045776367,
+          "close": 49.119998931884766
+        }
+      }
+    },
+    "2026-12-10": {
+      "14:31": {
+        "QQQ": 650.010009765625,
+        "TQQQ": 48.130001068115234
+      },
+      "14:32": {
+        "QQQ": 650.1099853515625,
+        "TQQQ": 48.27000045776367
+      },
+      "20:59": {
+        "QQQ": 632.4199829101562,
+        "TQQQ": 44.33000183105469
+      },
+      "daily": {
+        "QQQ": {
+          "open": 646.7100219726562,
+          "close": 632.5999755859375
+        },
+        "TQQQ": {
+          "open": 47.5,
+          "close": 44.380001068115234
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1796706000&period2=1796965200&interval=1m&includePrePost=false",
+      "sha256": "1d42e091215b5f90fb8321a4740df213f362bfcdc11d61776da5d20cbebb71e6"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1796706000&period2=1796965200&interval=1d&includePrePost=false",
+      "sha256": "625b7e683effb4bf420165aea0a4de1b2609dd0e6b0c78f33ce05bbdf5fa3692"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?period1=1796706000&period2=1796965200&interval=1m&includePrePost=false",
+      "sha256": "cad079c80828eee11f86697790c221ec4ae2520707b806a5c6b7474c9d9cea57"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?period1=1796706000&period2=1796965200&interval=1d&includePrePost=false",
+      "sha256": "b8a6645752f5f22f684174a9ed7f02f2f31e6b27a94ebf8303c496ea70790dd4"
+    }
+  ]
+}
