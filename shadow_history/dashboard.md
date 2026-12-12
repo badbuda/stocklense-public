@@ -2,7 +2,7 @@
 
 ## Frozen signal
 
-- As of: **2026-12-10**
+- As of: **2026-12-11**
 - Action: **NO_CHANGE**
 - Level: **1**
 - Defense: **OFF**
@@ -12,19 +12,19 @@
 
 ## Features
 
-- QQQ adjusted close: **632.6000**
-- SMA50: **690.7260**
-- SMA200: **685.1026**
-- VOL20: **41.55%**
-- MOM12: **1.68%**
+- QQQ adjusted close: **640.5700**
+- SMA50: **688.6968**
+- SMA200: **685.2696**
+- VOL20: **41.97%**
+- MOM12: **2.54%**
 
 ## Historical replay context — NOT prospective evidence
 
 - Sessions: **252**
-- Window: **2025-12-10 → 2026-12-10**
+- Window: **2025-12-11 → 2026-12-11**
 - State transitions: **7**
 - Defense sessions: **0**
-- Level counts: **{'1': 34, '2': 18, '3': 200}**
+- Level counts: **{'1': 35, '2': 18, '3': 199}**
 
 ## Prospective paper portfolio
 
@@ -37,7 +37,7 @@
 - Cash: **$1,404.62**
 - Cumulative fees: **$19.72**
 - Cumulative modeled slippage: **$98.48**
-- Prospective signal rows: **32**
+- Prospective signal rows: **33**
 - Exposure-changing signal rows: **3**
 - Paper sessions: **2**
 

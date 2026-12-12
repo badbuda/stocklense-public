@@ -2,6 +2,20 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "cffad1a",
+      "date": "2026-12-12T12:31:12+02:00",
+      "title": "SL-43 Identify a late Shadow publication when Paper is current and refresh Dec 11 evidence (#249)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "ece1f72",
+      "date": "2026-12-11T12:14:29Z",
+      "title": "shadow: record prospective evidence 2026-12-10",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "bc8e5e0",
       "date": "2026-12-11T12:33:55+02:00",
       "title": "SL-13 SL-27 SL-51 Reconcile December 10 receipts and measure three-session impact of price exception (#248)",
@@ -68,26 +82,26 @@
       "short_sha": "d9b07ed",
       "date": "2026-12-06T12:34:41+02:00",
       "title": "SL-13 SL-51 Reconcile eight sessions and separate rebalance policy, execution path and closing marks (#238)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "7f3718a",
-      "date": "2026-12-05T12:33:31+02:00",
-      "title": "SL-43 SL-11 Recheck publication after ST signal and verify Shadow decision parity (#236)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "c82a97a",
-      "date": "2026-12-05T04:34:28Z",
-      "title": "shadow: record prospective evidence 2026-12-04",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "cffad1a",
+      "date": "2026-12-12T12:31:12+02:00",
+      "title": "SL-43 Identify a late Shadow publication when Paper is current and refresh Dec 11 evidence (#249)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "ece1f72",
+      "date": "2026-12-11T12:14:29Z",
+      "title": "shadow: record prospective evidence 2026-12-10",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "bc8e5e0",
       "date": "2026-12-11T12:33:55+02:00",
       "title": "SL-13 SL-27 SL-51 Reconcile December 10 receipts and measure three-session impact of price exception (#248)",
@@ -156,41 +170,27 @@
       "title": "SL-13 SL-51 Reconcile eight sessions and separate rebalance policy, execution path and closing marks (#238)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "7f3718a",
-      "date": "2026-12-05T12:33:31+02:00",
-      "title": "SL-43 SL-11 Recheck publication after ST signal and verify Shadow decision parity (#236)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "c82a97a",
-      "date": "2026-12-05T04:34:28Z",
-      "title": "shadow: record prospective evidence 2026-12-04",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
+      "short_sha": "cffad1a",
+      "date": "2026-12-12T12:31:12+02:00",
+      "title": "SL-43 Identify a late Shadow publication when Paper is current and refresh Dec 11 evidence (#249)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "ece1f72",
+      "date": "2026-12-11T12:14:29Z",
+      "title": "shadow: record prospective evidence 2026-12-10",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "bc8e5e0",
       "date": "2026-12-11T12:33:55+02:00",
       "title": "SL-13 SL-27 SL-51 Reconcile December 10 receipts and measure three-session impact of price exception (#248)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "9cbfd7f",
-      "date": "2026-12-10T11:36:43Z",
-      "title": "shadow: record prospective evidence 2026-12-09",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "ccee5b1",
-      "date": "2026-12-09T07:56:45Z",
-      "title": "shadow: record prospective evidence 2026-12-08",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }

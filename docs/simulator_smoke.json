@@ -1,20 +1,20 @@
 {
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "bc8e5e0e0f565c2a3faaa1b27641b5692c80f18b",
+    "git_sha": "cffad1ad4b9cd26d5afcd06ac8154275afb44649",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "bc243ce90c83e17ef8b643c7076cb04642ae6ddec46a8b39caede65b041b8a12",
+    "replay_rows_sha256": "c087846ad1f4b34c523af9a5c597c6d099ea75ead2571f84f6d7817405f8f535",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "cc01d38772a288aad3026511ce558b2dbdf12c8370fcc32c103c973bf8954b5f"
+    "generation_id": "fe7183f714d141b5329e1b98ec0e1a9eeca69822dcd1ef046e94112b1d3deb5d"
   },
   "backtest_request": {
     "strategy_id": "STOCKLENS_8_FROZEN_REPLAY",
     "initial_capital": 100000.0,
     "monthly_contribution": 3500.0,
     "transaction_cost_bps": 5.0,
-    "start": "2025-12-09",
-    "end": "2026-12-09"
+    "start": "2025-12-10",
+    "end": "2026-12-10"
   },
   "strategy_contract": {
     "strategy_id": "STOCKLENS_8_FROZEN_REPLAY",
@@ -23,9 +23,9 @@
   "generic_engine": {
     "status": "PASS",
     "result_kind": "GENERIC_BACKTEST_RESULT",
-    "request_sha256": "bf88f96cc18c13867bba7a9cf6617fd0e7a6cd3109af7604a6dcb0a001437cf4",
-    "rows_sha256": "bc243ce90c83e17ef8b643c7076cb04642ae6ddec46a8b39caede65b041b8a12",
-    "ledger_sha256": "d6d1a80562d745759f58a369d36f4a200e60f671d4b0c1ebeab809fa2233cf9b",
+    "request_sha256": "d2dd06e368eed2a9e61147c4ad7d2024e8985a229af60656ba4f632ed67787a7",
+    "rows_sha256": "c087846ad1f4b34c523af9a5c597c6d099ea75ead2571f84f6d7817405f8f535",
+    "ledger_sha256": "274cf53e2f314a00adf1b3fe76af7de9f064087e1e45f071d8e11a54608fbeb4",
     "frozen_accounting_parity": {
       "end_equity": true,
       "paid_capital": true,
@@ -34,65 +34,65 @@
     },
     "analytics": {
       "cagr_without_contribution_distortion": null,
-      "time_weighted_return": -0.09531472742980618,
-      "time_weighted_growth_index": 0.9046852725701938,
-      "time_weighted_max_drawdown": -0.46349631049296214,
-      "legacy_cashflow_distorted_nav_drawdown": -0.4510374116564039,
-      "annualized_volatility_proxy": 0.6026695515189776,
-      "sharpe_proxy_zero_risk_free": 0.13948384583878495,
+      "time_weighted_return": -0.1423377847694025,
+      "time_weighted_growth_index": 0.8576622152305975,
+      "time_weighted_max_drawdown": -0.4634963104929618,
+      "legacy_cashflow_distorted_nav_drawdown": -0.4509215536492137,
+      "annualized_volatility_proxy": 0.6039219751891686,
+      "sharpe_proxy_zero_risk_free": 0.051723488615804294,
       "total_turnover_proxy": 8.75,
-      "cost_to_paid_capital": 0.003732337710961429,
-      "ending_to_paid_capital_multiple": 0.8832464193322158,
+      "cost_to_paid_capital": 0.0036957505847010014,
+      "ending_to_paid_capital_multiple": 0.840204894194501,
       "semantics": "Generic close-to-close replay, not broker execution. CAGR omitted with contributions; volatility, Sharpe and drawdown are contribution-neutral TWR."
     }
   },
   "status": "PASS",
   "sessions": 252,
-  "start": "2025-12-09",
-  "end": "2026-12-09",
+  "start": "2025-12-10",
+  "end": "2026-12-10",
   "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-  "replay_rows_sha256": "bc243ce90c83e17ef8b643c7076cb04642ae6ddec46a8b39caede65b041b8a12",
+  "replay_rows_sha256": "c087846ad1f4b34c523af9a5c597c6d099ea75ead2571f84f6d7817405f8f535",
   "contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
   "replay_evidence": "FROZEN_MODEL_HISTORICAL_REPLAY",
   "provenance": {
     "status": "PASS",
     "dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "bc243ce90c83e17ef8b643c7076cb04642ae6ddec46a8b39caede65b041b8a12",
+    "replay_rows_sha256": "c087846ad1f4b34c523af9a5c597c6d099ea75ead2571f84f6d7817405f8f535",
     "contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "cc01d38772a288aad3026511ce558b2dbdf12c8370fcc32c103c973bf8954b5f",
+    "generation_id": "fe7183f714d141b5329e1b98ec0e1a9eeca69822dcd1ef046e94112b1d3deb5d",
     "evidence_class": "REPLAY_APPROXIMATION",
     "full_lean_execution_parity": false
   },
-  "end_equity": 125420.99154517465,
-  "qqq_end_equity": 146310.9071492708,
+  "end_equity": 119309.09497561914,
+  "qqq_end_equity": 141175.7083861301,
   "paid": 142000.0,
-  "replay_profit_loss": -16579.00845482535,
-  "ending_to_paid_multiple": 0.8832464193322158,
-  "max_drawdown": -0.46349631049296214,
-  "legacy_cashflow_distorted_nav_drawdown": -0.4510374116564039,
-  "time_weighted_return": -0.09531472742980618,
+  "replay_profit_loss": -22690.90502438086,
+  "ending_to_paid_multiple": 0.840204894194501,
+  "max_drawdown": -0.4634963104929618,
+  "legacy_cashflow_distorted_nav_drawdown": -0.4509215536492137,
+  "time_weighted_return": -0.1423377847694025,
   "exposure_changes": 7,
-  "total_estimated_transaction_cost": 529.9919549565229,
+  "total_estimated_transaction_cost": 524.7965830275422,
   "cost_sensitivity": [
     {
       "cost_bps": 0.0,
-      "end_equity": 125910.47636047992,
+      "end_equity": 119774.21726817195,
       "total_estimated_transaction_cost": 0.0
     },
     {
       "cost_bps": 5.0,
-      "end_equity": 125420.99154517471,
-      "total_estimated_transaction_cost": 529.991954956523
+      "end_equity": 119309.09497561915,
+      "total_estimated_transaction_cost": 524.7965830275424
     },
     {
       "cost_bps": 10.0,
-      "end_equity": 124933.21392478242,
-      "total_estimated_transaction_cost": 1058.0490682946909
+      "end_equity": 118845.59407845368,
+      "total_estimated_transaction_cost": 1047.6783750806846
     },
     {
       "cost_bps": 20.0,
-      "end_equity": 123962.76036205402,
-      "total_estimated_transaction_cost": 2108.380793088222
+      "end_equity": 117923.43756909962,
+      "total_estimated_transaction_cost": 2087.719375292147
     }
   ],
   "cost_ledger": [
@@ -100,57 +100,57 @@
       "date": "2026-03-20",
       "event": "SELL_EXPOSURE",
       "turnover": 1.75,
-      "estimated_cost": 77.15506149108954,
-      "cumulative_cost": 77.15506149108954,
-      "nav_after_cost": 88100.05807118266
+      "estimated_cost": 76.31225344226452,
+      "cumulative_cost": 76.31225344226452,
+      "nav_after_cost": 87137.69168057434
     },
     {
       "date": "2026-04-08",
       "event": "BUY_EXPOSURE",
       "turnover": 1.75,
-      "estimated_cost": 84.42579023235018,
-      "cumulative_cost": 161.5808517234397,
-      "nav_after_cost": 96402.19161816785
+      "estimated_cost": 83.53912554229039,
+      "cumulative_cost": 159.8513789845549,
+      "nav_after_cost": 95389.74720850388
     },
     {
       "date": "2026-06-23",
       "event": "SELL_EXPOSURE",
       "turnover": 1.0,
-      "estimated_cost": 79.80511828459139,
-      "cumulative_cost": 241.3859700080311,
-      "nav_after_cost": 159530.43145089818
+      "estimated_cost": 79.00508743228146,
+      "cumulative_cost": 238.85646641683638,
+      "nav_after_cost": 157931.16977713065
     },
     {
       "date": "2026-07-15",
       "event": "BUY_EXPOSURE",
       "turnover": 1.0,
-      "estimated_cost": 82.0963029156045,
-      "cumulative_cost": 323.4822729236356,
-      "nav_after_cost": 164110.5095282934
+      "estimated_cost": 81.28993739550404,
+      "cumulative_cost": 320.1464038123404,
+      "nav_after_cost": 162498.58485361258
     },
     {
       "date": "2026-11-05",
       "event": "SELL_EXPOSURE",
       "turnover": 1.75,
-      "estimated_cost": 109.25646875739932,
-      "cumulative_cost": 432.7387416810349,
-      "nav_after_cost": 124755.27925398466
+      "estimated_cost": 108.27267608722127,
+      "cumulative_cost": 428.41907989956167,
+      "nav_after_cost": 123631.92856645139
     },
     {
       "date": "2026-11-11",
       "event": "BUY_EXPOSURE",
       "turnover": 0.75,
-      "estimated_cost": 50.71611957218309,
-      "cumulative_cost": 483.45486125321804,
-      "nav_after_cost": 135192.2694062494
+      "estimated_cost": 50.25944961696265,
+      "cumulative_cost": 478.6785295165243,
+      "nav_after_cost": 133974.93952895008
     },
     {
       "date": "2026-11-16",
       "event": "SELL_EXPOSURE",
       "turnover": 0.75,
-      "estimated_cost": 46.5370937033049,
-      "cumulative_cost": 529.9919549565229,
-      "nav_after_cost": 124052.3794484431
+      "estimated_cost": 46.118053511017905,
+      "cumulative_cost": 524.7965830275422,
+      "nav_after_cost": 122935.35797587005
     }
   ],
   "accounting_invariants": {

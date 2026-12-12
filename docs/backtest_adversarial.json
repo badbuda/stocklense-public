@@ -2,88 +2,88 @@
   "schema_version": 1,
   "status": "PASS",
   "baseline": {
-    "end_equity": 90468.5272570193,
-    "cagr": -0.09537493230326843,
-    "max_drawdown": -0.46349631049296225
+    "end_equity": 85766.22152305953,
+    "cagr": -0.14242527277756523,
+    "max_drawdown": -0.463496310492962
   },
   "stresses": [
     {
       "id": "COST_10BPS",
       "cost_bps": 10,
-      "end_equity": 90073.17561762786,
-      "cagr": -0.09933080632450941,
-      "max_drawdown": -0.4643682630996402,
-      "delta_end_equity_vs_base": -395.35163939144695
+      "end_equity": 85391.41917674494,
+      "cagr": -0.14617539833326088,
+      "max_drawdown": -0.46436826309963986,
+      "delta_end_equity_vs_base": -374.8023463145946
     },
     {
       "id": "COST_25BPS",
       "cost_bps": 25,
-      "end_equity": 88895.8081990725,
-      "cagr": -0.11111143305560689,
-      "max_drawdown": -0.4669789886046699,
-      "delta_end_equity_vs_base": -1572.7190579468006
+      "end_equity": 84275.24808503513,
+      "cagr": -0.15734330437101018,
+      "max_drawdown": -0.4669789886046697,
+      "delta_end_equity_vs_base": -1490.9734380244045
     },
     {
       "id": "COST_50BPS",
       "cost_bps": 50,
-      "end_equity": 86962.22817353299,
-      "cagr": -0.1304584258494501,
-      "max_drawdown": -0.47385785749234266,
-      "delta_end_equity_vs_base": -3506.299083486316
+      "end_equity": 82442.17024204285,
+      "cagr": -0.1756840431590676,
+      "max_drawdown": -0.4738578367094295,
+      "delta_end_equity_vs_base": -3324.051281016684
     },
     {
       "id": "COST_100BPS",
       "cost_bps": 100,
-      "end_equity": 83200.76601471461,
-      "cagr": -0.16809399598697883,
-      "max_drawdown": -0.48760953733471124,
-      "delta_end_equity_vs_base": -7267.761242304696
+      "end_equity": 78876.21856199251,
+      "cagr": -0.21136215439771677,
+      "max_drawdown": -0.48760951709499756,
+      "delta_end_equity_vs_base": -6890.002961067017
     },
     {
       "id": "COST_150BPS",
       "cost_bps": 150,
-      "end_equity": 79576.73085280402,
-      "cagr": -0.2043534618018915,
-      "max_drawdown": -0.5010810691365537,
-      "delta_end_equity_vs_base": -10891.796404215289
+      "end_equity": 75440.55080075299,
+      "cagr": -0.24573573370237223,
+      "max_drawdown": -0.501081049428973,
+      "delta_end_equity_vs_base": -10325.670722306546
     },
     {
       "id": "COST_200BPS",
       "cost_bps": 200,
-      "end_equity": 76086.00473952998,
-      "cagr": -0.23927809696128,
-      "max_drawdown": -0.5142766473122717,
-      "delta_end_equity_vs_base": -14382.522517489328
+      "end_equity": 72131.26304970079,
+      "cagr": -0.2788439080606312,
+      "max_drawdown": -0.5142766281259229,
+      "delta_end_equity_vs_base": -13634.95847335874
     },
     {
       "id": "1_EXTRA_SESSION_EXECUTION_DELAY",
       "extra_delay_sessions": 1,
       "effective_signal_age_sessions": 2,
       "cost_bps": 5,
-      "end_equity": 94299.49283469423,
-      "cagr": -0.05704184356801323,
-      "max_drawdown": -0.45228616971990954,
-      "delta_end_equity_vs_base": 3830.9655776749278
+      "end_equity": 89398.06454834138,
+      "cagr": -0.10608591625686759,
+      "max_drawdown": -0.4522861697199093,
+      "delta_end_equity_vs_base": 3631.8430252818507
     },
     {
       "id": "2_EXTRA_SESSION_EXECUTION_DELAY",
       "extra_delay_sessions": 2,
       "effective_signal_age_sessions": 3,
       "cost_bps": 5,
-      "end_equity": 102020.67083619999,
-      "cagr": 0.020220268190086044,
-      "max_drawdown": -0.4126925711319933,
-      "delta_end_equity_vs_base": 11552.143579180687
+      "end_equity": 96717.91697714633,
+      "cagr": -0.032842273791225174,
+      "max_drawdown": -0.41269257113199365,
+      "delta_end_equity_vs_base": 10951.695454086803
     },
     {
       "id": "3_EXTRA_SESSION_EXECUTION_DELAY",
       "extra_delay_sessions": 3,
       "effective_signal_age_sessions": 4,
       "cost_bps": 5,
-      "end_equity": 99024.77748647545,
-      "cagr": -0.00975867263572261,
+      "end_equity": 93877.77357829192,
+      "cagr": -0.061261667129187014,
       "max_drawdown": -0.417455041070651,
-      "delta_end_equity_vs_base": 8556.250229456142
+      "delta_end_equity_vs_base": 8111.552055232387
     }
   ],
   "interpretation": "Adversarial sensitivity only. Frozen baseline already uses the prior completed-session exposure. Delay stresses add 1/2/3 EXTRA sessions beyond that baseline timing. No stress result retunes or promotes the frozen model.",

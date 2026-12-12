@@ -10,7 +10,7 @@
       "definition_fingerprint": "b6c7a09db9bfb74ed323f36f8cfe1fbcc34d0962cea7fade1fdcfffbf7779fb7"
     }
   ],
-  "updated_at_utc": "2026-12-11T12:14:21.142864+00:00",
+  "updated_at_utc": "2026-12-12T11:00:02.104660+00:00",
   "last_ingestion_audit": [
     {
       "experiment_id": "SL9-007-UPSHIFT-CONFIRMATION",
@@ -22,16 +22,16 @@
       "current_definition_fingerprint": "b6c7a09db9bfb74ed323f36f8cfe1fbcc34d0962cea7fade1fdcfffbf7779fb7",
       "definition_matches_registration": true,
       "returns_csv": "research/data/SL9-007-UPSHIFT-CONFIRMATION.csv",
-      "source_rows": 4345,
-      "after_inception_rows": 53,
-      "accepted_completed_xnys_rows": 53,
+      "source_rows": 4346,
+      "after_inception_rows": 54,
+      "accepted_completed_xnys_rows": 54,
       "rejected_pre_or_at_inception": 4292,
       "rejected_not_completed_xnys": 0,
       "gate": "STRICTLY_AFTER_INCEPTION_AND_COMPLETED_XNYS",
-      "persisted_prospective_rows": 53
+      "persisted_prospective_rows": 54
     }
   ],
-  "producer_git_sha": "bc8e5e0e0f565c2a3faaa1b27641b5692c80f18b",
+  "producer_git_sha": "cffad1ad4b9cd26d5afcd06ac8154275afb44649",
   "ingestion_gate": "STRICTLY_AFTER_INCEPTION_AND_COMPLETED_XNYS",
   "candidate_count": 1,
   "audit_count": 1

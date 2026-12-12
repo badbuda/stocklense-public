@@ -2,12 +2,12 @@
   "schema_version": 1,
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "bc8e5e0e0f565c2a3faaa1b27641b5692c80f18b",
+    "git_sha": "cffad1ad4b9cd26d5afcd06ac8154275afb44649",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "bc243ce90c83e17ef8b643c7076cb04642ae6ddec46a8b39caede65b041b8a12",
+    "replay_rows_sha256": "c087846ad1f4b34c523af9a5c597c6d099ea75ead2571f84f6d7817405f8f535",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "cc01d38772a288aad3026511ce558b2dbdf12c8370fcc32c103c973bf8954b5f"
+    "generation_id": "fe7183f714d141b5329e1b98ec0e1a9eeca69822dcd1ef046e94112b1d3deb5d"
   },
   "status": "PASS",
   "episode_count": 11,
@@ -16,12 +16,12 @@
     "trough_date": "2026-11-20",
     "max_drawdown": -0.4626235018392253,
     "recovery_date": null,
-    "underwater_sessions": 45
+    "underwater_sessions": 46
   },
   "longest_episode": {
     "peak_date": "2026-06-02",
     "trough_date": "2026-07-29",
-    "max_drawdown": -0.32608002269767355,
+    "max_drawdown": -0.32607999607745153,
     "recovery_date": "2026-10-06",
     "underwater_sessions": 87
   },
@@ -30,27 +30,27 @@
     "trough_date": "2026-11-20",
     "max_drawdown": -0.4626235018392253,
     "recovery_date": null,
-    "underwater_sessions": 45
+    "underwater_sessions": 46
   },
   "episodes": [
     {
       "peak_date": "2025-12-10",
       "trough_date": "2025-12-17",
-      "max_drawdown": -0.1265270151866421,
+      "max_drawdown": -0.12652700723346222,
       "recovery_date": "2026-01-27",
       "underwater_sessions": 31
     },
     {
       "peak_date": "2026-01-28",
       "trough_date": "2026-03-30",
-      "max_drawdown": -0.2717981023303434,
+      "max_drawdown": -0.27179828832430275,
       "recovery_date": "2026-04-22",
       "underwater_sessions": 58
     },
     {
       "peak_date": "2026-04-22",
       "trough_date": "2026-04-23",
-      "max_drawdown": -0.01689800146194642,
+      "max_drawdown": -0.01689827998633109,
       "recovery_date": "2026-04-24",
       "underwater_sessions": 2
     },
@@ -64,42 +64,42 @@
     {
       "peak_date": "2026-05-01",
       "trough_date": "2026-05-04",
-      "max_drawdown": -0.005651777657912804,
+      "max_drawdown": -0.005651505979496485,
       "recovery_date": "2026-05-05",
       "underwater_sessions": 2
     },
     {
       "peak_date": "2026-05-06",
       "trough_date": "2026-05-07",
-      "max_drawdown": -0.0035788605122633044,
+      "max_drawdown": -0.0035788605122631933,
       "recovery_date": "2026-05-08",
       "underwater_sessions": 2
     },
     {
       "peak_date": "2026-05-11",
       "trough_date": "2026-05-12",
-      "max_drawdown": -0.025445645665165162,
+      "max_drawdown": -0.025445390591757766,
       "recovery_date": "2026-05-13",
       "underwater_sessions": 2
     },
     {
       "peak_date": "2026-05-14",
       "trough_date": "2026-05-19",
-      "max_drawdown": -0.07500838802678289,
+      "max_drawdown": -0.07500838254665465,
       "recovery_date": "2026-05-26",
       "underwater_sessions": 7
     },
     {
       "peak_date": "2026-05-26",
       "trough_date": "2026-05-27",
-      "max_drawdown": -0.0034097385012830106,
+      "max_drawdown": -0.0034097382156943468,
       "recovery_date": "2026-05-28",
       "underwater_sessions": 2
     },
     {
       "peak_date": "2026-06-02",
       "trough_date": "2026-07-29",
-      "max_drawdown": -0.32608002269767355,
+      "max_drawdown": -0.32607999607745153,
       "recovery_date": "2026-10-06",
       "underwater_sessions": 87
     },
@@ -108,7 +108,7 @@
       "trough_date": "2026-11-20",
       "max_drawdown": -0.4626235018392253,
       "recovery_date": null,
-      "underwater_sessions": 45
+      "underwater_sessions": 46
     }
   ],
   "semantics": "Gross frozen-replay underwater episodes measured in replay sessions. Recovery means prior NAV peak regained; no execution-parity claim.",
