@@ -15,13 +15,13 @@
   "broker_fills_verified": false,
   "schema_version": 1,
   "kind": "OBSERVED_ETF_XNYS_CALENDAR_AND_PRICE_COHORT",
-  "source_sha256": "35a3e81160a53f398c533a85b2788aa71c2ea2469fb5f8a260e725b428996538",
+  "source_sha256": "ec40643dcd50ab24ae41e9c5719d4924404a428f4ceaf1758d715aba2243446f",
   "period": {
     "start": "2010-02-11",
     "end": "2026-12-11",
     "sessions": 4235
   },
   "source": "DERIVED_YAHOO_ADJUSTED_DAILY_ETF_PRICE_SNAPSHOT",
-  "audited_at_utc": "2026-12-12T10:59:53.628284+00:00",
+  "audited_at_utc": "2026-12-12T12:34:26.918726+00:00",
   "warning": "Cohort completeness and format only. Independent provider, true point-in-time availability, corporate actions, 09:31/09:32 fills and broker order reconciliation remain unverified."
 }
