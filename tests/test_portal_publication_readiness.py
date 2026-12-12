@@ -39,6 +39,13 @@ def test_archived_oct09_paper_blocks_publication_but_not_browser_correctness():
     assert "failures.push(reason)" not in js
 
 
+def test_paper_ahead_of_signal_identifies_lagging_publication():
+    report = p.assess(*fixture(paper="2026-10-29", signal="2026-10-28",
+                               history="2026-10-28", risk="2026-10-28"), now=NOW)
+    assert report["ready"] is False
+    assert report["issues"] == ["PUBLISHED_SIGNAL_BEHIND_PAPER:signal=2026-10-28:paper=2026-10-29"]
+
+
 def test_missing_and_future_dates_block():
     d=p.assess(*fixture(signal=None,paper="2026-10-30"),now=NOW)
     assert d["ready"] is False

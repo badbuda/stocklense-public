@@ -55,9 +55,12 @@ def assess(data, history, risk, now=None):
         elif age > MAX_AGE_DAYS:
             issues.append("STALE_PUBLISHED_DATE:" + key + ":" + str(age) + "d")
     if dates["signal"] is not None and dates["paper"] is not None:
-        if dates["signal"] != dates["paper"]:
+        if dates["paper"] < dates["signal"]:
             issues.append("PUBLISHED_PAPER_ARCHIVE_STALE:paper=" + str(dates["paper"]) +
                           ":signal=" + str(dates["signal"]))
+        elif dates["signal"] < dates["paper"]:
+            issues.append("PUBLISHED_SIGNAL_BEHIND_PAPER:signal=" + str(dates["signal"]) +
+                          ":paper=" + str(dates["paper"]))
     for key in ("history", "risk"):
         if dates["signal"] is not None and dates[key] is not None:
             if dates["signal"] != dates[key]:
