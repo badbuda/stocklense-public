@@ -367,7 +367,7 @@
     "research/predeclarations/SL9-031-REAL-ETF-OVERLAY-COMBINATIONS.md": "bd3aa12781291c7cab58e0df9a18fbc0f78c89b9",
     "research/private_tax_dashboard_export.py": "c0ae5b541e2b4f2b6c1f07181a893ea37be4e949",
     "research/queue.json": "525bcc652ddce207760fd2ce36a89796b282a04f",
-    "research/rebalance_tax_study.py": "6a312f12924db8e6e781e13f947f5e396414c405",
+    "research/rebalance_tax_study.py": "5c79fca9aa8c99e8f39dd5e900d8492ef53a5f1f",
     "research/samples/official_release_2022_not_pit.json": "6f9b7be8d2780b4ac7e0443206b4780db3c33895",
     "research/SL-50-SL-51-tax-rebalance.md": "8bebd39c4780cc696bcf68eaff10ed01cc5f62e0",
     "research/SL-50-tax-lots-notes.md": "4b66d2ef8e8d861b38f4664c8be2276b2efde3ee",
@@ -505,7 +505,7 @@
     "tests/test_qc_p1_native_order_ledger_audit.py": "51d9b87ed38fb5ecccec5bce901edcd787356cc7",
     "tests/test_qc_private_lean_portfolio_acquisition.py": "6648f2dd40bb3b6f7e2b5d7c82861b70bbcab008",
     "tests/test_real_tqqq_causality_adversarial.py": "ec3201c3cbc7017af0e9aca3b254685c6088888f",
-    "tests/test_rebalance_tax_study.py": "9b933c62e6cc91f7c8335469a974fe29405e6147",
+    "tests/test_rebalance_tax_study.py": "45f51ff761207fe518a6ebfaa3e28b14cad9b8f9",
     "tests/test_research_actual_effr_cash_sensitivity.py": "7eaadca3cc9a10fc1b946e17b592c5ca9e45259f",
     "tests/test_research_cash_rate_broker_proxy.py": "be4363b1fdea89c629b1391df6cefe72fe894f52",
     "tests/test_research_diversified_sleeve_contract.py": "0ddcaa52348bb4d36b5761030d3a8163ef1e7308",
@@ -630,6 +630,7 @@
     ".github/workflows/epoch5-daily-audit.yml": "66d47582d99d73847052dad251df680e773960e1",
     "infra/aws/epoch5_daily_audit.py": "55e01a8264dc8a36132c8200579ee011e4bce721",
     "tests/test_epoch5_daily_accounting.py": "fa8bab219c848b5df18fdd2dd6588a7e7c719728",
-    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15"
+    "tests/test_shadow_input_archive.py": "c1bdff1fcaa70014c9b3f338556fc3b4ad56ea15",
+    "research/historical_notional_tax.py": "c391f1934bbe9b49cf77a033f5cd64dd7322c25c"
   }
 }

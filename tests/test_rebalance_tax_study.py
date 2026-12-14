@@ -98,3 +98,24 @@ def test_monthly_netting_does_not_claim_cross_year_refund():
     rows=monthly_broker_tax_projection(book.events)["settlements"]
     assert rows[0]["estimated_settlement_ils"]==87.5
     assert rows[1]["estimated_settlement_ils"]==0
+
+
+def test_notional_threshold_applies_to_both_drift_legs_only():
+    events = [session("2026-10-30", 2),
+              session("2026-11-02", 2, "NO_CHANGE", q=98.5, t=101.5),
+              session("2026-11-03", 1.25),
+              session("2026-11-04", 0, "ENTER_CASH_NEXT_SESSION")]
+    base = replay(events)
+    guarded = replay(events, min_drift_notional_usd=1e8)
+    assert base == replay(events, min_drift_notional_usd=0)
+    assert {x["side"] for x in base["ledger"][1]["trades"]} == {"BUY", "SELL"}
+    assert guarded["ledger"][0]["trades"] == base["ledger"][0]["trades"]
+    assert guarded["ledger"][1]["trades"] == []
+    assert guarded["ledger"][2]["trades"]
+    assert guarded["ledger"][3]["shares"] == {"QQQ": 0, "TQQQ": 0}
+
+
+@pytest.mark.parametrize("threshold", [-1, float("nan"), float("inf")])
+def test_invalid_drift_threshold(threshold):
+    with pytest.raises(ValueError, match="INVALID_MIN_DRIFT_NOTIONAL"):
+        replay([session("2026-10-30", 2)], min_drift_notional_usd=threshold)
