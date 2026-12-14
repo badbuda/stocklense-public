@@ -25,10 +25,12 @@ def target(level):
     return {"QQQ": q * FRACTION, "TQQQ": t * FRACTION}
 
 
-def replay(events, no_change_band=0.005, immediate_tax_withholding=False):
+def replay(events, no_change_band=0.005, immediate_tax_withholding=False, min_drift_notional_usd=0.0):
     """Taxes are a configurable counterfactual, not observed broker withholding."""
     if not events:
         raise ValueError("EMPTY_SCENARIOS")
+    if not math.isfinite(min_drift_notional_usd) or min_drift_notional_usd < 0:
+        raise ValueError("INVALID_MIN_DRIFT_NOTIONAL")
     cash = 100000.0
     shares = {s: 0 for s in SYMBOLS}
     taxes = TaxBook()
@@ -57,12 +59,13 @@ def replay(events, no_change_band=0.005, immediate_tax_withholding=False):
         if action not in ("NO_CHANGE", "REBALANCE_NEXT_SESSION", "ENTER_CASH_NEXT_SESSION", "EXIT_CASH_NEXT_SESSION"):
             raise ValueError("UNSUPPORTED_SIGNAL")
         skipped = action == "NO_CHANGE" and within_band(shares, w, p31, eq31, tolerance=no_change_band)
+        floor = min_drift_notional_usd if ledger and action == "NO_CHANGE" else 0.0
         daily = []
         if not skipped:
             desired = target_shares(w, eq31, p31)
             for s in SYMBOLS:
                 qty = shares[s] - desired[s]
-                if qty <= 0:
+                if qty <= 0 or qty*p31[s] < floor:
                     continue
                 price = p31[s] * (1-SLIP)
                 fee = qty * price * FEE
@@ -84,7 +87,7 @@ def replay(events, no_change_band=0.005, immediate_tax_withholding=False):
                 requested = max(0, desired32[s]-shares[s])
                 price = p32[s]*(1+SLIP)
                 qty = min(requested, math.floor((cash+1e-8)/(price*(1+FEE))))
-                if qty <= 0:
+                if qty <= 0 or qty*p32[s] < floor:
                     continue
                 fee = qty*price*FEE
                 cash -= qty*price+fee
@@ -131,7 +134,8 @@ def replay(events, no_change_band=0.005, immediate_tax_withholding=False):
     if not math.isfinite(hypothetical_net_liquidation_usd):
         raise ValueError("INVALID_HYPOTHETICAL_TERMINAL_TAX_VALUE")
     return {"model":"RESEARCH_NOT_LIVE","scenario":{"no_change_band":no_change_band,
-             "immediate_tax_withholding":immediate_tax_withholding},
+             "immediate_tax_withholding":immediate_tax_withholding,
+             "min_drift_notional_usd":min_drift_notional_usd},
             "nav_usd":round(ledger[-1]["equity_usd"],4),
             "max_drawdown":round(maxdd,6),
             "total_turnover_usd":round(turnover,2),
