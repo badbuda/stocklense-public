@@ -3,41 +3,41 @@
   "alerts": [],
   "diagnostics": {
     "close": {
-      "relative_change": 0.01259884926631417,
+      "relative_change": 0.013690961848001624,
       "absolute_limit": 0.15,
       "rolling_median_change": 0.010361697729919392,
-      "rolling_mad": 0.005780065021066807,
+      "rolling_mad": 0.005599828846915222,
       "effective_limit": 0.15
     },
     "sma50": {
-      "relative_change": 0.002937779148563036,
+      "relative_change": 0.003420373941443688,
       "absolute_limit": 0.05,
-      "rolling_median_change": 0.0011617805959030702,
-      "rolling_mad": 0.0006728002232903316,
+      "rolling_median_change": 0.0011863702029579707,
+      "rolling_mad": 0.0006823635832655702,
       "effective_limit": 0.05
     },
     "sma200": {
-      "relative_change": 0.00024374325564233552,
+      "relative_change": 0.00019387427053753947,
       "absolute_limit": 0.02,
-      "rolling_median_change": 0.0006243650119543193,
-      "rolling_mad": 0.00025106665876502515,
+      "rolling_median_change": 0.0006131370564014214,
+      "rolling_mad": 0.0002558264346602107,
       "effective_limit": 0.02
     },
     "vol20": {
-      "relative_change": 0.010073861416445463,
+      "relative_change": 0.0011950730961299146,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.01967264490624684,
-      "rolling_mad": 0.015144556563722492,
+      "rolling_median_change": 0.018780066354798917,
+      "rolling_mad": 0.014033978666503168,
       "effective_limit": 0.75
     },
     "mom12": {
-      "relative_change": 0.5115171099353585,
+      "relative_change": 0.4227658071452802,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.07022704836409446,
-      "rolling_mad": 0.05330856697050884,
+      "rolling_median_change": 0.07022730845441746,
+      "rolling_mad": 0.055620544452586296,
       "effective_limit": 0.75
     }
   },
-  "sessions_available": 252,
+  "sessions_available": 251,
   "policy": "absolute safety limits plus robust rolling baseline; never changes frozen model"
 }

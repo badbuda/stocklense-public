@@ -2,6 +2,34 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "93ee7ec",
+      "date": "2026-12-15T12:41:16+02:00",
+      "title": "SL-13 SL-27 SL-51 Reconcile Monday Paper ledger and attribute December 14 execution gap (#252)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "abdc79c",
+      "date": "2026-12-14T12:37:30+02:00",
+      "title": "SL-51 Measure minimum drift order sizes under historical FIFO tax scenarios (#251)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "af9cb9b",
+      "date": "2026-12-13T12:32:45+02:00",
+      "title": "SL-50 SL-51 Compare four Paper rebalance bands under historical FIFO and prior-date FX (#250)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "14c223a",
+      "date": "2026-12-12T12:34:41Z",
+      "title": "shadow: record prospective evidence 2026-12-11",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "9b614a0",
       "date": "2026-12-12T11:00:13Z",
       "title": "shadow: record prospective evidence 2026-12-11",
@@ -54,40 +82,40 @@
       "short_sha": "8d8dd93",
       "date": "2026-12-09T08:30:09+02:00",
       "title": "SL-27 SL-13: isolate December 7 quote counterfactuals and quantity boundaries (#245)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "4ff42b7",
-      "date": "2026-12-08T12:36:00+02:00",
-      "title": "SL-27 SL-13 SL-51 Reproduce Dec 7 TQQQ minute price and quantity mismatch (#244)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "5ae6cfe",
-      "date": "2026-12-08T08:28:58Z",
-      "title": "shadow: record prospective evidence 2026-12-07",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "306a743",
-      "date": "2026-12-07T19:22:05+02:00",
-      "title": "Remove unreviewed evidence matrix from default branch",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "a6d4f19",
-      "date": "2026-12-07T19:19:49+02:00",
-      "title": "Add transparent bottleneck-to-equity evidence matrix",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "93ee7ec",
+      "date": "2026-12-15T12:41:16+02:00",
+      "title": "SL-13 SL-27 SL-51 Reconcile Monday Paper ledger and attribute December 14 execution gap (#252)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "abdc79c",
+      "date": "2026-12-14T12:37:30+02:00",
+      "title": "SL-51 Measure minimum drift order sizes under historical FIFO tax scenarios (#251)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "af9cb9b",
+      "date": "2026-12-13T12:32:45+02:00",
+      "title": "SL-50 SL-51 Compare four Paper rebalance bands under historical FIFO and prior-date FX (#250)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "14c223a",
+      "date": "2026-12-12T12:34:41Z",
+      "title": "shadow: record prospective evidence 2026-12-11",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "9b614a0",
       "date": "2026-12-12T11:00:13Z",
       "title": "shadow: record prospective evidence 2026-12-11",
@@ -142,55 +170,27 @@
       "title": "SL-27 SL-13: isolate December 7 quote counterfactuals and quantity boundaries (#245)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "4ff42b7",
-      "date": "2026-12-08T12:36:00+02:00",
-      "title": "SL-27 SL-13 SL-51 Reproduce Dec 7 TQQQ minute price and quantity mismatch (#244)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "5ae6cfe",
-      "date": "2026-12-08T08:28:58Z",
-      "title": "shadow: record prospective evidence 2026-12-07",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "306a743",
-      "date": "2026-12-07T19:22:05+02:00",
-      "title": "Remove unreviewed evidence matrix from default branch",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "a6d4f19",
-      "date": "2026-12-07T19:19:49+02:00",
-      "title": "Add transparent bottleneck-to-equity evidence matrix",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
-      "short_sha": "9b614a0",
-      "date": "2026-12-12T11:00:13Z",
-      "title": "shadow: record prospective evidence 2026-12-11",
+      "short_sha": "93ee7ec",
+      "date": "2026-12-15T12:41:16+02:00",
+      "title": "SL-13 SL-27 SL-51 Reconcile Monday Paper ledger and attribute December 14 execution gap (#252)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "cffad1a",
-      "date": "2026-12-12T12:31:12+02:00",
-      "title": "SL-43 Identify a late Shadow publication when Paper is current and refresh Dec 11 evidence (#249)",
+      "short_sha": "abdc79c",
+      "date": "2026-12-14T12:37:30+02:00",
+      "title": "SL-51 Measure minimum drift order sizes under historical FIFO tax scenarios (#251)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "ece1f72",
-      "date": "2026-12-11T12:14:29Z",
-      "title": "shadow: record prospective evidence 2026-12-10",
+      "short_sha": "af9cb9b",
+      "date": "2026-12-13T12:32:45+02:00",
+      "title": "SL-50 SL-51 Compare four Paper rebalance bands under historical FIFO and prior-date FX (#250)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }

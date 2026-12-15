@@ -1,6 +1,6 @@
 {
   "archive_is_contiguous": false,
-  "archived_signal_count": 33,
+  "archived_signal_count": 34,
   "archived_signals": [
     {
       "action": "NO_CHANGE",
@@ -463,6 +463,20 @@
       "target_leverage": 1.25,
       "target_qqq_weight": 0.861875,
       "target_tqqq_weight": 0.123125
+    },
+    {
+      "action": "NO_CHANGE",
+      "broker_fills": false,
+      "created_at_utc": "2026-12-15T17:04:21.293215+00:00",
+      "defense": false,
+      "level": 1,
+      "provenance": "ARCHIVED_GITHUB_SHADOW_SIGNAL_NOT_AWS_ORDER",
+      "qqq_adjusted_close": 631.7999877929688,
+      "session": "2026-12-14",
+      "source": "shadow_history/2026-12-14.json",
+      "target_leverage": 1.25,
+      "target_qqq_weight": 0.861875,
+      "target_tqqq_weight": 0.123125
     }
   ],
   "automatic_trading_authorized": false,
@@ -475,12 +489,12 @@
     "status": "REQUIRES_AUTHENTICATED_AWS_READBACK"
   },
   "broker_orders_executed_by_this_report": false,
-  "generated_at_utc": "2026-12-12T10:59:51.029242+00:00",
+  "generated_at_utc": "2026-12-15T17:04:21.293215+00:00",
   "historical_execution_proxy": {
-    "end": "2026-12-11",
+    "end": "2026-12-14",
     "label": "HISTORICAL_MODELED_DAILY_OPEN_PROXY_NOT_OBSERVED_BROKER_FILLS",
     "note": "These rows use observed QQQ/TQQQ adjusted daily OHLC and modeled next-open execution; not actual Shadow receipts or minute-level fills.",
-    "sessions": 4235,
+    "sessions": 4236,
     "source": "portal-history.json",
     "start": "2010-02-11"
   },
@@ -494,5 +508,5 @@
   },
   "missing_signal_days_filled": false,
   "schema_version": 1,
-  "source_cutoff_signal_session": "2026-12-11"
+  "source_cutoff_signal_session": "2026-12-14"
 }
