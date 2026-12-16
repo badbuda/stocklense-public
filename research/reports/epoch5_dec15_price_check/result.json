@@ -1,0 +1,43 @@
+{
+  "sessions": 15,
+  "observations": 60,
+  "source_sha256": {
+    "QQQ_nasdaq.json": "fafec989b22a1f017c29f0b39aaa0130d5515259cc392cf807a8eeda8f4c8e92",
+    "QQQ_yahoo.json": "21a5ab29b639baaa5e2f6437ce8261fce8edd99bbbfa6808eeb9e1fafe6a7d1e",
+    "QQQ_yahoo_final_day.json": "4e3bd249be7fb41c84b35deb349ef7b018662ec494fe27f3059923a21fb25feb",
+    "TQQQ_nasdaq.json": "e7e2b814564ce20e1341b33100858be9151785ef8915ddd104ae853fe39fd797",
+    "TQQQ_yahoo.json": "741ce68ff32e2f816c62808a83a61d936815c05419b01ef7a601a6c14a7136c0",
+    "TQQQ_yahoo_final_day.json": "c6e8ce3032ad2f82b757db58b9704a05f8dfbbebf22866eef64c658082d62777"
+  },
+  "missing_long_window": [
+    {
+      "date": "2026-12-15",
+      "symbol": "QQQ",
+      "field": "close"
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "TQQQ",
+      "field": "close"
+    }
+  ],
+  "differences_above_one_cent": [
+    {
+      "date": "2026-12-15",
+      "symbol": "QQQ",
+      "field": "open",
+      "nasdaq": 637.32,
+      "yahoo": 637.4299926757812
+    }
+  ],
+  "frozen_replay": {
+    "nasdaq": {
+      "terminal_nav": 97103.07590592002,
+      "trades": 2
+    },
+    "yahoo": {
+      "terminal_nav": 97103.08225569596,
+      "trades": 2
+    }
+  }
+}
