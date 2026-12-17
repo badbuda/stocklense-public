@@ -75,6 +75,10 @@ def read(s3,k):
 
 
 def write_once(s3,k,payload):
+    # Even a programming mistake must not target the old book or approvals.
+    suffix=k.removeprefix(proof.PREFIX+"recovery/")
+    match=re.fullmatch(r"(20\d\d-\d\d-\d\d)/(sessions|continuity)/(20\d\d-\d\d-\d\d)\.json",suffix)
+    need(match is not None and key(*match.groups())==k,"RECOVERY_WRITE_OUTSIDE_SEGMENT")
     raw=canonical(payload)
     need(len(raw)<=2_000_000,"SEGMENT_PAYLOAD_TOO_LARGE")
     existing=read(s3,k)
@@ -171,7 +175,8 @@ def pin(rec):
 
 
 def signal_for(s3,day,now,c):
-    prior,prior_close,opening,_=adapter._market_clock(day,now)
+    prior,prior_close,opening,closing=adapter.session_times(day)
+    need(adapter._time(now)>closing,"RECOVERY_SIGNAL_CHECK_BEFORE_CLOSE")
     k="signals/"+prior+".json"
     sig=adapter._verified(s3,k)
     need(proof.inventory(s3,k)==sig["version_id"],"RECOVERY_SIGNAL_VERSION_DRIFT")
@@ -189,7 +194,7 @@ def signal_for(s3,day,now,c):
 
 def verify_pair(p,ct,approval,day,previous):
     doc=p["payload"]
-    need(doc.get("schema")==SCHEMA and doc.get("session")==day
+    need(doc.get("schema")==SCHEMA and doc.get("session")==day and doc.get("book")==proof.BOOK
          and doc.get("approval")==pin(approval) and doc.get("previous")==previous
          and doc.get("mode")==MODE and doc.get("broker_orders_authorized") is False
          and doc.get("broker_fills_observed") is False
@@ -201,6 +206,34 @@ def verify_pair(p,ct,approval,day,previous):
     if ct is not None:
         need(ct["payload"]==expected,"RECOVERY_CONTINUITY_DRIFT")
     return expected
+
+
+def original_absent(s3,day):
+    for kind in ("sessions","continuity"):
+        need(proof.inventory(s3,proof.PREFIX+kind+"/"+day+".json") is None,
+             "ORIGINAL_BOOK_HAS_RECEIPT_REVIEW_DUAL_WRITER")
+
+
+def verify_accounting(doc,state,signal,day):
+    """Reconcile persisted accounting, not order execution or vendor claims."""
+    from infra.aws.epoch5_daily_audit import reconcile
+    need(doc["start_state"]==state and doc["signal"]==pin(signal),
+         "RECOVERY_EXISTING_PAPER_SOURCE_DRIFT")
+    runtime.verify_receipt_quote_snapshot(doc,day)
+    q=doc["market_evidence"]["selected_quote_snapshot"]
+    need(all(v==0 for v in q["split_ratios"].values()),"RECOVERY_SPLIT_REVIEW_REQUIRED")
+    reconcile(doc)
+    end=doc["state"]
+    row=doc["row"]
+    need(end["initial_equity"]==state["initial_equity"]
+         and end["trade_count"]==state["trade_count"]+len(doc["trades"])
+         and end["last_executed_signal_date"]==signal["payload"]["latest"]["asof_date"]
+         and row["signal_date"]==end["last_executed_signal_date"]
+         and end["peak_equity"]==max(state["peak_equity"],end["last_equity"])
+         and math.isclose(end["cumulative_fees"],row["cumulative_fees"],abs_tol=1e-5,rel_tol=0)
+         and math.isclose(end["cumulative_slippage_cost"],row["cumulative_slippage_cost"],abs_tol=1e-5,rel_tol=0)
+         and math.isclose(end["cumulative_dividends"],state["cumulative_dividends"]+row["dividends_credited_session"],abs_tol=1e-5,rel_tol=0),
+         "RECOVERY_PERSISTED_ACCOUNTING_DRIFT")
 
 
 def run_current(s3,*,resume,now,market_fetch):
@@ -218,24 +251,23 @@ def run_current(s3,*,resume,now,market_fetch):
     # Replay only the chain of already-persisted receipts, never old trades.
     for t in cal.sessions_in_range(resume,day)[:-1]:
         d=t.date().isoformat()
+        original_absent(s3,d)
         old=read(s3,key(resume,"sessions",d))
         ct=read(s3,key(resume,"continuity",d))
         need(old is not None and ct is not None,"RECOVERY_PREDECESSOR_MISSING")
         verify_pair(old,ct,approval,d,previous)
-        need(old["payload"]["start_state"]==state,"RECOVERY_STATE_HANDOFF")
-        runtime.verify_receipt_quote_snapshot(old["payload"],d)
+        verify_accounting(old["payload"],state,signal_for(s3,d,now,c),d)
         state=deepcopy(old["payload"]["state"])
         previous={"kind":"SEGMENT","paper":pin(old),"continuity":pin(ct)}
     need(state["last_mark_session"]==prev,"RECOVERY_PRIOR_MARK_MISSING")
+    original_absent(s3,day)
     signal=signal_for(s3,day,now,c)
     pk,ck=key(resume,"sessions",day),key(resume,"continuity",day)
     saved=read(s3,pk)
     ct=read(s3,ck)
     if saved is not None:
         expected=verify_pair(saved,ct,approval,day,previous)
-        need(saved["payload"]["start_state"]==state and saved["payload"]["signal"]==pin(signal),
-             "RECOVERY_EXISTING_PAPER_SOURCE_DRIFT")
-        runtime.verify_receipt_quote_snapshot(saved["payload"],day)
+        verify_accounting(saved["payload"],state,signal,day)
         if ct is None:
             ct=write_once(s3,ck,expected)
         return {"status":"RECOVERY_EXISTING_PAIR_VERIFIED_NO_REPLAY","paper":pin(saved),
@@ -244,6 +276,7 @@ def run_current(s3,*,resume,now,market_fetch):
     market=market_fetch(prev,day)
     need(market.session_date==day,"RECOVERY_WRONG_MARKET_SESSION")
     evidence=runtime._quote_payload(market)
+    need(all(v==0 for v in market.split_ratios.values()),"RECOVERY_SPLIT_REVIEW_REQUIRED")
     before=deepcopy(state)
     actions=model._apply_corporate_actions(state,market)
     trades=model.rebalance_if_required(state,signal["payload"],market,False)
@@ -258,13 +291,16 @@ def run_current(s3,*,resume,now,market_fetch):
              "row":row,"trades":trades}
     # Original ledger is still missing and never written by this module.
     original_anchor(s3,c)
+    original_absent(s3,day)
+    verify_accounting(payload,before,signal,day)
+    need(pin(signal_for(s3,day,now,c))==pin(signal),"RECOVERY_SIGNAL_CHANGED_BEFORE_WRITE")
     saved=write_once(s3,pk,payload)
     ct=write_once(s3,ck,verify_pair(saved,None,approval,day,previous))
     return {"status":"RECOVERY_SEGMENT_PAIR_STORED","paper":pin(saved),
             "continuity":pin(ct),"broker_orders":False,"continuous_paper_performance_verified":False}
 
 
-def summarize(s3,*,resume,due_session):
+def summarize(s3,*,resume,due_session,now):
     """Gap-aware private audit/portal read model, no writes and no false NAV."""
     approval,c=load_approval(s3,resume)
     anchor=original_anchor(s3,c)
@@ -272,19 +308,20 @@ def summarize(s3,*,resume,due_session):
     previous={"kind":"GAP_ANCHOR","paper_sha256":c["anchor_paper_sha256"],
               "continuity_sha256":c["anchor_continuity_sha256"]}
     cal=xcals.get_calendar("XNYS")
-    need(due_session>=resume and cal.is_session(due_session),"INVALID_SEGMENT_DUE")
+    now=adapter._time(now)
+    need(due_session>=resume and cal.is_session(due_session) and cal.session_close(due_session).to_pydatetime()<now,"INVALID_SEGMENT_DUE")
     rows=[]
     missing=None
     for t in cal.sessions_in_range(resume,due_session):
         d=t.date().isoformat()
+        original_absent(s3,d)
         p,ct=read(s3,key(resume,"sessions",d)),read(s3,key(resume,"continuity",d))
         if p is None or ct is None:
             missing=d
             break
         verify_pair(p,ct,approval,d,previous)
         doc=p["payload"]
-        need(doc["start_state"]==state,"RECOVERY_STATE_HANDOFF")
-        runtime.verify_receipt_quote_snapshot(doc,d)
+        verify_accounting(doc,state,signal_for(s3,d,now,c),d)
         state=deepcopy(doc["state"])
         previous={"kind":"SEGMENT","paper":pin(p),"continuity":pin(ct)}
         rows.append({"session":d,"nav_usd":state["last_equity"],"trade_count":len(doc["trades"]),
@@ -292,7 +329,7 @@ def summarize(s3,*,resume,due_session):
     return {"kind":"ST_RECOVERY_SEGMENT_READ_ONLY_V1","resume_session":resume,
             "original_verified_through":proof.PRIOR,"missing_original_sessions":c["missing_sessions"],
             "gap_projection_is_hypothetical":True,"continuous_paper_performance_verified":False,
-            "rows":rows,"first_unverified_segment_session":missing,
+            "rows":rows,"asof_due_session":due_session,"first_unverified_segment_session":missing,
             "current_nav_usd":None if missing or not rows else rows[-1]["nav_usd"],
             "last_verified_segment_session":rows[-1]["session"] if rows else None,
             "last_verified_segment_nav_usd":rows[-1]["nav_usd"] if rows else None,
