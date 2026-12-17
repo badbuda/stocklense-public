@@ -1,5 +1,5 @@
 /* Optional Cognito PKCE: access token kept in memory only, never in URL/storage. */
-import {stagingSnapshot} from './portal-live.mjs';
+import {stagingSnapshot,epoch5ReceiptStatus} from './portal-live.mjs';
 let config=null, accessToken=null, expiresAt=0, getHistory=()=>null, stagingUpdated=()=>{},taxUpdated=()=>{},epoch5Updated=()=>{};
 const byId=id=>document.getElementById(id);
 const status=s=>{const n=byId('cloud-status');if(n)n.textContent=s};
@@ -141,8 +141,8 @@ async function refreshEpoch5(){
    (x.signal&&(!validMeta(x.signal)||x.signal.session_date!==x.session_date||![0,1,1.25,2,3].includes(x.signal.level)||!validNum(x.signal.target_leverage)||x.signal.target_leverage>3))||
    (x.paper_status==='SHA_BOUND_SINGLE_VENDOR_MODELED'?(!validMeta(x.paper)||x.paper.continuity_status!=='MODELLED_RECEIPT_NOT_INDEPENDENTLY_QUALIFIED'||!validMeta(x.paper.execution_signal)||!['equity','cash','qqq_shares','tqqq_shares','cumulative_fees','cumulative_slippage_cost','trade_count'].every(k=>validNum(x.paper[k]))||x.paper.equity<=0):x.paper!=null)))throw Error('INVALID_EPOCH5_ROWS');
   epoch5Updated({status:'READY',rows,source:token?'PRIVATE':'PUBLIC_DEMO'});
-  const latest=rows.filter(x=>x.paper_status==='SHA_BOUND_SINGLE_VENDOR_MODELED'&&x.paper).at(-1);
-  notice.textContent=latest?'שווי מדומה אחרון מתועד: '+money(latest.paper.equity)+' · '+latest.session_date+' · לא אימות שרשרת מלאה.':'אין עדיין זוג רשומות Paper ו־Continuity תקין בספר החדש.';
+  const evidence=epoch5ReceiptStatus(rows), latest=evidence.lastRecorded;
+  notice.textContent=(evidence.unresolvedSessions.length?'חוסר ברצף Paper: '+evidence.unresolvedSessions.join(', ')+' · אין שווי עדכני מאומת. ':'')+(latest?'שווי מדומה אחרון מתועד: '+money(latest.paper.equity)+' · '+latest.session_date+' · לא אימות שרשרת מלאה.':'אין עדיין זוג רשומות Paper ו־Continuity תקין בספר החדש.');
   box.innerHTML='<table><thead><tr><th>יום</th><th>סיגנל של היום</th><th>מצב Paper</th><th>סיגנל ששימש לביצוע</th><th>פעולה</th><th>שווי מדומה</th><th>מזומן</th><th>QQQ</th><th>TQQQ</th><th>עסקאות</th></tr></thead><tbody>'+rows.slice().reverse().map(x=>{const p=x.paper_status==='SHA_BOUND_SINGLE_VENDOR_MODELED'?x.paper:null;return '<tr><td>'+html(x.session_date)+'</td><td>'+html(x.signal_error?'שגיאת אימות':x.signal?.target_leverage??'—')+'</td><td>'+html(x.paper_status)+'</td><td>'+html(p?.execution_signal?.session_date??'—')+'</td><td>'+html(p?.paper_action??'—')+'</td><td>'+money(p?.equity)+'</td><td>'+money(p?.cash)+'</td><td>'+html(p?.qqq_shares??'—')+'</td><td>'+html(p?.tqqq_shares??'—')+'</td><td>'+html(p?.trade_count??'—')+'</td></tr>'}).join('')+'</tbody></table>';
   const trades=rows.flatMap(x=>(x.paper?.trades||[]).map(t=>({day:x.session_date,...t})));
   if(!token&&trades.length)box.innerHTML+='<h3>עסקאות מדומות — Epoch 5</h3><table><thead><tr><th>יום</th><th>פעולה</th><th>נייר</th><th>כמות</th><th>מחיר מדומה</th><th>שעת ניו יורק</th></tr></thead><tbody>'+trades.slice().reverse().map(t=>'<tr><td>'+html(t.day)+'</td><td>'+html(t.side)+'</td><td>'+html(t.symbol)+'</td><td>'+html(t.qty)+'</td><td>'+money(t.modeled_fill_price)+'</td><td>'+html(t.time_et)+'</td></tr>').join('')+'</tbody></table>';

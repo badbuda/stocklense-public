@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {stagingSnapshot} from '../docs/portal-live.mjs';
+import {stagingSnapshot,epoch5ReceiptStatus} from '../docs/portal-live.mjs';
 
 const now=new Date('2026-10-20T07:00:00Z');
 const sha='a'.repeat(64);
@@ -87,3 +87,21 @@ assert.throws(()=>stagingSnapshot(Array.from({length:15},(_,i)=>empty('2026-10-0
 assert.equal(stagingSnapshot([signal('2026-10-15')],now).signal,null);
 assert.equal(stagingSnapshot([signal('2026-10-19',0,0)],now).signal.signal.target_leverage,0);
 console.log('PORTAL_PRIVATE_AWS_SOURCE_FAIL_CLOSED_TESTS_PASS');
+
+
+// Epoch5 public and private rows: do not turn last recorded NAV into current NAV.
+const e5paper={session_date:'2026-12-15',paper_status:'SHA_BOUND_SINGLE_VENDOR_MODELED',paper:{equity:97541.98}};
+const e5gap={session_date:'2026-12-16',paper_status:'NO_RECEIPT',signal:{session_date:'2026-12-16'}};
+let e5=epoch5ReceiptStatus([e5paper,e5gap]);
+assert.equal(e5.status,'PAPER_GAP_UNRESOLVED');
+assert.equal(e5.currentPaper,null);
+assert.equal(e5.lastRecorded.paper.equity,97541.98);
+assert.deepEqual(e5.unresolvedSessions,['2026-12-16']);
+e5=epoch5ReceiptStatus([e5paper,{...e5gap,signal:null}]);
+assert.equal(e5.status,'LAST_DOCUMENTED_ONLY');
+assert.equal(e5.fullChainVerified,false);
+e5=epoch5ReceiptStatus([e5paper,{...e5gap,paper_status:'INVALID_OR_PARTIAL_EVIDENCE',signal:null}]);
+assert.equal(e5.currentPaper,null);
+e5=epoch5ReceiptStatus([e5paper,e5gap,{...e5paper,session_date:'2026-12-17'}]);
+assert.equal(e5.currentPaper,null);
+assert.equal(e5.lastRecorded.session_date,'2026-12-17');
