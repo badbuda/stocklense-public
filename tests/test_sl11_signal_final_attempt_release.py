@@ -141,3 +141,33 @@ def test_zip_preserves_all_unrelated_members(monkeypatch):
     monkeypatch.setattr(r, "POLICY_BLOB", "wrong")
     with pytest.raises(RuntimeError, match="RETRY_POLICY_CHANGED"):
         r.prepare_zip(raw)
+
+
+@pytest.mark.parametrize("compression", [zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED])
+def test_zip_rewrite_keeps_original_offsets_and_metadata(monkeypatch, compression):
+    buf = io.BytesIO()
+    policy = b"verified retry policy"
+    entries = {
+        "before.py": b"before",
+        r.PIPELINE: fixture_source(),
+        r.POLICY: policy,
+        "stocklens/core.py": bytes(range(256)) * 100,
+        "last.py": b"last",
+    }
+    with zipfile.ZipFile(buf, "w", compression=compression) as z:
+        for name, payload in entries.items():
+            z.writestr(name, payload)
+    raw = buf.getvalue()
+    monkeypatch.setattr(r, "BASE_SHA", r.sha256b64(raw))
+    monkeypatch.setattr(r, "POLICY_BLOB", r.git_blob(policy))
+    patched = r.prepare_zip(raw)
+    with zipfile.ZipFile(io.BytesIO(raw)) as src, zipfile.ZipFile(io.BytesIO(patched)) as dst:
+        assert src.testzip() is None and dst.testzip() is None
+        assert src.namelist() == dst.namelist()
+        assert dst.getinfo("last.py").header_offset != src.getinfo("last.py").header_offset
+        for name, payload in entries.items():
+            assert src.read(name) == payload
+            if name != r.PIPELINE:
+                assert dst.read(name) == payload
+                assert dst.getinfo(name).CRC == src.getinfo(name).CRC
+                assert dst.getinfo(name).compress_type == compression
