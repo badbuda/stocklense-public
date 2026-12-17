@@ -11,7 +11,7 @@ import os
 import exchange_calendars as xcals
 
 from infra.aws import sl13_recovery_segment as segment
-from stocklens import paper as model
+from infra.aws.sl13_recovery_market import strict_fetch
 
 WRITE_MODE="STAGING_RECOVERY_SEGMENT_EOD"
 READ_MODE="STAGING_RECOVERY_SEGMENT_AUDIT"
@@ -47,7 +47,7 @@ def writer(event,context):
     import boto3
     now=datetime.now(timezone.utc)
     return segment.run_current(boto3.client("s3",region_name=segment.proof.REGION),
-        resume=resume,now=now,market_fetch=model.fetch_execution_market)
+        resume=resume,now=now,market_fetch=strict_fetch)
 
 
 def audit(event,context):
