@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import ast
 import base64
+from copy import copy
 import hashlib
 import io
 import json
@@ -133,7 +134,10 @@ def prepare_zip(raw):
         patched = patch_source(src.read(PIPELINE))
         with zipfile.ZipFile(output, "w") as out:
             for info in src.infolist():
-                out.writestr(info, patched if info.filename == PIPELINE else src.read(info))
+                # writestr mutates ZipInfo offsets/CRC/size in place. Never
+                # pass the source archive's own metadata object to the writer.
+                payload = patched if info.filename == PIPELINE else src.read(info)
+                out.writestr(copy(info), payload)
         data = output.getvalue()
         require(len(data) < 49_000_000, "DIRECT_UPDATE_PACKAGE_TOO_LARGE")
         with zipfile.ZipFile(io.BytesIO(data)) as out:
