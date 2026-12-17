@@ -215,6 +215,13 @@ def test_tampered_gap_cash_blocks_even_with_rehashed_candidate():
 
 def test_no_post_close_simulation_before_close():
     s3,_=fixture()
-    with pytest.raises(RuntimeError,match="EPOCH5_WAIT"):
+    with pytest.raises(RuntimeError,match="UNCOMPLETED_MARKET_SESSION"):
         r.run_current(s3,resume=RESUME,now=clock(RESUME,14,0),market_fetch=market)
+    assert s3.writes==[]
+
+
+def test_market_settlement_window_blocks_even_after_close():
+    s3,_=fixture()
+    with pytest.raises(RuntimeError,match="EPOCH5_WAIT_UNTIL_MARKET_DATA_SETTLED"):
+        r.run_current(s3,resume=RESUME,now=clock(RESUME,21,5),market_fetch=market)
     assert s3.writes==[]
