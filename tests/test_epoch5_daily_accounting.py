@@ -60,13 +60,13 @@ def test_soak_requires_last_state_transition_before_first_open():
 @pytest.mark.parametrize("fault", ["duplicate", "deleted", "missing", "truncated", "changed"])
 def test_version_inventory_rejects_receipt_faults_and_accepts_restored_fixture(fault):
     from types import SimpleNamespace
-    from infra.aws.epoch5_daily_audit import verify_single_version
+    from infra.aws.epoch5_daily_audit import receipt_version
 
     meta = {"key": "paper/sample.json", "version_id": "v1"}
     current = {"Key": meta["key"], "VersionId": "v1", "IsLatest": True}
     page = {"IsTruncated": False, "Versions": [current]}
     s3 = SimpleNamespace(list_object_versions=lambda **kwargs: page)
-    verify_single_version(s3, meta)
+    assert receipt_version(s3, meta["key"]) == "v1"
     if fault == "duplicate":
         page["Versions"].append(dict(current, VersionId="old", IsLatest=False))
     elif fault == "deleted":
@@ -77,10 +77,15 @@ def test_version_inventory_rejects_receipt_faults_and_accepts_restored_fixture(f
         page["IsTruncated"] = True
     else:
         page["Versions"] = [dict(current, VersionId="v2")]
-    with pytest.raises(ValueError):
-        verify_single_version(s3, meta)
+    if fault == "missing":
+        assert receipt_version(s3, meta["key"]) is None
+    elif fault == "changed":
+        assert receipt_version(s3, meta["key"]) == "v2"
+    else:
+        with pytest.raises(ValueError):
+            receipt_version(s3, meta["key"])
     page = {"IsTruncated": False, "Versions": [current]}
-    verify_single_version(s3, meta)
+    assert receipt_version(s3, meta["key"]) == "v1"
 
 
 def test_receipt_report_uses_same_first_close_and_excludes_private_metadata(tmp_path):
@@ -110,3 +115,16 @@ def test_receipt_report_uses_same_first_close_and_excludes_private_metadata(tmp_
         assert hashlib.sha256(raw).hexdigest() == digest
     with pytest.raises(ValueError, match="INVALID_REPORT_SEQUENCE"):
         write_report([(first, trades), (first, trades)], tmp_path)
+
+@pytest.mark.parametrize("absent", [("paper",), ("continuity",), ("paper", "continuity")])
+def test_missing_pair_names_only_inventory_proven_absences(absent):
+    from infra.aws.epoch5_daily_audit import pair_versions
+
+    class Inventory:
+        def list_object_versions(self, *, Bucket, Prefix, MaxKeys):
+            name = "paper" if "/sessions/" in Prefix else "continuity"
+            keys = [] if name in absent else [dict(Key=Prefix, IsLatest=True, VersionId="v1")]
+            return dict(IsTruncated=False, Versions=keys)
+
+    with pytest.raises(ValueError, match="2026-12-16:" + ",".join(absent) + "$"):
+        pair_versions(Inventory(), "2026-12-16")
