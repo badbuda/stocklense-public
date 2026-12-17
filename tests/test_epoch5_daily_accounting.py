@@ -128,3 +128,44 @@ def test_missing_pair_names_only_inventory_proven_absences(absent):
 
     with pytest.raises(ValueError, match="2026-12-16:" + ",".join(absent) + "$"):
         pair_versions(Inventory(), "2026-12-16")
+
+
+@pytest.mark.parametrize("absent", [("paper",), ("continuity",), ("paper", "continuity")])
+@pytest.mark.parametrize("verified_count", [0, 15])
+def test_missing_receipt_diagnostic_preserves_only_verified_prefix(tmp_path, absent, verified_count):
+    import json
+    from infra.aws.epoch5_daily_audit import pair_versions_with_diagnostic
+
+    class Inventory:
+        def list_object_versions(self, *, Bucket, Prefix, MaxKeys):
+            name = "paper" if "/sessions/" in Prefix else "continuity"
+            keys = [] if name in absent else [dict(Key=Prefix, IsLatest=True, VersionId="v1")]
+            return dict(IsTruncated=False, Versions=keys)
+
+    previous = {"row": {"session_date": "2026-12-15", "equity": 97541.98},
+                "private": "MUST_NOT_EXPORT"} if verified_count else None
+    with pytest.raises(ValueError, match="MISSING_VERIFIED_BY_VERSION_INVENTORY"):
+        pair_versions_with_diagnostic(Inventory(), "2026-12-16", diagnostic_folder=tmp_path,
+                                      verified_count=verified_count, prior_payload=previous)
+    raw = (tmp_path / "missing-receipts.json").read_text()
+    report = json.loads(raw)
+    assert report["status"] == "BLOCKED_MISSING_RECEIPTS"
+    assert report["missing_receipts"] == list(absent)
+    assert report["verified_sessions"] == verified_count
+    assert report["last_verified_session"] == ("2026-12-15" if verified_count else None)
+    assert report["last_verified_nav_usd"] == (97541.98 if verified_count else None)
+    assert report["current_nav_usd"] is None
+    assert "MUST_NOT_EXPORT" not in raw
+
+
+def test_inventory_permission_error_does_not_claim_missing_receipts(tmp_path):
+    from infra.aws.epoch5_daily_audit import pair_versions_with_diagnostic
+
+    class Denied:
+        def list_object_versions(self, **kwargs):
+            raise PermissionError("Denied")
+
+    with pytest.raises(PermissionError):
+        pair_versions_with_diagnostic(Denied(), "2026-12-16", diagnostic_folder=tmp_path,
+                                      verified_count=0, prior_payload=None)
+    assert not (tmp_path / "missing-receipts.json").exists()
