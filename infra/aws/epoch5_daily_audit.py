@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
+from pathlib import Path
 
 from infra.aws import epoch5_portal_reader as reader
 from infra.aws.epoch5_report import observation, write_report
@@ -86,7 +87,32 @@ def pair_versions(s3, day):
     return paper, continuity
 
 
-def audit(s3, now, *, report_folder=None):
+def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count, prior_payload):
+    """Persist only verified prefix metadata, never manufacture a receipt."""
+    try:
+        return pair_versions(s3, day)
+    except ValueError as error:
+        prefix = "MISSING_VERIFIED_BY_VERSION_INVENTORY:" + day + ":"
+        if diagnostic_folder is not None and str(error).startswith(prefix):
+            prior_row = prior_payload["row"] if prior_payload is not None else None
+            diagnostic = {
+                "status": "BLOCKED_MISSING_RECEIPTS",
+                "modeled_paper_only": True,
+                "failed_session": day,
+                "missing_receipts": str(error)[len(prefix):].split(","),
+                "verified_sessions": verified_count,
+                "last_verified_session": prior_row["session_date"] if prior_row else None,
+                "last_verified_nav_usd": prior_row["equity"] if prior_row else None,
+                "current_nav_usd": None,
+            }
+            folder = Path(diagnostic_folder)
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "missing-receipts.json").write_text(
+                json.dumps(diagnostic, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        raise
+
+
+def audit(s3, now, *, report_folder=None, diagnostic_folder=None):
     observations = []
     slot = now.replace(hour=22, minute=0, second=0, microsecond=0)
     if slot > now:
@@ -96,23 +122,19 @@ def audit(s3, now, *, report_folder=None):
     sessions = [s.date().isoformat() for s in cal.sessions_in_range(reader.FIRST, due)]
     check(bool(sessions), "NO_DUE_SESSION")
     prior_payload = prior_meta = prior_cont = None
-    for day in sessions:
+    for verified_count, day in enumerate(sessions):
         prev = cal.previous_session(day).date().isoformat()
-        try:
-            summary = reader.paper(s3, day)
-        except Exception as error:
-            code = getattr(error, "response", {}).get("Error", {}).get("Code")
-            if str(code) in ("403", "AccessDenied"):
-                # HEAD for a missing object can yield 403. The portal reader's
-                # object-list fallback also returns 403 for this restricted role.
-                pair_versions(s3, day)
-            raise
+        initial_versions = pair_versions_with_diagnostic(
+            s3, day, diagnostic_folder=diagnostic_folder,
+            verified_count=verified_count, prior_payload=prior_payload)
+        summary = reader.paper(s3, day)
         check(summary and summary["execution_signal"]["session_date"] == prev, "MISSING_PAIR_OR_PRIOR_SIGNAL:" + day)
         p, pm = reader.read(s3, summary["key"], receipt=True, version=summary["version_id"])
         c, cm = reader.read(s3, reader.PREFIX + "continuity/" + day + ".json", receipt=True,
                             version=summary["continuity_version_id"])
         paper_version, continuity_version = pair_versions(s3, day)
-        check((pm["version_id"], cm["version_id"]) == (paper_version, continuity_version),
+        check(initial_versions == (paper_version, continuity_version)
+              == (pm["version_id"], cm["version_id"]),
               "CHANGED_RECEIPT_DURING_AUDIT:" + day)
         check(p["prior_paper_sha256"] == (prior_meta and prior_meta["sha256"])
               and p["prior_continuity_sha256"] == c["previous_record_sha256"] == (prior_cont and prior_cont["sha256"]),
@@ -159,7 +181,8 @@ if __name__ == "__main__":
     import boto3
     aws = boto3.Session(region_name="eu-central-1")
     now = datetime.now(timezone.utc)
-    window_start = audit(aws.client("s3"), now, report_folder="st-paper-report")
+    window_start = audit(aws.client("s3"), now, report_folder="st-paper-report",
+                         diagnostic_folder="st-paper-diagnostic")
     alarms = aws.client("cloudwatch").describe_alarms(AlarmNames=list(ALARMS))["MetricAlarms"]
     print("Alarm coverage from", window_start, "through", now,
           "continuous OK", alarm_coverage(alarms, window_start, now))

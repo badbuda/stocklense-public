@@ -34,3 +34,11 @@ jobs:
           path: st-paper-report/
           if-no-files-found: error
           retention-days: 90
+      - name: Archive blocked audit diagnostic (not a Paper report)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: st-paper-blocked-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: st-paper-diagnostic/missing-receipts.json
+          if-no-files-found: ignore
+          retention-days: 90
