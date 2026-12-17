@@ -1,0 +1,156 @@
+"""Bounded read-only daily gap price evidence, not execution or recovery.
+
+Fetch one day per request to avoid long-window missing final candles.
+Cross-check unadjusted Yahoo close against Nasdaq historical close. Corporate
+actions are reported by Yahoo alone: lack of an event in a valid complete
+response is provider-reported absence, NOT independent verification.
+Archive raw responses even when validation fails. Never write AWS.
+"""
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+import hashlib
+import json
+from pathlib import Path
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+import exchange_calendars as xcals
+
+SYMBOLS = ("QQQ", "TQQQ")
+ANCHOR = "2026-12-15"
+FIRST_GAP = "2026-12-16"
+NY = ZoneInfo("America/New_York")
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def number(v):
+    require(not isinstance(v, bool) and v is not None, "INVALID_NUMERIC_FIELD")
+    try:
+        d = Decimal(str(v).replace("$", "").replace(",", ""))
+    except InvalidOperation as exc:
+        raise ValueError("INVALID_NUMERIC_FIELD") from exc
+    require(d.is_finite() and d > 0, "NONPOSITIVE_OR_NONFINITE_FIELD")
+    return d
+
+
+def day_of(ts):
+    require(type(ts) is int, "INVALID_VENDOR_TIMESTAMP")
+    return datetime.fromtimestamp(ts, NY).date().isoformat()
+
+
+def verify(symbol, day, yahoo, nasdaq):
+    require(yahoo["chart"].get("error") is None, "YAHOO_CHART_ERROR")
+    rr = yahoo["chart"]["result"]
+    require(len(rr) == 1, "YAHOO_RESULT_COUNT")
+    y = rr[0]
+    require(y["meta"]["symbol"] == symbol and
+            y["meta"]["exchangeTimezoneName"] == "America/New_York",
+            "YAHOO_SYMBOL_OR_TZ_MISMATCH")
+    require([day_of(ts) for ts in y["timestamp"]] == [day],
+            "YAHOO_SINGLE_SESSION_MISMATCH")
+    quote = y["indicators"]["quote"]
+    require(len(quote) == 1 and len(quote[0]["close"]) == 1,
+            "YAHOO_CLOSE_COUNT")
+    yc = number(quote[0]["close"][0])
+    require(nasdaq.get("status", {}).get("rCode") == 200,
+            "NASDAQ_RESPONSE_NOT_SUCCESS")
+    d = nasdaq["data"]
+    require(d.get("symbol") == symbol, "NASDAQ_SYMBOL_MISMATCH")
+    rows = d["tradesTable"]["rows"]
+    require(len(rows) == 1 and datetime.strptime(rows[0]["date"], "%m/%d/%Y").date().isoformat() == day,
+            "NASDAQ_SINGLE_SESSION_MISMATCH")
+    nc = number(rows[0]["close"])
+    require(abs(yc - nc) <= Decimal("0.01"), "DAILY_CLOSE_PROVIDER_MISMATCH")
+    events = y.get("events", {})
+    require(type(events) is dict and set(events) <= {"dividends", "splits", "capitalGains"},
+            "UNKNOWN_CORPORATE_ACTION_SCHEMA")
+    actions = {}
+    for kind in ("dividends", "splits", "capitalGains"):
+        group = events.get(kind, {})
+        require(type(group) is dict and len(group) <= 1, "AMBIGUOUS_CORPORATE_ACTIONS")
+        for ev in group.values():
+            require(type(ev) is dict and day_of(ev["date"]) == day, "ACTION_DATE_MISMATCH")
+            if kind == "splits":
+                actions[kind] = str(number(ev["numerator"]) / number(ev["denominator"]))
+            else:
+                actions[kind] = str(number(ev["amount"]))
+    require("capitalGains" not in actions, "CAPITAL_GAINS_DISTRIBUTION_REQUIRES_ACCOUNTING_REVIEW")
+    return {"symbol": symbol, "session": day, "yahoo_unadjusted_close": str(yc),
+            "nasdaq_close": str(nc), "absolute_difference": str(abs(yc-nc)),
+            "corporate_actions_yahoo_reported": actions,
+            "corporate_action_independent_verification": False,
+            "execution_minute_price_qualified": False}
+
+
+def urls(symbol, day):
+    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), timezone.utc)
+    end = start + timedelta(days=1)
+    query = urllib.parse.urlencode({"period1": int(start.timestamp()),
+        "period2": int(end.timestamp()), "interval": "1d", "events": "div,splits,capitalGains"})
+    nquery = urllib.parse.urlencode({"assetclass": "etf", "fromdate": day, "todate": day, "limit": 5})
+    return {"yahoo": "https://query1.finance.yahoo.com/v8/finance/chart/"+symbol+"?"+query,
+            "nasdaq": "https://api.nasdaq.com/api/quote/"+symbol+"/historical?"+nquery}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent":
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json", "Origin": "https://www.nasdaq.com",
+        "Referer": "https://www.nasdaq.com/"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        data = response.read(1_000_001)
+    require(len(data) <= 1_000_000, "VENDOR_RESPONSE_TOO_LARGE")
+    return data
+
+
+def run(output, *, now, retrieve=fetch):
+    require(now.tzinfo is not None, "AWARE_CLOCK_REQUIRED")
+    now = now.astimezone(timezone.utc)
+    cal = xcals.get_calendar("XNYS")
+    days = [s.date().isoformat() for s in cal.sessions_in_range(FIRST_GAP, max(FIRST_GAP, now.date().isoformat()))
+            if cal.session_close(s).to_pydatetime() + timedelta(minutes=20) <= now]
+    require(0 < len(days) <= 5, "NO_COMPLETED_OR_TOO_MANY_GAP_SESSIONS")
+    output.mkdir(parents=True, exist_ok=True)
+    rows, errors, sources = [], [], []
+    for day in days:
+        for symbol in SYMBOLS:
+            payloads = {}
+            for vendor, url in urls(symbol, day).items():
+                try:
+                    raw = retrieve(url)
+                    name = f"{day}_{symbol}_{vendor}.json"
+                    (output / name).write_bytes(raw)
+                    sources.append({"file": name, "url": url, "sha256": hashlib.sha256(raw).hexdigest(),
+                                    "retrieved_utc": datetime.now(timezone.utc).isoformat()})
+                    payloads[vendor] = json.loads(raw)
+                except Exception as exc:
+                    errors.append({"session": day, "symbol": symbol, "source": vendor,
+                                   "error": type(exc).__name__, "detail": str(exc)[:160]})
+            if len(payloads) == 2:
+                try:
+                    rows.append(verify(symbol, day, **payloads))
+                except Exception as exc:
+                    errors.append({"session": day, "symbol": symbol, "error": type(exc).__name__,
+                                   "detail": str(exc)[:160]})
+    complete = not errors and len(rows) == len(days)*len(SYMBOLS)
+    report = {"status": "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR" if complete else "GAP_INPUTS_BLOCKED",
+              "checked_utc": now.isoformat(), "anchor_session": ANCHOR, "completed_gap_sessions": days,
+              "rows": rows, "errors": errors, "sources": sources,
+              "historical_receipts_created": False, "recovery_authorized": False,
+              "independent_corporate_actions_verified": False, "current_paper_nav_verified": False}
+    (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
+    return report
+
+
+if __name__ == "__main__":
+    import sys
+    report = run(Path("sl13-gap-observed"), now=datetime.now(timezone.utc))
+    print(json.dumps(report, sort_keys=True))
+    sys.exit(0 if report["status"] == "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR" else 2)
