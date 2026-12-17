@@ -5,8 +5,6 @@ on:
     paths:
       - 'research/sl13_gap_observed_inputs.py'
       - '.github/workflows/sl13-gap-observed.yml'
-  schedule:
-    - cron: '45 21 * * 1-5'
 permissions:
   contents: read
 jobs:
