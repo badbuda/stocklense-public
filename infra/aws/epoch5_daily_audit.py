@@ -65,15 +65,25 @@ def reconcile(paper):
     money(nav, end["last_equity"], "END_NAV")
 
 
-def verify_single_version(s3, meta):
-    """An immutable receipt must have one current version and no delete markers."""
-    key = meta["key"]
+def receipt_version(s3, key):
+    """Read exact-key inventory using the ST audit role's version-list permission."""
     page = s3.list_object_versions(Bucket=reader.BUCKET, Prefix=key, MaxKeys=2)
-    check(page.get("IsTruncated") is False, "INCOMPLETE_VERSION_INVENTORY")
+    check(page.get("IsTruncated") is False, "INCOMPLETE_VERSION_INVENTORY:" + key)
     versions = [v for v in page.get("Versions", []) if v["Key"] == key]
-    check(not any(v["Key"] == key for v in page.get("DeleteMarkers", [])), "RECEIPT_DELETED")
+    check(not any(v["Key"] == key for v in page.get("DeleteMarkers", [])), "RECEIPT_DELETED:" + key)
+    if not versions:
+        return None
     check(len(versions) == 1 and versions[0]["IsLatest"] is True
-          and versions[0]["VersionId"] == meta["version_id"], "NON_UNIQUE_OR_CHANGED_RECEIPT")
+          and versions[0].get("VersionId") not in (None, "", "null"), "NON_UNIQUE_OR_CHANGED_RECEIPT:" + key)
+    return versions[0]["VersionId"]
+
+
+def pair_versions(s3, day):
+    paper = receipt_version(s3, reader.PREFIX + "sessions/" + day + ".json")
+    continuity = receipt_version(s3, reader.PREFIX + "continuity/" + day + ".json")
+    missing = [name for name, version in (("paper", paper), ("continuity", continuity)) if version is None]
+    check(not missing, "MISSING_VERIFIED_BY_VERSION_INVENTORY:" + day + ":" + ",".join(missing))
+    return paper, continuity
 
 
 def audit(s3, now, *, report_folder=None):
@@ -88,13 +98,22 @@ def audit(s3, now, *, report_folder=None):
     prior_payload = prior_meta = prior_cont = None
     for day in sessions:
         prev = cal.previous_session(day).date().isoformat()
-        summary = reader.paper(s3, day)
+        try:
+            summary = reader.paper(s3, day)
+        except Exception as error:
+            code = getattr(error, "response", {}).get("Error", {}).get("Code")
+            if str(code) in ("403", "AccessDenied"):
+                # HEAD for a missing object can yield 403. The portal reader's
+                # object-list fallback also returns 403 for this restricted role.
+                pair_versions(s3, day)
+            raise
         check(summary and summary["execution_signal"]["session_date"] == prev, "MISSING_PAIR_OR_PRIOR_SIGNAL:" + day)
         p, pm = reader.read(s3, summary["key"], receipt=True, version=summary["version_id"])
         c, cm = reader.read(s3, reader.PREFIX + "continuity/" + day + ".json", receipt=True,
                             version=summary["continuity_version_id"])
-        verify_single_version(s3, pm)
-        verify_single_version(s3, cm)
+        paper_version, continuity_version = pair_versions(s3, day)
+        check((pm["version_id"], cm["version_id"]) == (paper_version, continuity_version),
+              "CHANGED_RECEIPT_DURING_AUDIT:" + day)
         check(p["prior_paper_sha256"] == (prior_meta and prior_meta["sha256"])
               and p["prior_continuity_sha256"] == c["previous_record_sha256"] == (prior_cont and prior_cont["sha256"]),
               "PREDECESSOR_HASH:" + day)
