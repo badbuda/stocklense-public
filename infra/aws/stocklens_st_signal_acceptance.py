@@ -23,6 +23,14 @@ BUCKET = "stocklens-st-candidatedata-6jj7i9fxjmfr"
 PROD_BUCKET = "stocklens-prod-candidatedata-c3yge4ymwb7u"
 SIGNAL_CRON = "cron(30 2 ? * TUE-SAT *)"
 WATCHDOG_CRON = "rate(1 hour)"
+# Historical acceptance is preserved; current ST is an explicit profile.
+# PROD remains pinned to its old disabled schedules.
+CURRENT_ST_SIGNAL_CRON = "cron(30 5,8,11,12 ? * TUE-SAT *)"
+CURRENT_ST_LEGACY_PAPER_CRON = "cron(0 13 ? * TUE-SAT *)"
+PROFILES = {
+    "historical": (SIGNAL_CRON, "cron(20 3 ? * TUE-SAT *)", time(2, 30), time(3, 30)),
+    "current-st": (CURRENT_ST_SIGNAL_CRON, CURRENT_ST_LEGACY_PAPER_CRON, time(5, 30), time(12, 50)),
+}
 ACTIVATION = "monitoring/signal-only-activation.json"
 ALARM_IDS = (
     "CandidateSignalErrorsAlarm",
@@ -78,7 +86,7 @@ def read_s3(s3, bucket, key, *, max_bytes=4_000_000):
             "version": obj["VersionId"], "saved_at": obj["LastModified"]}
 
 
-def validate_signal(s3, session, now):
+def validate_signal(s3, session, now, *, first_attempt=time(2, 30)):
     market_key = f"market/qqq/{session}.csv"
     manifest_key = f"manifests/qqq/{session}.json"
     signal_key = f"signals/{session}.json"
@@ -116,7 +124,7 @@ def validate_signal(s3, session, now):
     # content, but fail scheduled acceptance instead of back-dating it.
     scheduled = datetime.combine(
         date.fromisoformat(session) + timedelta(days=1),
-        time(2, 30), tzinfo=timezone.utc)
+        first_attempt, tzinfo=timezone.utc)
     require(sig["saved_at"] >= scheduled,
             "SIGNAL_ARCHIVED_BEFORE_SCHEDULE_NOT_AUTOMATIC_PROOF")
     return {"status": "SHA_VERSION_CHAIN_VERIFIED",
@@ -131,15 +139,15 @@ def validate_signal(s3, session, now):
             "broker_fills": False}
 
 
-def check(services, session: str, *, now=None):
+def check(services, session: str, *, now=None, profile="historical"):
     now = now or datetime.now(timezone.utc)
     require(now.tzinfo is not None, "CLOCK_NAIVE")
     now = now.astimezone(timezone.utc)
     target = date.fromisoformat(session)
     require(target.isoformat() == session, "INVALID_SESSION_DATE")
-    # EventBridge runs at 02:30 UTC the NEXT calendar day after the XNYS
-    # completed session, with a 60-minute grace period.
-    due = datetime.combine(target + timedelta(days=1), time(3, 30), tzinfo=timezone.utc)
+    require(profile in PROFILES, "UNKNOWN_SIGNAL_AUDIT_PROFILE")
+    st_cron, legacy_paper_cron, first_attempt, deadline = PROFILES[profile]
+    due = datetime.combine(target + timedelta(days=1), deadline, tzinfo=timezone.utc)
     sts, cf, events, s3, sns, cw, lam = (
         services[x] for x in ("sts", "cloudformation", "events", "s3", "sns", "cloudwatch", "lambda")
     )
@@ -151,8 +159,8 @@ def check(services, session: str, *, now=None):
     signal_rule = st["CandidateSignalOnlyRuleName"]
     paper_rule = st["CandidatePaperOnlyRuleName"]
     orchestrator_rule = st["CandidateOrchestratorRuleName"]
-    rule(events, signal_rule, "ENABLED", SIGNAL_CRON)
-    rule(events, paper_rule, "DISABLED", "cron(20 3 ? * TUE-SAT *)")
+    rule(events, signal_rule, "ENABLED", st_cron)
+    rule(events, paper_rule, "DISABLED", legacy_paper_cron)
     rule(events, orchestrator_rule, "DISABLED", "cron(10 0 ? * TUE-SAT *)")
     for key in ("CandidateSignalOnlyRuleName", "CandidatePaperOnlyRuleName",
                 "CandidateOrchestratorRuleName"):
@@ -178,7 +186,7 @@ def check(services, session: str, *, now=None):
             "ST_SIGNAL_ACTIVATION_MARKER_MISSING_OR_INVALID")
     require(marker["saved_at"] <= now, "ACTIVATION_IN_FUTURE")
     require(marker["saved_at"] <
-            datetime.combine(target + timedelta(days=1), time(2, 30), tzinfo=timezone.utc),
+            datetime.combine(target + timedelta(days=1), first_attempt, tzinfo=timezone.utc),
             "SESSION_SCHEDULE_PREDATES_ACTIVATION")
 
     physical = cf.describe_stack_resource(
@@ -228,10 +236,10 @@ def check(services, session: str, *, now=None):
 
     severe = [x["name"] for x in alarms if x["state"] == "ALARM"]
     uncertain = [x["name"] for x in alarms if x["state"] not in ("OK", "ALARM")]
-    signal = validate_signal(s3, session, now)
+    signal = validate_signal(s3, session, now, first_attempt=first_attempt)
     if signal:
         status = "ST_SIGNAL_ACCEPTED" if signal["signal_saved_at_utc"] <= due.isoformat() else "ST_SIGNAL_LATE"
-        if severe:
+        if severe and status == "ST_SIGNAL_ACCEPTED":
             status = "ST_SIGNAL_ACCEPTED_WITH_ALARM"
     elif now < due:
         status = "ST_SIGNAL_AWAITING_SCHEDULE"
@@ -241,6 +249,8 @@ def check(services, session: str, *, now=None):
         "kind": "STOCKLENS_READ_ONLY_SIGNAL_ACCEPTANCE_V1",
         "account": ACCOUNT, "checked_utc": now.isoformat(),
         "session": session, "expected_deadline_utc": due.isoformat(),
+        "audit_profile": profile, "st_signal_cron": st_cron,
+        "epoch5_paper_certified": False,
         "activation_saved_utc": marker["saved_at"].isoformat(),
         "state": status, "signal": signal,
         "watchdog_schedule": "ENABLED_HOURLY",
@@ -256,13 +266,14 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--session", default="2026-10-29")
     p.add_argument("--output")
+    p.add_argument("--profile", choices=tuple(PROFILES), default="historical")
     args = p.parse_args()
     import boto3
     session = boto3.session.Session(region_name=REGION)
     services = {x: session.client(x) for x in (
         "sts", "cloudformation", "events", "s3", "sns", "cloudwatch", "lambda")}
     try:
-        report = check(services, args.session)
+        report = check(services, args.session, profile=args.profile)
         if report["alarms_active"] or report["state"] not in (
                 "ST_SIGNAL_AWAITING_SCHEDULE", "ST_SIGNAL_ACCEPTED"):
             exit_code = 2
