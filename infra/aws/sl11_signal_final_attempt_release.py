@@ -102,7 +102,7 @@ def sha256b64(data):
 
 
 def git_blob(data):
-    return hashlib.sha1(f"blob {len(data)}\\0".encode() + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}".encode() + bytes([0]) + data).hexdigest()
 
 
 def patch_source(raw):
