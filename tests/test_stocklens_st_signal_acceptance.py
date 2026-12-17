@@ -280,3 +280,56 @@ def test_post_schedule_signal_with_matching_frozen_fingerprint_is_accepted(monke
     assert verified["status"]=="SHA_VERSION_CHAIN_VERIFIED"
     assert verified["market_sha256"]
     assert verified["broker_fills"] is False
+
+
+class CurrentSTEvents(Events):
+    def describe_rule(self, Name):
+        result = super().describe_rule(Name)
+        if Name.startswith(a.ST + "-"):
+            if Name.endswith("CandidateSignalOnlyRuleName"):
+                result["ScheduleExpression"] = a.CURRENT_ST_SIGNAL_CRON
+            elif Name.endswith("CandidatePaperOnlyRuleName"):
+                result["ScheduleExpression"] = a.CURRENT_ST_LEGACY_PAPER_CRON
+        return result
+
+
+@pytest.mark.parametrize("hour,minute,expected", [
+    (5, 29, "ST_SIGNAL_AWAITING_SCHEDULE"),
+    (5, 30, "ST_SIGNAL_AWAITING_SCHEDULE"),
+    (12, 30, "ST_SIGNAL_AWAITING_SCHEDULE"),
+    (12, 49, "ST_SIGNAL_AWAITING_SCHEDULE"),
+    (12, 50, "ST_SIGNAL_MISSING_AFTER_DEADLINE"),
+    (13, 23, "ST_SIGNAL_MISSING_AFTER_DEADLINE"),
+])
+def test_current_st_four_attempt_deadline(hour, minute, expected):
+    now = datetime(2026, 12, 16, hour, minute, tzinfo=timezone.utc)
+    mock = services(now)
+    mock["events"] = CurrentSTEvents()
+    report = a.check(mock, "2026-12-15", now=now, profile="current-st")
+    assert report["state"] == expected
+    assert report["expected_deadline_utc"] == "2026-12-16T12:50:00+00:00"
+    assert report["epoch5_paper_certified"] is False
+    assert report["aws_mutations"] is False
+
+
+def test_current_profile_rejects_historical_schedule():
+    now = datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc)
+    with pytest.raises(RuntimeError, match="UNEXPECTED_CRON"):
+        a.check(services(now), "2026-12-15", now=now, profile="current-st")
+
+
+def test_current_profile_does_not_enable_prod():
+    now = datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc)
+    mock = services(now)
+    mock["events"] = CurrentSTEvents(prod_on=True)
+    with pytest.raises(RuntimeError, match="UNSAFE_EVENTBRIDGE_STATE"):
+        a.check(mock, "2026-12-15", now=now, profile="current-st")
+
+
+def test_late_signal_is_not_upgraded_by_active_alarm(monkeypatch):
+    now = datetime(2026, 12, 16, 13, 23, tzinfo=timezone.utc)
+    mock = services(now, alarm=True)
+    mock["events"] = CurrentSTEvents()
+    monkeypatch.setattr(a, "validate_signal", lambda *args, **kwargs: {
+        "signal_saved_at_utc": "2026-12-16T13:00:00+00:00"})
+    assert a.check(mock, "2026-12-15", now=now, profile="current-st")["state"] == "ST_SIGNAL_LATE"
