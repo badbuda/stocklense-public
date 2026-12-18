@@ -289,10 +289,50 @@ def alarm_coverage(alarms, start, now):
     return covered
 
 
+def live_diagnostic(s3, cw, now):
+    """Even a broken ledger must not suppress the current active alarms.
+    The pending window is informational and never extends audit coverage.
+    """
+    result = {"alarms": dict.fromkeys(ALARMS, "UNKNOWN")}
+    try:
+        alarms = cw.describe_alarms(AlarmNames=list(ALARMS))["MetricAlarms"]
+        for name in ALARMS:
+            matches = [item for item in alarms if item.get("AlarmName") == name]
+            if len(matches) == 1:
+                item = matches[0]
+                state = item.get("StateValue")
+                since = item.get("StateTransitionedTimestamp")
+                if state in ("OK", "ALARM", "INSUFFICIENT_DATA"):
+                    result["alarms"][name] = {
+                        "state": state, "transition": since.isoformat()
+                        if isinstance(since, datetime) and since.tzinfo else None}
+    except Exception:
+        result["alarm_read"] = "UNAVAILABLE"
+    try:
+        cal = calendar()
+        now = now.astimezone(timezone.utc)
+        day = now.date().isoformat()
+        cutoff = now.replace(hour=22, minute=0, second=0, microsecond=0)
+        if cal.is_session(day) and cal.session_close(day).to_pydatetime() <= now:
+            if now < cutoff:
+                result["pending_not_due"] = {
+                    "deadline_utc": cutoff.isoformat(),
+                    "inventory_only": remaining_inventory(s3, [day])[0],
+                    "dependencies": dependency_snapshot(s3, day)}
+            following = cal.next_session(day).date().isoformat()
+            # Check availability for the next session, never infer a trade.
+            result["next_session_inputs_only"] = dependency_snapshot(s3, following)
+    except Exception:
+        result["session_read"] = "UNAVAILABLE"
+    return result
+
+
 if __name__ == "__main__":
     import boto3
     aws = boto3.Session(region_name="eu-central-1")
     now = datetime.now(timezone.utc)
+    snapshot = live_diagnostic(aws.client("s3"), aws.client("cloudwatch"), now)
+    print("ACTIVE_ST_INFORMATION_ONLY", json.dumps(snapshot, sort_keys=True))
     window_start = audit(aws.client("s3"), now, report_folder="st-paper-report",
                          diagnostic_folder="st-paper-diagnostic", cw=aws.client("cloudwatch"))
     alarms = aws.client("cloudwatch").describe_alarms(AlarmNames=list(ALARMS))["MetricAlarms"]
