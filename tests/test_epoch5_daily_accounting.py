@@ -275,3 +275,38 @@ def test_epoch5_missing_dependency_prevents_market_and_writes(monkeypatch, day, 
     with pytest.raises(LookupError, match="missing dependency"):
         runtime.run_current_session(object(), now=datetime.fromisoformat(day+"T21:42:00+00:00"),
                                     market_fetch=lambda *a: pytest.fail("unexpected quote request"))
+
+
+@pytest.mark.parametrize("mode,expected", [
+    ("stable", "CURRENT_PREOPEN_ONLY"), ("changed", "UNKNOWN"),
+    ("absent", "NO_CURRENT_KEY"), ("forbidden", "UNKNOWN"),
+    ("deleted", "UNKNOWN"), ("late", "INVALID_OR_LATE")])
+def test_current_signal_evidence(monkeypatch, mode, expected):
+    from infra.aws import epoch5_daily_audit as a
+    def inventory(s3, key):
+        if mode == "deleted":
+            raise ValueError("RECEIPT_DELETED")
+        error = PermissionError()
+        error.response = {"Error": {"Code": "AccessDenied"}}
+        raise error
+    calls = []
+    def read(s3, key, version=None):
+        calls.append(version)
+        if mode == "absent":
+            return None
+        if mode == "forbidden":
+            raise PermissionError()
+        saved = "2026-12-17T15:00:00Z" if mode == "late" else "2026-12-17T01:00:00Z"
+        return (dict(mode="SHADOW_ONLY_NO_BROKER_ACTIONS", latest=dict(asof_date="2026-12-16"),
+                     execution_plan=dict(broker_actions_enabled=False),
+                     generated_at_utc="2026-12-16T23:00:00Z"),
+                dict(version_id="v2" if mode == "changed" and len(calls) == 3 else "v1",
+                     saved_at_utc=saved))
+    monkeypatch.setattr(a, "receipt_version", inventory)
+    monkeypatch.setattr(a.reader, "read", read)
+    row = a.dependency_snapshot(None, "2026-12-17")
+    assert row["signal"] == expected
+    if mode == "deleted":
+        assert calls == []
+    elif mode not in ("absent", "forbidden"):
+        assert calls == [None, "v1", None]
