@@ -210,3 +210,68 @@ def test_ambiguous_tail_inventory_stays_unknown(problem):
     day = "2026-12-17"
     assert remaining_inventory(Inventory(), [day]) == [
         dict(session=day, paper="UNKNOWN", continuity="UNKNOWN")]
+
+
+@pytest.mark.parametrize("kind,expected", [
+    ("correct", "PINNED_PREOPEN"), ("late", "INVALID_OR_LATE"),
+    ("missing", "ABSENT"), ("drift", "UNKNOWN"), ("denied", "UNKNOWN"),
+    ("unsafe", "INVALID_OR_LATE")])
+def test_gap_dependency(monkeypatch, kind, expected):
+    from infra.aws import epoch5_daily_audit as a
+    def inventory(s3, key):
+        if not key.startswith("signals/"):
+            return None
+        assert key == "signals/2026-12-16.json"
+        if kind == "denied":
+            raise PermissionError("private")
+        return next(versions)
+    versions = iter([None if kind == "missing" else "v1", "v2" if kind == "drift" else "v1"])
+    monkeypatch.setattr(a, "receipt_version", inventory)
+    doc = dict(mode="SHADOW_ONLY_NO_BROKER_ACTIONS", latest=dict(asof_date="2026-12-16"),
+               execution_plan=dict(broker_actions_enabled=kind == "unsafe"),
+               generated_at_utc="2026-12-16T23:00:00Z")
+    saved = "2026-12-17T14:30:00Z" if kind == "late" else "2026-12-17T01:00:00Z"
+    monkeypatch.setattr(a.reader, "read", lambda *args, **kw: (doc, dict(saved_at_utc=saved)))
+    row = a.dependency_snapshot(None, "2026-12-17")
+    assert row["signal"] == expected
+    assert row["previous_pair_inventory"]["continuity"] == "ABSENT"
+
+
+def test_metrics_missing_denied_and_real_zero():
+    from infra.aws import epoch5_daily_audit as a
+    class Metrics:
+        def get_metric_statistics(self, **kw):
+            assert kw["Dimensions"][0]["Value"] == "stocklens-st-epoch5-paper-dark"
+            if kw["MetricName"] == "Invocations":
+                return dict(Datapoints=[])
+            if kw["MetricName"] == "Errors":
+                e = PermissionError("private")
+                e.response = {"Error":{"Code":"AccessDenied"}}
+                raise e
+            return dict(Datapoints=[dict(Timestamp=kw["StartTime"], Sum=0.0)])
+    assert a.writer_counts(Metrics(), "2026-12-17") == dict(
+        Invocations="NO_DATA", Errors="DENIED", Throttles=0)
+
+
+@pytest.mark.parametrize("day,missing", [("2026-12-16","signals/2026-12-15.json"),
+                                         ("2026-12-17","/sessions/2026-12-16.json")])
+def test_epoch5_missing_dependency_prevents_market_and_writes(monkeypatch, day, missing):
+    from datetime import datetime
+    from infra.aws import sl64_epoch5_prospective_runtime as runtime
+    from infra.aws import sl64_epoch5_immutable_store as store
+    monkeypatch.setenv("STOCKLENS_ST_FIRST_SESSION", "2026-11-24")
+    monkeypatch.setattr(runtime.adapter, "_approval", lambda *a: {})
+    monkeypatch.setattr(runtime, "resume_existing_paper_if_any", lambda *a: None)
+    def verified(s3, key):
+        if key.endswith(missing):
+            raise LookupError("missing dependency")
+        assert key == "signals/2026-12-16.json"
+        return dict(saved_utc=datetime.fromisoformat("2026-12-17T01:00:00+00:00"),
+                    payload=dict(mode="SHADOW_ONLY_NO_BROKER_ACTIONS",
+                    generated_at_utc="2026-12-16T23:00:00Z",
+                    execution_plan=dict(broker_actions_enabled=False),
+                    latest=dict(asof_date="2026-12-16")))
+    monkeypatch.setattr(runtime.adapter, "_verified", verified)
+    with pytest.raises(LookupError, match="missing dependency"):
+        runtime.run_current_session(object(), now=datetime.fromisoformat(day+"T21:42:00+00:00"),
+                                    market_fetch=lambda *a: pytest.fail("unexpected quote request"))

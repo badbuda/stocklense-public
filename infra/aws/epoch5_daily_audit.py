@@ -104,7 +104,76 @@ def remaining_inventory(s3, days):
     return rows
 
 
-def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count, prior_payload, later_days=()):
+def dependency_snapshot(s3, day):
+    """Only describe existing inputs. Do not infer historical invocation state."""
+    cal = calendar()
+    prior = cal.previous_session(day).date().isoformat()
+    result = {"session": day, "signal_session": prior}
+    key = "signals/" + prior + ".json"
+    try:
+        version = receipt_version(s3, key)
+        if version is None:
+            status = "ABSENT"
+        else:
+            doc, meta = reader.read(s3, key, version=version)
+            start = cal.session_close(prior).to_pydatetime()
+            end = cal.session_open(day).to_pydatetime()
+            generated, saved = (datetime.fromisoformat(v.replace("Z", "+00:00"))
+                                for v in (doc["generated_at_utc"], meta["saved_at_utc"]))
+            valid = (doc.get("mode") == "SHADOW_ONLY_NO_BROKER_ACTIONS"
+                     and doc["execution_plan"]["broker_actions_enabled"] is False
+                     and doc["latest"]["asof_date"] == prior
+                     and start <= generated <= saved < end)
+            status = "PINNED_PREOPEN" if valid else "INVALID_OR_LATE"
+            if receipt_version(s3, key) != version:
+                status = "UNKNOWN"
+    except Exception:
+        status = "UNKNOWN"
+    result["signal"] = status
+    if day != reader.FIRST:
+        result["previous_pair_inventory"] = remaining_inventory(s3, [prior])[0]
+    return result
+
+
+def writer_counts(cw, day):
+    """Count EOD Lambda metrics only. No datapoints never means zero."""
+    start = datetime.fromisoformat(day + "T21:00:00+00:00")
+    result = {}
+    for metric in ("Invocations", "Errors", "Throttles"):
+        try:
+            response = cw.get_metric_statistics(
+                Namespace="AWS/Lambda", MetricName=metric, Period=3600,
+                StartTime=start, EndTime=start + timedelta(hours=1), Statistics=["Sum"],
+                Dimensions=[{"Name": "FunctionName", "Value": "stocklens-st-epoch5-paper-dark"}])
+            points = response["Datapoints"]
+            result[metric] = "NO_DATA"
+            if points:
+                check(len(points) == 1 and points[0]["Timestamp"] == start, "METRIC_WINDOW")
+                n = points[0]["Sum"]
+                check(type(n) in (int, float) and math.isfinite(n) and n >= 0 and int(n) == n,
+                      "METRIC_COUNT")
+                result[metric] = int(n)
+        except Exception as exc:
+            code = getattr(exc, "response", {}).get("Error", {}).get("Code")
+            result[metric] = "DENIED" if code in ("AccessDenied", "AccessDeniedException") else "UNKNOWN"
+    return result
+
+
+def gap_evidence(s3, cw, days):
+    # Bound extra queries to the last five due sessions. Original audit still fails.
+    evidence = []
+    for day in days[-5:]:
+        try:
+            row = dependency_snapshot(s3, day)
+            row["writer_21_to_22_utc"] = writer_counts(cw, day)
+        except Exception:
+            row = {"session": day, "diagnostic": "UNKNOWN"}
+        evidence.append(row)
+    print("GAP_INPUTS_READ_ONLY", json.dumps(evidence, sort_keys=True))
+    return evidence
+
+
+def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count, prior_payload, later_days=(), cw=None):
     """Persist only verified prefix metadata, never manufacture a receipt."""
     try:
         return pair_versions(s3, day)
@@ -122,6 +191,8 @@ def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count,
                 "last_verified_nav_usd": prior_row["equity"] if prior_row else None,
                 "current_nav_usd": None,
             }
+            if cw is not None:
+                diagnostic["gap_inputs"] = gap_evidence(s3, cw, [day, *later_days])
             later = remaining_inventory(s3, later_days)
             diagnostic["later_sessions_inventory_only"] = later
             print("POST_GAP_INVENTORY_ONLY", json.dumps(later, sort_keys=True))
@@ -132,7 +203,7 @@ def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count,
         raise
 
 
-def audit(s3, now, *, report_folder=None, diagnostic_folder=None):
+def audit(s3, now, *, report_folder=None, diagnostic_folder=None, cw=None):
     observations = []
     slot = now.replace(hour=22, minute=0, second=0, microsecond=0)
     if slot > now:
@@ -147,7 +218,7 @@ def audit(s3, now, *, report_folder=None, diagnostic_folder=None):
         initial_versions = pair_versions_with_diagnostic(
             s3, day, diagnostic_folder=diagnostic_folder,
             verified_count=verified_count, prior_payload=prior_payload,
-            later_days=sessions[verified_count + 1:])
+            later_days=sessions[verified_count + 1:], cw=cw)
         summary = reader.paper(s3, day)
         check(summary and summary["execution_signal"]["session_date"] == prev, "MISSING_PAIR_OR_PRIOR_SIGNAL:" + day)
         p, pm = reader.read(s3, summary["key"], receipt=True, version=summary["version_id"])
@@ -203,7 +274,7 @@ if __name__ == "__main__":
     aws = boto3.Session(region_name="eu-central-1")
     now = datetime.now(timezone.utc)
     window_start = audit(aws.client("s3"), now, report_folder="st-paper-report",
-                         diagnostic_folder="st-paper-diagnostic")
+                         diagnostic_folder="st-paper-diagnostic", cw=aws.client("cloudwatch"))
     alarms = aws.client("cloudwatch").describe_alarms(AlarmNames=list(ALARMS))["MetricAlarms"]
     print("Alarm coverage from", window_start, "through", now,
           "continuous OK", alarm_coverage(alarms, window_start, now))
