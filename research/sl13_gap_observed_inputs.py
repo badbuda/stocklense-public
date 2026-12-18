@@ -66,7 +66,7 @@ def day_of(ts):
     return datetime.fromtimestamp(ts, NY).date().isoformat()
 
 
-def verify(symbol, day, yahoo, nasdaq):
+def chart_observation(symbol, day, yahoo):
     require(symbol in SYMBOLS, "UNSUPPORTED_SYMBOL")
     require(yahoo["chart"].get("error") is None, "YAHOO_CHART_ERROR")
     rr = yahoo["chart"]["result"]
@@ -80,23 +80,24 @@ def verify(symbol, day, yahoo, nasdaq):
     require(meta.get("instrumentType", "ETF") == "ETF", "NOT_ETF")
     require([day_of(ts) for ts in y["timestamp"]] == [day],
             "YAHOO_SINGLE_SESSION_MISMATCH")
-    require(datetime.fromtimestamp(y["timestamp"][0], NY).strftime("%H:%M:%S") == "09:30:00", "NOT_REGULAR_OPEN")
+    stamp = y["timestamp"][0]
+    require(meta.get("dataGranularity", "1d") == "1d", "NOT_DAILY")
+    cal = xcals.get_calendar("XNYS")
+    opening = int(cal.session_open(day).timestamp())
+    closing = int(cal.session_close(day).timestamp())
+    if stamp != opening:
+        # A same-day daily candle can carry the regular closing print.
+        regular = meta.get("currentTradingPeriod", {}).get("regular", {})
+        require(closing <= stamp <= closing + 60 and stamp == meta.get("regularMarketTime")
+                and regular.get("start") == opening and regular.get("end") == closing
+                and meta.get("dataGranularity") == "1d", "NOT_REGULAR_OPEN_OR_CLOSE")
     quote = y["indicators"]["quote"]
     require(len(quote) == 1 and len(quote[0]["close"]) == 1,
             "YAHOO_CLOSE_COUNT")
     yc = number(quote[0]["close"][0])
-    require(nasdaq.get("status", {}).get("rCode") == 200,
-            "NASDAQ_RESPONSE_NOT_SUCCESS")
-    d = nasdaq["data"]
-    require(d.get("totalRecords", 1) in (1, "1") and type(d.get("totalRecords")) is not bool,
-            "NASDAQ_TRUNCATED")
-    require(d.get("symbol") == symbol, "NASDAQ_SYMBOL_MISMATCH")
-    rows = d["tradesTable"]["rows"]
-    require(len(rows) == 1 and datetime.strptime(rows[0]["date"], "%m/%d/%Y").date().isoformat() == day,
-            "NASDAQ_SINGLE_SESSION_MISMATCH")
-    nc = number(rows[0]["close"])
-    require(nc == nc.quantize(Decimal("0.01")), "NASDAQ_SUBCENT")
-    require(abs(yc - nc) <= Decimal("0.01"), "DAILY_CLOSE_PROVIDER_MISMATCH")
+    if stamp != opening:
+        require(abs(yc-number(meta.get("regularMarketPrice"))) <= Decimal("0.005"),
+                "CLOSE_PRINT_MISMATCH")
     events = y.get("events", {})
     require(type(events) is dict and set(events) <= {"dividends", "splits", "capitalGains"},
             "UNKNOWN_CORPORATE_ACTION_SCHEMA")
@@ -116,6 +117,23 @@ def verify(symbol, day, yahoo, nasdaq):
                 require(ev.get("currency", "USD") == "USD", "NON_USD_DISTRIBUTION")
                 actions[kind] = str(number(ev["amount"]))
     require("capitalGains" not in actions, "CAPITAL_GAINS_DISTRIBUTION_REQUIRES_ACCOUNTING_REVIEW")
+    return yc, actions
+
+
+def verify(symbol, day, yahoo, nasdaq):
+    yc, actions = chart_observation(symbol, day, yahoo)
+    require(nasdaq.get("status", {}).get("rCode") == 200,
+            "NASDAQ_RESPONSE_NOT_SUCCESS")
+    d = nasdaq["data"]
+    require(d.get("totalRecords", 1) in (1, "1") and type(d.get("totalRecords")) is not bool,
+            "NASDAQ_TRUNCATED")
+    require(d.get("symbol") == symbol, "NASDAQ_SYMBOL_MISMATCH")
+    rows = d["tradesTable"]["rows"]
+    require(len(rows) == 1 and datetime.strptime(rows[0]["date"], "%m/%d/%Y").date().isoformat() == day,
+            "NASDAQ_SINGLE_SESSION_MISMATCH")
+    nc = number(rows[0]["close"])
+    require(nc == nc.quantize(Decimal("0.01")), "NASDAQ_SUBCENT")
+    require(abs(yc - nc) <= Decimal("0.01"), "DAILY_CLOSE_PROVIDER_MISMATCH")
     return {"symbol": symbol, "session": day, "yahoo_unadjusted_close": str(yc),
             "nasdaq_close": str(nc), "absolute_difference": str(abs(yc-nc)),
             "corporate_actions_yahoo_reported": actions,
@@ -217,6 +235,7 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
     require(0 < len(days) <= 5, "NO_COMPLETED_OR_TOO_MANY_GAP_SESSIONS")
     output.mkdir(parents=True, exist_ok=True)
     rows, errors, sources = [], [], []
+    single = []
     limited = {}
     failures = dict(yahoo=0, nasdaq=0)
     for day in days:
@@ -244,6 +263,14 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
                             limited[vendor] = "SKIPPED_AFTER_REPEATED_TIMEOUT"
                     errors.append({"session": day, "symbol": symbol, "source": vendor,
                                    "error": type(exc).__name__, "detail": str(exc)[:160]})
+            if "yahoo" in payloads and "nasdaq" not in payloads:
+                try:
+                    close, actions = chart_observation(symbol, day, payloads["yahoo"])
+                    single.append(dict(symbol=symbol, session=day, raw_close=str(close),
+                                       reported_actions=actions, eligible_for_accounting=False))
+                except Exception as exc:
+                    errors.append(dict(session=day, symbol=symbol, source="chart_validation",
+                                       error=type(exc).__name__, detail=str(exc)[:120]))
             if len(payloads) == 2:
                 try:
                     rows.append(verify(symbol, day, **payloads))
@@ -253,7 +280,7 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
     complete = not errors and len(rows) == len(days)*len(SYMBOLS)
     report = {"status": "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR" if complete else "GAP_INPUTS_BLOCKED",
               "checked_utc": now.isoformat(), "anchor_session": ANCHOR, "completed_gap_sessions": days,
-              "rows": rows, "errors": errors, "sources": sources,
+              "single_source_only": single, "rows": rows, "errors": errors, "sources": sources,
               "historical_receipts_created": False, "recovery_authorized": False,
               "independent_corporate_actions_verified": False, "current_paper_nav_verified": False}
     if diagnostic_fetch is not None:

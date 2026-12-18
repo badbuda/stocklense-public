@@ -166,3 +166,32 @@ def test_browser_challenge_stops_supplemental(tmp_path):
     result = a.supplemental(tmp_path,[DAY],lambda url:b"<!DOCTYPE html><html>")
     assert len(result)==1 and result[0]["detail"]=="HTML_NOT_CSV"
     assert not list(tmp_path.glob("*.csv"))
+
+
+@pytest.mark.parametrize("offset", [0, 1, 60, -1, 61])
+def test_daily_closing_stamp(offset):
+    y,n = fixture()
+    bar = y["chart"]["result"][0]
+    close = STAMP+390*60
+    bar["timestamp"] = [close+offset]
+    bar["meta"].update(regularMarketTime=close+offset, regularMarketPrice=630,
+        dataGranularity="1d", currentTradingPeriod={"regular":{"start":STAMP, "end":close}})
+    if 0 <= offset <= 60:
+        assert a.verify("QQQ",DAY,y,n)["nasdaq_close"] == "630.00"
+        bar["meta"]["regularMarketPrice"] = 629
+        with pytest.raises(ValueError, match="CLOSE_PRINT_MISMATCH"):
+            a.verify("QQQ",DAY,y,n)
+    else:
+        with pytest.raises(ValueError, match="NOT_REGULAR_OPEN_OR_CLOSE"):
+            a.verify("QQQ",DAY,y,n)
+
+
+def test_single_source_is_never_a_cross_check(tmp_path):
+    def fetch(url):
+        if "nasdaq" in url:
+            raise TimeoutError()
+        return json.dumps(fixture("TQQQ" if "TQQQ" in url else "QQQ")[0]).encode()
+    r = a.run(tmp_path, now=datetime(2026,12,17,12,tzinfo=timezone.utc), retrieve=fetch)
+    assert len(r["single_source_only"]) == 2 and r["rows"] == []
+    assert not any(x["eligible_for_accounting"] for x in r["single_source_only"])
+    assert r["status"] == "GAP_INPUTS_BLOCKED" and not r["recovery_authorized"]
