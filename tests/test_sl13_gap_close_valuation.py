@@ -164,3 +164,44 @@ def test_forward_wrong_lag_blocks(tmp_path):
     scenarios[1]["signal"]["payload"]["latest"]["asof_date"]="2026-12-16"
     with pytest.raises(ValueError,match="INVALID_LAG1_SCENARIO_SIGNAL"):
         run_continuation(tmp_path,anchor,scenarios)
+
+
+@pytest.mark.parametrize("change,reason", [
+    (dict(cash=9100), "ANCHOR_CASH_EXCEEDS_NAV"),
+    (dict(shares={"QQQ":0, "TQQQ":0}), "CASH_ONLY_NAV_MISMATCH"),
+    (dict(peak_equity=9500), "INVALID_ANCHOR_PEAK"),
+])
+def test_inconsistent_anchor(tmp_path, change, reason):
+    anchor,_ = setup(tmp_path)
+    anchor["state"].update(change)
+    with pytest.raises(ValueError, match=reason):
+        calculate(tmp_path,anchor)
+
+
+@pytest.mark.parametrize("field", ["current_paper_nav_verified", "historical_receipts_created",
+                                   "broker_orders", "independent_corporate_actions_verified"])
+def test_contradictory_flags(tmp_path, field):
+    anchor,report = setup(tmp_path)
+    report[field] = True
+    (tmp_path/"report.json").write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="CONFLICTING_REPORT_FLAGS"):
+        calculate(tmp_path,anchor)
+
+
+def test_zero_is_not_attestation(tmp_path):
+    anchor,report = setup(tmp_path)
+    report["rows"][0]["execution_minute_price_qualified"] = 0
+    (tmp_path/"report.json").write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="DERIVED_ROWS"):
+        calculate(tmp_path,anchor)
+
+
+@pytest.mark.parametrize("is_report", [True, False])
+def test_redirected_archive_file(tmp_path, is_report):
+    anchor,report = setup(tmp_path)
+    target = tmp_path/("report.json" if is_report else report["sources"][0]["file"])
+    copy = tmp_path/"alternate"
+    target.rename(copy)
+    target.symlink_to(copy)
+    with pytest.raises(ValueError, match="UNSAFE_"):
+        calculate(tmp_path,anchor)

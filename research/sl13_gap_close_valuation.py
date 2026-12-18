@@ -38,7 +38,13 @@ def utc(value):
 
 def value_gap(directory: Path, anchor: dict, *, now, resume_session: str):
     now = utc(now)
-    report = json.loads((directory / "report.json").read_bytes())
+    report_path = directory / "report.json"
+    need(not report_path.is_symlink() and report_path.is_file()
+         and report_path.stat().st_size <= 1_000_000, "UNSAFE_REPORT")
+    report = obs.decode(report_path.read_bytes())
+    need(all(report.get(k, False) is False for k in
+             ("historical_receipts_created", "current_paper_nav_verified",
+              "independent_corporate_actions_verified", "broker_orders")), "CONFLICTING_REPORT_FLAGS")
     need(report.get("status") == "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR"
          and report.get("errors") == []
          and report.get("recovery_authorized") is False,
@@ -52,7 +58,7 @@ def value_gap(directory: Path, anchor: dict, *, now, resume_session: str):
          "BAD_RESUME_SESSION")
     need(now < cal.session_open(resume_session).to_pydatetime(), "RESUME_OPEN_PASSED")
     days = [d.date().isoformat() for d in cal.sessions_in_range(obs.ANCHOR, resume_session)[1:-1]]
-    need(bool(days) and report["completed_gap_sessions"] == days,
+    need(0 < len(days) <= 5 and report["completed_gap_sessions"] == days,
          "GAP_SESSION_COVERAGE_MISMATCH")
     checked = utc(report["checked_utc"])
     need(checked <= now and all(cal.session_close(d).to_pydatetime()+timedelta(minutes=20) <= checked
@@ -69,13 +75,17 @@ def value_gap(directory: Path, anchor: dict, *, now, resume_session: str):
         need(source["url"] == expected[name], "SOURCE_URL_MISMATCH")
         retrieved = utc(source["retrieved_utc"])
         need(checked <= retrieved <= now, "SOURCE_RETRIEVAL_TIME_MISMATCH")
-        payload = (directory / name).read_bytes()
+        path = directory / name
+        need(not path.is_symlink() and path.is_file() and path.stat().st_size <= 1_000_000,
+             "UNSAFE_RAW_SOURCE")
+        payload = path.read_bytes()
         need(len(payload) <= 1_000_000
              and hashlib.sha256(payload).hexdigest() == source["sha256"], "RAW_SOURCE_HASH_MISMATCH")
-        raw[name] = json.loads(payload)
+        raw[name] = obs.decode(payload)
     rows = [obs.verify(s,d,raw[f"{d}_{s}_yahoo.json"],raw[f"{d}_{s}_nasdaq.json"])
             for d in days for s in obs.SYMBOLS]
-    need(rows == report["rows"], "DERIVED_ROWS_DO_NOT_MATCH_RAW")
+    need(rows == report["rows"] and all(r["corporate_action_independent_verification"] is False
+         and r["execution_minute_price_qualified"] is False for r in report["rows"]), "DERIVED_ROWS_DO_NOT_MATCH_RAW")
     state = anchor["state"]
     need(state["last_mark_session"] == obs.ANCHOR
          and set(state["shares"]) == set(obs.SYMBOLS)
@@ -85,7 +95,9 @@ def value_gap(directory: Path, anchor: dict, *, now, resume_session: str):
     initial = decimal(state["initial_equity"], positive=True)
     peak = decimal(state["peak_equity"], positive=True)
     last = decimal(state["last_equity"], positive=True)
-    need(peak >= last, "INVALID_ANCHOR_PEAK")
+    need(cash <= last, "ANCHOR_CASH_EXCEEDS_NAV")
+    need(any(state["shares"].values()) or cash == last, "CASH_ONLY_NAV_MISMATCH")
+    need(peak >= max(initial, last), "INVALID_ANCHOR_PEAK")
     shares = dict(state["shares"])
     marks = []
     for day in days:

@@ -28,3 +28,52 @@ def test_strict_daily_confirmation():
 def test_missing_or_disagreeing_daily_data_blocks(mutation,reason):
     with pytest.raises(ValueError,match=reason):
         r.strict_fetch(PRIOR,DAY,minute_fetch=market,daily_fetch=lambda s:mutation(daily(s)))
+
+
+def test_prior_must_be_adjacent():
+    with pytest.raises(ValueError, match="NONCONSECUTIVE"):
+        r.strict_fetch("2026-12-16", DAY, minute_fetch=market, daily_fetch=daily)
+
+
+@pytest.mark.parametrize("field,value,reason", [
+    ("prices_0931", 0, "INVALID_MARKET"),
+    ("prices_0932", float("inf"), "INVALID_MARKET"),
+    ("closes", True, "INVALID_MARKET"),
+    ("dividends", -1e-10, "INVALID_MARKET"),
+    ("split_ratios", 1e-10, "SPLIT_REVIEW"),
+])
+def test_minute_values(field, value, reason):
+    m = market()
+    getattr(m, field)["QQQ"] = value
+    with pytest.raises(ValueError, match=reason):
+        r.strict_fetch(PRIOR, DAY, minute_fetch=lambda *_: m, daily_fetch=daily)
+
+
+def test_extra_asset():
+    m = market()
+    m.closes["SPY"] = 100
+    with pytest.raises(ValueError, match="SYMBOL_SET"):
+        r.strict_fetch(PRIOR, DAY, minute_fetch=lambda *_: m, daily_fetch=daily)
+
+
+def test_unqualified_source():
+    from dataclasses import replace
+    m = replace(market(), source="DAILY_ADJUSTED")
+    with pytest.raises(ValueError, match="WRONG_SOURCE"):
+        r.strict_fetch(PRIOR, DAY, minute_fetch=lambda *_: m, daily_fetch=daily)
+
+
+@pytest.mark.parametrize("change,reason", [
+    (lambda f: f.assign(**{"Capital Gains": 1.2}), "CAPITAL_GAINS"),
+    (lambda f: f.assign(Dividends=False), "DAILY_ACTION_VALUES"),
+    (lambda f: pd.concat([f, f[["Close"]]], axis=1), "DUPLICATE_COLUMN"),
+])
+def test_ambiguous_daily(change, reason):
+    with pytest.raises(ValueError, match=reason):
+        r.strict_fetch(PRIOR, DAY, minute_fetch=market, daily_fetch=lambda s: change(daily(s)))
+
+
+def test_exact_cent_tolerance():
+    m = market()
+    m.closes["TQQQ"] = 44.01
+    assert r.strict_fetch(PRIOR, DAY, minute_fetch=lambda *_: m, daily_fetch=daily) == m

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
+import re
 import csv
 import io
 import hashlib
@@ -32,7 +33,25 @@ def require(ok, why):
         raise ValueError(why)
 
 
+def decode(raw):
+    def unique(pairs):
+        result = {}
+        for k, v in pairs:
+            require(k not in result, "DUPLICATE_JSON_FIELD")
+            result[k] = v
+        return result
+
+    def invalid(_):
+        raise ValueError("INVALID_JSON_CONSTANT")
+
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid,
+                      parse_float=Decimal)
+
+
 def number(v):
+    if isinstance(v, str):
+        require(re.fullmatch(r"\$?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?", v.strip()),
+                "INVALID_NUMERIC_FIELD")
     require(not isinstance(v, bool) and v is not None, "INVALID_NUMERIC_FIELD")
     try:
         d = Decimal(str(v).replace("$", "").replace(",", ""))
@@ -48,6 +67,7 @@ def day_of(ts):
 
 
 def verify(symbol, day, yahoo, nasdaq):
+    require(symbol in SYMBOLS, "UNSUPPORTED_SYMBOL")
     require(yahoo["chart"].get("error") is None, "YAHOO_CHART_ERROR")
     rr = yahoo["chart"]["result"]
     require(len(rr) == 1, "YAHOO_RESULT_COUNT")
@@ -55,8 +75,12 @@ def verify(symbol, day, yahoo, nasdaq):
     require(y["meta"]["symbol"] == symbol and
             y["meta"]["exchangeTimezoneName"] == "America/New_York",
             "YAHOO_SYMBOL_OR_TZ_MISMATCH")
+    meta = y["meta"]
+    require(meta.get("currency", "USD") == "USD", "NON_USD_QUOTE")
+    require(meta.get("instrumentType", "ETF") == "ETF", "NOT_ETF")
     require([day_of(ts) for ts in y["timestamp"]] == [day],
             "YAHOO_SINGLE_SESSION_MISMATCH")
+    require(datetime.fromtimestamp(y["timestamp"][0], NY).strftime("%H:%M:%S") == "09:30:00", "NOT_REGULAR_OPEN")
     quote = y["indicators"]["quote"]
     require(len(quote) == 1 and len(quote[0]["close"]) == 1,
             "YAHOO_CLOSE_COUNT")
@@ -64,11 +88,14 @@ def verify(symbol, day, yahoo, nasdaq):
     require(nasdaq.get("status", {}).get("rCode") == 200,
             "NASDAQ_RESPONSE_NOT_SUCCESS")
     d = nasdaq["data"]
+    require(d.get("totalRecords", 1) in (1, "1") and type(d.get("totalRecords")) is not bool,
+            "NASDAQ_TRUNCATED")
     require(d.get("symbol") == symbol, "NASDAQ_SYMBOL_MISMATCH")
     rows = d["tradesTable"]["rows"]
     require(len(rows) == 1 and datetime.strptime(rows[0]["date"], "%m/%d/%Y").date().isoformat() == day,
             "NASDAQ_SINGLE_SESSION_MISMATCH")
     nc = number(rows[0]["close"])
+    require(nc == nc.quantize(Decimal("0.01")), "NASDAQ_SUBCENT")
     require(abs(yc - nc) <= Decimal("0.01"), "DAILY_CLOSE_PROVIDER_MISMATCH")
     events = y.get("events", {})
     require(type(events) is dict and set(events) <= {"dividends", "splits", "capitalGains"},
@@ -80,8 +107,13 @@ def verify(symbol, day, yahoo, nasdaq):
         for ev in group.values():
             require(type(ev) is dict and day_of(ev["date"]) == day, "ACTION_DATE_MISMATCH")
             if kind == "splits":
-                actions[kind] = str(number(ev["numerator"]) / number(ev["denominator"]))
+                ratio = number(ev["numerator"]) / number(ev["denominator"])
+                if "splitRatio" in ev:
+                    left, right = ev["splitRatio"].split(":")
+                    require(number(left)/number(right) == ratio, "SPLIT_RATIO_CONFLICT")
+                actions[kind] = str(ratio)
             else:
+                require(ev.get("currency", "USD") == "USD", "NON_USD_DISTRIBUTION")
                 actions[kind] = str(number(ev["amount"]))
     require("capitalGains" not in actions, "CAPITAL_GAINS_DISTRIBUTION_REQUIRES_ACCOUNTING_REVIEW")
     return {"symbol": symbol, "session": day, "yahoo_unadjusted_close": str(yc),
@@ -106,7 +138,7 @@ def fetch(url):
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
         "Accept": "application/json", "Origin": "https://www.nasdaq.com",
         "Referer": "https://www.nasdaq.com/"})
-    with urllib.request.urlopen(req, timeout=20) as response:
+    with urllib.request.urlopen(req, timeout=8) as response:
         data = response.read(1_000_001)
     require(len(data) <= 1_000_000, "VENDOR_RESPONSE_TOO_LARGE")
     return data
@@ -161,7 +193,8 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
     require(0 < len(days) <= 5, "NO_COMPLETED_OR_TOO_MANY_GAP_SESSIONS")
     output.mkdir(parents=True, exist_ok=True)
     rows, errors, sources = [], [], []
-    limited = set()
+    limited = {}
+    failures = dict(yahoo=0, nasdaq=0)
     for day in days:
         for symbol in SYMBOLS:
             payloads = {}
@@ -169,17 +202,22 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
                 try:
                     if vendor in limited:
                         errors.append(dict(session=day, symbol=symbol, source=vendor,
-                                           error="SKIPPED_AFTER_HTTP_429"))
+                                           error=limited[vendor]))
                         continue
                     raw = retrieve(url)
                     name = f"{day}_{symbol}_{vendor}.json"
                     (output / name).write_bytes(raw)
                     sources.append({"file": name, "url": url, "sha256": hashlib.sha256(raw).hexdigest(),
                                     "retrieved_utc": datetime.now(timezone.utc).isoformat()})
-                    payloads[vendor] = json.loads(raw)
+                    payloads[vendor] = decode(raw)
+                    failures[vendor] = 0
                 except Exception as exc:
                     if getattr(exc, "code", None) == 429:
-                        limited.add(vendor)
+                        limited[vendor] = "SKIPPED_AFTER_HTTP_429"
+                    elif isinstance(getattr(exc, "reason", exc), TimeoutError):
+                        failures[vendor] += 1
+                        if failures[vendor] >= 2:
+                            limited[vendor] = "SKIPPED_AFTER_REPEATED_TIMEOUT"
                     errors.append({"session": day, "symbol": symbol, "source": vendor,
                                    "error": type(exc).__name__, "detail": str(exc)[:160]})
             if len(payloads) == 2:
