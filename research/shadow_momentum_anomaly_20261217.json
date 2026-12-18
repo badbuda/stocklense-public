@@ -1,0 +1,68 @@
+{
+  "anomaly_cleared": false,
+  "archive_sha256": "c50430236a277a99cdee45b8ace1695714bbd83b1a1176d611e72b2962b04a87",
+  "current_252_session_close": 608.8890991210938,
+  "current_base_session": "2025-12-16",
+  "execution_authorized": false,
+  "guard_changed": false,
+  "historical_alerts_are_not_validated_false_positives": true,
+  "historical_check_sessions": 3926,
+  "history_bands": {
+    "abs_mom_5_to_10pp": {
+      "absolute_changes_ge_10pp": 1,
+      "relative_alerts": 7,
+      "sessions": 413
+    },
+    "abs_mom_at_least_10pp": {
+      "absolute_changes_ge_10pp": 16,
+      "relative_alerts": 1,
+      "sessions": 3137
+    },
+    "abs_mom_below_5pp": {
+      "absolute_changes_ge_10pp": 1,
+      "relative_alerts": 64,
+      "sessions": 376
+    }
+  },
+  "independent_vendor_verified": false,
+  "momentum_change_pp": 4.464478512754799,
+  "momentum_current": 0.09607811276599865,
+  "momentum_previous": 0.051433327638450654,
+  "numerator_effect_pp": 4.681705777051672,
+  "previous_252_session_close": 607.6847534179688,
+  "previous_base_session": "2025-12-15",
+  "previous_session": "2026-12-16",
+  "qqq_adjusted_daily_return": 0.04452689156778877,
+  "reconstructed_guard": {
+    "close": {
+      "blocks": false,
+      "effective_limit": 0.15,
+      "relative_change": 0.044526891567788864
+    },
+    "mom12": {
+      "blocks": true,
+      "effective_limit": 0.8122729943070468,
+      "relative_change": 0.8680067970693846
+    },
+    "sma200": {
+      "blocks": false,
+      "effective_limit": 0.02,
+      "relative_change": 0.00042812296394112914
+    },
+    "sma50": {
+      "blocks": false,
+      "effective_limit": 0.05,
+      "relative_change": 0.002651857838339679
+    },
+    "vol20": {
+      "blocks": false,
+      "effective_limit": 0.75,
+      "relative_change": 0.0720157342404698
+    }
+  },
+  "relative_change": 0.8680127687124862,
+  "rolling_base_effect_pp": -0.2172272642968709,
+  "session": "2026-12-17",
+  "status": "SAME_VENDOR_MOMENTUM_JUMP_REPRODUCED_NOT_CLEARED",
+  "tqqq_adjusted_daily_return": 0.1333332773788456
+}

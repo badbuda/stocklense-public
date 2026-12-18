@@ -82,3 +82,20 @@ export function stagingSnapshot(rows,now=new Date()){
    evidenceScope:'S3_OBJECT_VERSION_SHA_BOUND_NOT_FULL_CHAIN_NOT_BROKER'
  };
 }
+
+
+// Epoch5 dates include weekdays that may not be exchange sessions. A
+// versioned same-day signal establishes a completed session; an invalid
+// or partial receipt is also explicit evidence of an unresolved problem.
+// Never infer a holiday gap just from a missing weekday with no signal.
+export function epoch5ReceiptStatus(rows){
+ if(!Array.isArray(rows))throw Error('INVALID_EPOCH5_WINDOW');
+ const recorded=rows.filter(x=>x.paper_status==='SHA_BOUND_SINGLE_VENDOR_MODELED'&&x.paper);
+ const lastRecorded=recorded.at(-1)||null;
+ const unresolved=rows.filter(x=>x.paper_status==='INVALID_OR_PARTIAL_EVIDENCE'||
+   (x.paper_status==='NO_RECEIPT'&&x.signal&&x.signal.session_date===x.session_date));
+ return {lastRecorded,unresolvedSessions:unresolved.map(x=>x.session_date),
+   currentPaper:unresolved.length?null:lastRecorded,
+   status:unresolved.length?'PAPER_GAP_UNRESOLVED':lastRecorded?'LAST_DOCUMENTED_ONLY':'NO_VERIFIED_PAPER',
+   fullChainVerified:false};
+}
