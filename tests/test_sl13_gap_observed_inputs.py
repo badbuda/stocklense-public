@@ -195,3 +195,36 @@ def test_single_source_is_never_a_cross_check(tmp_path):
     assert len(r["single_source_only"]) == 2 and r["rows"] == []
     assert not any(x["eligible_for_accounting"] for x in r["single_source_only"])
     assert r["status"] == "GAP_INPUTS_BLOCKED" and not r["recovery_authorized"]
+
+
+@pytest.mark.parametrize("problem", ["duplicate","symbol","missing","invalid","reference"])
+def test_independent_evidence_rejects(problem):
+    row = dict(date=DAY,low=620,close=630,high=640)
+    doc = dict(symbol="QQQ", data=[row])
+    prices = {("QQQ",DAY): "630.00"}
+    if problem=="duplicate": doc["data"].append(row)
+    if problem=="symbol": doc["symbol"]="TQQQ"
+    if problem=="missing": row["date"]="2026-12-15"
+    if problem=="invalid": row["close"]=650
+    if problem=="reference": prices.clear()
+    with pytest.raises(ValueError):
+        a.exchange_check(json.dumps(doc).encode(),"QQQ",[DAY],prices)
+
+
+@pytest.mark.parametrize("missing,close,blocked",[(True,630,True),(False,630,False),(False,629,True)])
+def test_exchange_cannot_override_missing_or_conflicting_inputs(tmp_path,missing,close,blocked):
+    def symbol(url):
+        return "TQQQ" if "TQQQ" in url else "QQQ"
+    def fetch(url):
+        if missing and "nasdaq" in url:
+            raise TimeoutError()
+        return json.dumps(fixture(symbol(url))[int("nasdaq" in url)]).encode()
+    def exchange(url):
+        return json.dumps(dict(symbol=symbol(url), data=[
+            dict(date=DAY,low=620,high=640,close=close)])).encode()
+    report = a.run(tmp_path, now=datetime(2026,12,17,12,tzinfo=timezone.utc),
+                   retrieve=fetch, exchange=exchange)
+    assert (report["status"]=="GAP_INPUTS_BLOCKED") is blocked
+    assert len(report["exchange_diagnostic"])==2
+    assert all(r["matched"] == (close==630) for r in report["exchange_diagnostic"])
+    assert report["recovery_authorized"] is False

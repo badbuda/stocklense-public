@@ -226,7 +226,62 @@ def supplemental(output, days, retrieve):
     return observations
 
 
-def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
+def exchange_check(raw, symbol, days, prices):
+    doc = decode(raw)
+    require(doc.get("symbol") == symbol, "CBOE_SYMBOL_MISMATCH")
+    rows = doc["data"]
+    require(isinstance(rows, list) and rows, "CBOE_EMPTY")
+    observed = {}
+    for row in rows:
+        day = row["date"]
+        if day not in days:
+            continue
+        require(day not in observed, "CBOE_DUPLICATE")
+        low, close, high = (number(row[k]) for k in ("low", "close", "high"))
+        require(low <= close <= high, "CBOE_BAR")
+        observed[day] = close
+    require(set(observed) == set(days), "CBOE_INCOMPLETE")
+    pairs = []
+    for day in days:
+        require((symbol, day) in prices, "MISSING_YAHOO_REFERENCE")
+        delta = abs(observed[day] - number(prices[symbol, day]))
+        pairs.append(dict(session=day, close=str(observed[day]), delta=str(delta),
+                          within_cent=delta <= Decimal("0.01")))
+    return pairs
+
+
+def exchange_snapshot(output, report, retrieve):
+    days = report["completed_gap_sessions"]
+    prices = {(r["symbol"], r["session"]): r["raw_close"] for r in report["single_source_only"]}
+    prices.update({(r["symbol"], r["session"]): r["yahoo_unadjusted_close"] for r in report["rows"]})
+    checks = []
+    for symbol in SYMBOLS:
+        url = "https://cdn.cboe.com/api/global/delayed_quotes/charts/historical/"+symbol+".json"
+        item = dict(symbol=symbol, url=url, eligible_for_accounting=False)
+        checks.append(item)
+        try:
+            raw = retrieve(url)
+            name = symbol+"_cboe.json"
+            (output/name).write_bytes(raw)
+            item.update(file=name, sha256=hashlib.sha256(raw).hexdigest(),
+                        retrieved_utc=datetime.now(timezone.utc).isoformat())
+            item["pairs"] = exchange_check(raw, symbol, days, prices)
+            item["matched"] = all(r["within_cent"] for r in item["pairs"])
+        except Exception as exc:
+            item.update(error=type(exc).__name__, detail=str(exc)[:120])
+            if getattr(exc, "code", None) == 429:
+                break
+    return checks
+
+
+def exchange_fetch(url):
+    with urllib.request.urlopen(url, timeout=15) as response:
+        data = response.read(5_000_001)
+    require(len(data) <= 5_000_000, "CBOE_SIZE")
+    return data
+
+
+def run(output, *, now, retrieve=fetch, diagnostic_fetch=None, exchange=None):
     require(now.tzinfo is not None, "AWARE_CLOCK_REQUIRED")
     now = now.astimezone(timezone.utc)
     cal = xcals.get_calendar("XNYS")
@@ -283,6 +338,11 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
               "single_source_only": single, "rows": rows, "errors": errors, "sources": sources,
               "historical_receipts_created": False, "recovery_authorized": False,
               "independent_corporate_actions_verified": False, "current_paper_nav_verified": False}
+    if exchange is not None:
+        report["exchange_diagnostic"] = exchange_snapshot(output, report, exchange)
+        if any(x.get("matched") is False for x in report["exchange_diagnostic"]):
+            report["errors"].append(dict(source="CBOE", error="CLOSE_DISAGREEMENT"))
+            report["status"] = "GAP_INPUTS_BLOCKED"
     if diagnostic_fetch is not None:
         report["supplemental_only"] = supplemental(output, days, diagnostic_fetch)
     (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
@@ -293,6 +353,6 @@ if __name__ == "__main__":
     import sys
     report = run(Path("sl13-gap-observed"), now=datetime.now(timezone.utc),
                  retrieve=client_fetch if "--project-client" in sys.argv else fetch,
-                 diagnostic_fetch=fetch)
+                 exchange=exchange_fetch)
     print(json.dumps(report, sort_keys=True))
     sys.exit(0 if report["status"] == "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR" else 2)
