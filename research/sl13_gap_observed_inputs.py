@@ -144,8 +144,30 @@ def fetch(url):
     return data
 
 
+def client_fetch(url, *, client=None):
+    """Archive original chart bytes via the project's pinned Yahoo client."""
+    if urllib.parse.urlsplit(url).hostname != "query1.finance.yahoo.com":
+        return fetch(url)
+    if client is None:
+        from yfinance.data import YfData
+        client = YfData()
+    try:
+        response = client.get(url=url, timeout=8)
+    except Exception as exc:
+        if type(exc).__name__ == "YFRateLimitError":
+            from urllib.error import HTTPError
+            raise HTTPError(url, 429, "rate limited", {}, None) from exc
+        raise ValueError("CHART_TRANSPORT_"+type(exc).__name__) from None
+    if response.status_code != 200:
+        from urllib.error import HTTPError
+        raise HTTPError(url, response.status_code, "chart request failed", {}, None)
+    require(len(response.content) <= 1_000_000, "VENDOR_RESPONSE_TOO_LARGE")
+    return response.content
+
+
 def csv_observations(raw, days):
     # Stooq may adjust historical bars. Never substitute for a raw close.
+    require(not raw.lstrip().lower().startswith((b"<!doctype html", b"<html")), "HTML_NOT_CSV")
     rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), strict=True)
     require(next(rows, []) == ["Date", "Open", "High", "Low", "Close", "Volume"],
             "CSV_SCHEMA")
@@ -172,6 +194,8 @@ def supplemental(output, days, retrieve):
         try:
             raw = retrieve(url)
             name = symbol+"_stooq.csv"
+            if raw.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+                name += ".txt"
             (output / name).write_bytes(raw)
             item.update(file=name, sha256=hashlib.sha256(raw).hexdigest(),
                         retrieved_utc=datetime.now(timezone.utc).isoformat())
@@ -179,7 +203,7 @@ def supplemental(output, days, retrieve):
         except Exception as exc:
             item["error"] = type(exc).__name__
             item["detail"] = str(exc)[:120]
-            if getattr(exc, "code", None) == 429:
+            if getattr(exc, "code", None) == 429 or str(exc) == "HTML_NOT_CSV":
                 break
     return observations
 
@@ -240,6 +264,8 @@ def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
 
 if __name__ == "__main__":
     import sys
-    report = run(Path("sl13-gap-observed"), now=datetime.now(timezone.utc), diagnostic_fetch=fetch)
+    report = run(Path("sl13-gap-observed"), now=datetime.now(timezone.utc),
+                 retrieve=client_fetch if "--project-client" in sys.argv else fetch,
+                 diagnostic_fetch=fetch)
     print(json.dumps(report, sort_keys=True))
     sys.exit(0 if report["status"] == "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR" else 2)

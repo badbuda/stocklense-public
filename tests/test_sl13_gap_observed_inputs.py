@@ -138,3 +138,31 @@ def test_stop_after_two_timeouts_per_source(tmp_path):
     assert len(calls) == 4 and len(r["errors"]) == 12
     assert r["errors"][-1]["error"] == "SKIPPED_AFTER_REPEATED_TIMEOUT"
     assert r["status"] == "GAP_INPUTS_BLOCKED"
+
+
+def test_client_preserves_raw_response():
+    from types import SimpleNamespace
+    body = b'{"chart":  {}}'
+    client = SimpleNamespace(get=lambda **kw: SimpleNamespace(status_code=200, content=body))
+    assert a.client_fetch(a.urls("QQQ",DAY)["yahoo"], client=client) == body
+
+
+def test_client_limit_stops_later_calls(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    calls = []
+    class YFRateLimitError(Exception): pass
+    def get(**kw):
+        calls.append(kw)
+        raise YFRateLimitError()
+    monkeypatch.setattr(a, "fetch", lambda url: b'{}')
+    def retrieve(url):
+        return a.client_fetch(url,client=SimpleNamespace(get=get))
+    out = a.run(tmp_path, now=datetime(2026,12,18,22,tzinfo=timezone.utc), retrieve=retrieve)
+    assert len(calls)==1 and out["status"]=="GAP_INPUTS_BLOCKED"
+    assert sum(e["error"]=="SKIPPED_AFTER_HTTP_429" for e in out["errors"])==5
+
+
+def test_browser_challenge_stops_supplemental(tmp_path):
+    result = a.supplemental(tmp_path,[DAY],lambda url:b"<!DOCTYPE html><html>")
+    assert len(result)==1 and result[0]["detail"]=="HTML_NOT_CSV"
+    assert not list(tmp_path.glob("*.csv"))

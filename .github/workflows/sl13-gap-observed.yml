@@ -16,9 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --quiet exchange-calendars==4.13.2 pytest
+      - run: python -m pip install --quiet -r requirements.txt pytest
       - run: python -m pytest -q tests/test_sl13_gap_observed_inputs.py
-      - run: python -m research.sl13_gap_observed_inputs
+      - run: python -m research.sl13_gap_observed_inputs --project-client
       - name: Archive raw observed input evidence and any blocker
         if: always()
         uses: actions/upload-artifact@v4
