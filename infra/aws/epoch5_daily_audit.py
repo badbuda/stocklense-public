@@ -111,8 +111,22 @@ def dependency_snapshot(s3, day):
     result = {"session": day, "signal_session": prior}
     key = "signals/" + prior + ".json"
     try:
-        version = receipt_version(s3, key)
-        if version is None:
+        current_only = False
+        try:
+            version = receipt_version(s3, key)
+        except Exception as err:
+            code = str(getattr(err, "response", {}).get("Error", {}).get("Code", ""))
+            if code not in ("403", "AccessDenied"):
+                raise
+            # Separate current-key evidence from historical inventory. The portal
+            # reader returns None only after a complete exact-prefix listing.
+            result["signal_inventory"] = "DENIED"
+            current_only = True
+            current = reader.read(s3, key)
+            version = None if current is None else current[1]["version_id"]
+        if version is None and current_only:
+            status = "NO_CURRENT_KEY"
+        elif version is None:
             status = "ABSENT"
         else:
             doc, meta = reader.read(s3, key, version=version)
@@ -125,7 +139,13 @@ def dependency_snapshot(s3, day):
                      and doc["latest"]["asof_date"] == prior
                      and start <= generated <= saved < end)
             status = "PINNED_PREOPEN" if valid else "INVALID_OR_LATE"
-            if receipt_version(s3, key) != version:
+            if current_only:
+                latest = reader.read(s3, key)
+                if not latest or latest[1]["version_id"] != version:
+                    status = "UNKNOWN"
+                elif valid:
+                    status = "CURRENT_PREOPEN_ONLY"
+            elif receipt_version(s3, key) != version:
                 status = "UNKNOWN"
     except Exception:
         status = "UNKNOWN"
