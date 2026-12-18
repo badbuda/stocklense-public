@@ -197,34 +197,86 @@ def test_single_source_is_never_a_cross_check(tmp_path):
     assert r["status"] == "GAP_INPUTS_BLOCKED" and not r["recovery_authorized"]
 
 
-@pytest.mark.parametrize("problem", ["duplicate","symbol","missing","invalid","reference"])
-def test_independent_evidence_rejects(problem):
-    row = dict(date=DAY,low=620,close=630,high=640)
-    doc = dict(symbol="QQQ", data=[row])
-    prices = {("QQQ",DAY): "630.00"}
-    if problem=="duplicate": doc["data"].append(row)
-    if problem=="symbol": doc["symbol"]="TQQQ"
-    if problem=="missing": row["date"]="2026-12-15"
-    if problem=="invalid": row["close"]=650
-    if problem=="reference": prices.clear()
-    with pytest.raises(ValueError):
-        a.exchange_check(json.dumps(doc).encode(),"QQQ",[DAY],prices)
+# Yahoo values and raw artifact hashes from GitHub Actions 50391997880.
+ARCHIVED = [
+  [
+    "2026-12-16",
+    "QQQ",
+    "638.9400024414062",
+    "c5055d7ca56751e3a2ef7a01893314d59c1951a3edd3c126127b466dd66d1a3a"
+  ],
+  [
+    "2026-12-16",
+    "TQQQ",
+    "45.45000076293945",
+    "102e94fd310bafdc1dea2b22a376fa1b277b2bee8201ffa4bd1a8d336aa381f5"
+  ],
+  [
+    "2026-12-17",
+    "QQQ",
+    "667.3900146484375",
+    "9c492732381c9e585a17fc94aa64ce7cc00d6a113130b77f84a6a6f4cb4e27d5"
+  ],
+  [
+    "2026-12-17",
+    "TQQQ",
+    "51.5099983215332",
+    "c0ead175b445b37db0cba9108f6425651d9b355b0271ee1f32a820ce15e14e80"
+  ],
+  [
+    "2026-12-18",
+    "QQQ",
+    "677.9000244140625",
+    "945e28db082e7d9fb4262a87f3d812f4287a93358e53ae20e4b16695d6386a59"
+  ],
+  [
+    "2026-12-18",
+    "TQQQ",
+    "53.880001068115234",
+    "b285a1c60f2105cd9961fe501c78215ec444710ebcb323a1218b80f60d260c0a"
+  ]
+]
 
 
-@pytest.mark.parametrize("missing,close,blocked",[(True,630,True),(False,630,False),(False,629,True)])
-def test_exchange_cannot_override_missing_or_conflicting_inputs(tmp_path,missing,close,blocked):
-    def symbol(url):
-        return "TQQQ" if "TQQQ" in url else "QQQ"
+def reference_report():
+    return dict(completed_gap_sessions=list(a.REFERENCE_DAYS), rows=[],
+                single_source_only=[dict(session=d, symbol=s, raw_close=v)
+                                    for d,s,v,_ in ARCHIVED])
+
+
+def test_independent_closes_december():
+    x = a.independent_closes(reference_report())
+    assert x["matched"] == 6 and x["all_requested_covered"]
+    for key in ("independent_actions_verified", "recovery_authorized",
+                "execution_verified", "current_paper_nav_verified"):
+        assert x[key] is False
+
+
+@pytest.mark.parametrize("change", ["cent","missing","later","duplicate","symbol","half_cent"])
+def test_independent_closes_failures(change):
+    r = reference_report()
+    rows = r["single_source_only"]
+    if change == "missing": rows.pop()
+    if change == "later": r["completed_gap_sessions"].append("2026-12-21")
+    if change == "cent": rows[0]["raw_close"]="638.93"
+    if change == "half_cent": rows[0]["raw_close"]="638.945"
+    if change == "symbol": rows[0]["symbol"]="SPY"
+    if change == "duplicate": rows.append(rows[0])
+    if change in ("duplicate","symbol"):
+        with pytest.raises(ValueError):
+            a.independent_closes(r)
+    else:
+        assert not a.independent_closes(r)["all_requested_covered"]
+
+
+def test_crosscheck_does_not_approve_missing_nasdaq(tmp_path):
     def fetch(url):
-        if missing and "nasdaq" in url:
+        if "nasdaq" in url:
             raise TimeoutError()
-        return json.dumps(fixture(symbol(url))[int("nasdaq" in url)]).encode()
-    def exchange(url):
-        return json.dumps(dict(symbol=symbol(url), data=[
-            dict(date=DAY,low=620,high=640,close=close)])).encode()
-    report = a.run(tmp_path, now=datetime(2026,12,17,12,tzinfo=timezone.utc),
-                   retrieve=fetch, exchange=exchange)
-    assert (report["status"]=="GAP_INPUTS_BLOCKED") is blocked
-    assert len(report["exchange_diagnostic"])==2
-    assert all(r["matched"] == (close==630) for r in report["exchange_diagnostic"])
-    assert report["recovery_authorized"] is False
+        y,_ = fixture("TQQQ" if "TQQQ" in url else "QQQ")
+        return json.dumps(y).encode()
+    r = a.run(tmp_path, now=datetime(2026,12,17,12,tzinfo=timezone.utc),
+              retrieve=fetch, compare_reference=True)
+    assert r["status"]=="GAP_INPUTS_BLOCKED"
+    assert any(e.get("error")=="CLOSE_DISAGREEMENT" for e in r["errors"])
+    assert not r["recovery_authorized"] and not r["current_paper_nav_verified"]
