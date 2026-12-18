@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
+import csv
+import io
 import hashlib
 import json
 from pathlib import Path
@@ -110,7 +112,47 @@ def fetch(url):
     return data
 
 
-def run(output, *, now, retrieve=fetch):
+def csv_observations(raw, days):
+    # Stooq may adjust historical bars. Never substitute for a raw close.
+    rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), strict=True)
+    require(next(rows, []) == ["Date", "Open", "High", "Low", "Close", "Volume"],
+            "CSV_SCHEMA")
+    result = {}
+    for row in rows:
+        require(len(row) == 6 and row[0] in days and row[0] not in result, "CSV_SESSION")
+        require(all(v.isascii() and v.replace(".", "", 1).isdigit() for v in row[1:]), "CSV_FIELD")
+        op, high, low, close, volume = map(number, row[1:])
+        require(low <= min(op, close) <= max(op, close) <= high and volume == int(volume), "CSV_BAR")
+        result[row[0]] = str(close)
+    require(set(result) == set(days), "CSV_INCOMPLETE")
+    return result
+
+
+def supplemental(output, days, retrieve):
+    observations = []
+    for symbol in SYMBOLS:
+        query = urllib.parse.urlencode(dict(s=symbol.lower()+".us", i="d",
+            d1=days[0].replace("-", ""), d2=days[-1].replace("-", "")))
+        url = "https://stooq.com/q/d/l/?" + query
+        item = dict(requested_symbol=symbol, url=url, eligible_for_accounting=False,
+                    adjustment_basis="UNKNOWN", symbol_in_payload=False)
+        observations.append(item)
+        try:
+            raw = retrieve(url)
+            name = symbol+"_stooq.csv"
+            (output / name).write_bytes(raw)
+            item.update(file=name, sha256=hashlib.sha256(raw).hexdigest(),
+                        retrieved_utc=datetime.now(timezone.utc).isoformat())
+            item["closes"] = csv_observations(raw, days)
+        except Exception as exc:
+            item["error"] = type(exc).__name__
+            item["detail"] = str(exc)[:120]
+            if getattr(exc, "code", None) == 429:
+                break
+    return observations
+
+
+def run(output, *, now, retrieve=fetch, diagnostic_fetch=None):
     require(now.tzinfo is not None, "AWARE_CLOCK_REQUIRED")
     now = now.astimezone(timezone.utc)
     cal = xcals.get_calendar("XNYS")
@@ -119,11 +161,16 @@ def run(output, *, now, retrieve=fetch):
     require(0 < len(days) <= 5, "NO_COMPLETED_OR_TOO_MANY_GAP_SESSIONS")
     output.mkdir(parents=True, exist_ok=True)
     rows, errors, sources = [], [], []
+    limited = set()
     for day in days:
         for symbol in SYMBOLS:
             payloads = {}
             for vendor, url in urls(symbol, day).items():
                 try:
+                    if vendor in limited:
+                        errors.append(dict(session=day, symbol=symbol, source=vendor,
+                                           error="SKIPPED_AFTER_HTTP_429"))
+                        continue
                     raw = retrieve(url)
                     name = f"{day}_{symbol}_{vendor}.json"
                     (output / name).write_bytes(raw)
@@ -131,6 +178,8 @@ def run(output, *, now, retrieve=fetch):
                                     "retrieved_utc": datetime.now(timezone.utc).isoformat()})
                     payloads[vendor] = json.loads(raw)
                 except Exception as exc:
+                    if getattr(exc, "code", None) == 429:
+                        limited.add(vendor)
                     errors.append({"session": day, "symbol": symbol, "source": vendor,
                                    "error": type(exc).__name__, "detail": str(exc)[:160]})
             if len(payloads) == 2:
@@ -145,12 +194,14 @@ def run(output, *, now, retrieve=fetch):
               "rows": rows, "errors": errors, "sources": sources,
               "historical_receipts_created": False, "recovery_authorized": False,
               "independent_corporate_actions_verified": False, "current_paper_nav_verified": False}
+    if diagnostic_fetch is not None:
+        report["supplemental_only"] = supplemental(output, days, diagnostic_fetch)
     (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")
     return report
 
 
 if __name__ == "__main__":
     import sys
-    report = run(Path("sl13-gap-observed"), now=datetime.now(timezone.utc))
+    report = run(Path("sl13-gap-observed"), now=datetime.now(timezone.utc), diagnostic_fetch=fetch)
     print(json.dumps(report, sort_keys=True))
     sys.exit(0 if report["status"] == "DAILY_CLOSES_CROSS_CHECKED_ACTIONS_SINGLE_VENDOR" else 2)

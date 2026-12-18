@@ -56,3 +56,35 @@ def test_network_failure_is_not_zero_return(tmp_path):
     assert report["status"]=="GAP_INPUTS_BLOCKED"
     assert len(report["errors"])==4
     assert report["rows"]==[]
+
+
+HEADER = b"Date,Open,High,Low,Close,Volume\n"
+BAR = b"2026-12-16,620,640,615,630,1000\n"
+
+
+@pytest.mark.parametrize("raw", [HEADER, b"No data", HEADER+BAR+BAR,
+    HEADER+BAR.replace(b"16,", b"15,"), HEADER+BAR.replace(b"640", b"610"),
+    HEADER+BAR.replace(b"630", b"NaN"), HEADER+BAR.replace(b"1000", b"0")])
+def test_reject_wrong_csv(raw):
+    with pytest.raises(ValueError):
+        a.csv_observations(raw, [DAY])
+
+
+def test_csv_does_not_unlock_and_rate_limit_is_per_vendor(tmp_path):
+    from urllib.error import HTTPError
+    calls = []
+    def fetch(url):
+        calls.append(url)
+        if "yahoo.com" in url:
+            raise HTTPError(url, 429, "limited", {}, None)
+        raise TimeoutError()
+    r = a.run(tmp_path, now=datetime(2026,12,17,18,tzinfo=timezone.utc),
+              retrieve=fetch, diagnostic_fetch=lambda url: HEADER+BAR)
+    assert len(calls) == 3
+    assert r["errors"][2]["error"] == "SKIPPED_AFTER_HTTP_429"
+    assert r["status"] == "GAP_INPUTS_BLOCKED" and not r["rows"]
+    assert len(r["supplemental_only"]) == 2
+    for item in r["supplemental_only"]:
+        assert item["closes"] == {DAY:"630"}
+        assert not item["eligible_for_accounting"]
+        assert (tmp_path / item["file"]).read_bytes() == HEADER+BAR
