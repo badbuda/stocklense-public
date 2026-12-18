@@ -87,7 +87,24 @@ def pair_versions(s3, day):
     return paper, continuity
 
 
-def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count, prior_payload):
+def remaining_inventory(s3, days):
+    """Metadata only. A later pair cannot restore predecessor verification."""
+    rows = []
+    for day in days:
+        row = {"session": day}
+        for field, folder in (("paper", "sessions"), ("continuity", "continuity")):
+            try:
+                version = receipt_version(s3, reader.PREFIX + folder + "/" + day + ".json")
+                row[field] = "ABSENT" if version is None else "PRESENT_UNVERIFIED"
+            except Exception:
+                # Keep the original failure. Never infer absence from access,
+                # version ambiguity, truncation, deletion or transport errors.
+                row[field] = "UNKNOWN"
+        rows.append(row)
+    return rows
+
+
+def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count, prior_payload, later_days=()):
     """Persist only verified prefix metadata, never manufacture a receipt."""
     try:
         return pair_versions(s3, day)
@@ -105,6 +122,9 @@ def pair_versions_with_diagnostic(s3, day, *, diagnostic_folder, verified_count,
                 "last_verified_nav_usd": prior_row["equity"] if prior_row else None,
                 "current_nav_usd": None,
             }
+            later = remaining_inventory(s3, later_days)
+            diagnostic["later_sessions_inventory_only"] = later
+            print("POST_GAP_INVENTORY_ONLY", json.dumps(later, sort_keys=True))
             folder = Path(diagnostic_folder)
             folder.mkdir(parents=True, exist_ok=True)
             (folder / "missing-receipts.json").write_text(
@@ -126,7 +146,8 @@ def audit(s3, now, *, report_folder=None, diagnostic_folder=None):
         prev = cal.previous_session(day).date().isoformat()
         initial_versions = pair_versions_with_diagnostic(
             s3, day, diagnostic_folder=diagnostic_folder,
-            verified_count=verified_count, prior_payload=prior_payload)
+            verified_count=verified_count, prior_payload=prior_payload,
+            later_days=sessions[verified_count + 1:])
         summary = reader.paper(s3, day)
         check(summary and summary["execution_signal"]["session_date"] == prev, "MISSING_PAIR_OR_PRIOR_SIGNAL:" + day)
         p, pm = reader.read(s3, summary["key"], receipt=True, version=summary["version_id"])

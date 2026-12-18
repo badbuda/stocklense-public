@@ -169,3 +169,44 @@ def test_inventory_permission_error_does_not_claim_missing_receipts(tmp_path):
         pair_versions_with_diagnostic(Denied(), "2026-12-16", diagnostic_folder=tmp_path,
                                       verified_count=0, prior_payload=None)
     assert not (tmp_path / "missing-receipts.json").exists()
+
+
+def test_tail_preserves_block_and_checks_each_key(tmp_path):
+    import json
+    from infra.aws.epoch5_daily_audit import pair_versions_with_diagnostic
+
+    class Inventory:
+        def list_object_versions(self, *, Bucket, Prefix, MaxKeys):
+            if "12-17" in Prefix and "/sessions/" in Prefix:
+                raise PermissionError("PRIVATE")
+            present = "12-18" in Prefix or "12-21" in Prefix and "/sessions/" in Prefix
+            versions = [dict(Key=Prefix, IsLatest=True, VersionId="PRIVATE")] if present else []
+            return dict(IsTruncated=False, Versions=versions)
+
+    days = ["2026-12-17", "2026-12-18", "2026-12-21"]
+    with pytest.raises(ValueError, match="2026-12-16:paper,continuity"):
+        pair_versions_with_diagnostic(Inventory(), "2026-12-16", diagnostic_folder=tmp_path,
+                                      verified_count=0, prior_payload=None, later_days=days)
+    raw = (tmp_path / "missing-receipts.json").read_text()
+    doc = json.loads(raw)
+    assert "PRIVATE" not in raw and doc["current_nav_usd"] is None
+    assert doc["later_sessions_inventory_only"] == [
+        dict(session=days[0], paper="UNKNOWN", continuity="ABSENT"),
+        dict(session=days[1], paper="PRESENT_UNVERIFIED", continuity="PRESENT_UNVERIFIED"),
+        dict(session=days[2], paper="PRESENT_UNVERIFIED", continuity="ABSENT")]
+
+
+@pytest.mark.parametrize("problem", ["truncated", "deleted", "duplicate"])
+def test_ambiguous_tail_inventory_stays_unknown(problem):
+    from infra.aws.epoch5_daily_audit import remaining_inventory
+
+    class Inventory:
+        def list_object_versions(self, *, Bucket, Prefix, MaxKeys):
+            v = dict(Key=Prefix, IsLatest=True, VersionId="private")
+            return dict(IsTruncated=problem == "truncated",
+                        DeleteMarkers=[v] if problem == "deleted" else [],
+                        Versions=[v,v] if problem == "duplicate" else [])
+
+    day = "2026-12-17"
+    assert remaining_inventory(Inventory(), [day]) == [
+        dict(session=day, paper="UNKNOWN", continuity="UNKNOWN")]
