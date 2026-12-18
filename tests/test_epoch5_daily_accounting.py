@@ -310,3 +310,39 @@ def test_current_signal_evidence(monkeypatch, mode, expected):
         assert calls == []
     elif mode not in ("absent", "forbidden"):
         assert calls == [None, "v1", None]
+
+
+@pytest.mark.parametrize("at,pending,following", [
+    ("2026-12-18T20:59:59+00:00", False, None),
+    ("2026-12-18T21:00:00+00:00", True, "2026-12-21"),
+    ("2026-12-18T21:59:59+00:00", True, "2026-12-21"),
+    ("2026-12-18T22:00:00+00:00", False, "2026-12-21"),
+    ("2026-12-19T21:30:00+00:00", False, None),
+    ("2026-12-24T18:15:00+00:00", True, "2026-12-28"),
+])
+def test_non_authoritative_window(monkeypatch, at, pending, following):
+    from datetime import datetime
+    from infra.aws import epoch5_daily_audit as a
+    class CW:
+        def describe_alarms(self, AlarmNames):
+            assert AlarmNames == list(a.ALARMS)
+            return {"MetricAlarms":[dict(AlarmName=AlarmNames[0], StateValue="ALARM",
+                                         StateReason="private", AlarmArn="private")]}
+    monkeypatch.setattr(a, "receipt_version", lambda *_: None)
+    snap = a.live_diagnostic(None, CW(), datetime.fromisoformat(at))
+    assert ("pending_not_due" in snap) == pending
+    assert snap.get("next_session_inputs_only", {}).get("session") == following
+    assert snap["alarms"][a.ALARMS[0]]["state"] == "ALARM"
+    assert snap["alarms"][a.ALARMS[1]] == "UNKNOWN"
+    assert "private" not in str(snap)
+    if pending:
+        assert snap["pending_not_due"]["inventory_only"]["paper"] == "ABSENT"
+
+
+def test_alarm_denial_does_not_hide_evidence():
+    from datetime import datetime
+    from infra.aws import epoch5_daily_audit as a
+    snap = a.live_diagnostic(None, None, datetime.fromisoformat("2026-12-18T21:45:00Z"))
+    assert snap["alarm_read"] == "UNAVAILABLE"
+    assert snap["pending_not_due"]["inventory_only"]["paper"] == "UNKNOWN"
+    assert snap["next_session_inputs_only"]["signal"] == "UNKNOWN"
