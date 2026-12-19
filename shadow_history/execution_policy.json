@@ -1,16 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-15T17:04:34.172812+00:00",
-  "status": "HUMAN_REVIEW_REQUIRED",
-  "next_action": "DO_NOT_CHASE_MISSED_WINDOW",
+  "generated_at_utc": "2026-12-19T02:34:51.817364+00:00",
+  "status": "PAPER_PLAN_READY",
+  "next_action": "OBSERVE_SCHEDULED_WINDOWS",
   "window_statuses": {
-    "sell": "BLOCKED_LATE_SIGNAL",
-    "buy": "BLOCKED_LATE_SIGNAL"
+    "sell": "UPCOMING",
+    "buy": "UPCOMING"
   },
-  "blocked_sides": [
-    "buy",
-    "sell"
-  ],
+  "blocked_sides": [],
   "automatic_catchup": false,
   "catchup_policy": "NEVER_AUTO_EXECUTE_AFTER_MISSED_OR_LATE_WINDOW",
   "live_submission_authorized": false,

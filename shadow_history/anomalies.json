@@ -3,41 +3,41 @@
   "alerts": [],
   "diagnostics": {
     "close": {
-      "relative_change": 0.013690961848001624,
+      "relative_change": 0.01574792780074988,
       "absolute_limit": 0.15,
-      "rolling_median_change": 0.010361697729919392,
-      "rolling_mad": 0.005599828846915222,
+      "rolling_median_change": 0.010851908712732542,
+      "rolling_mad": 0.006270276003879957,
       "effective_limit": 0.15
     },
     "sma50": {
-      "relative_change": 0.003420373941443688,
+      "relative_change": 0.002050839294318527,
       "absolute_limit": 0.05,
-      "rolling_median_change": 0.0011863702029579707,
-      "rolling_mad": 0.0006823635832655702,
+      "rolling_median_change": 0.0015942931449647512,
+      "rolling_mad": 0.0007642818191958937,
       "effective_limit": 0.05
     },
     "sma200": {
-      "relative_change": 0.00019387427053753947,
+      "relative_change": 0.0005179102524640209,
       "absolute_limit": 0.02,
-      "rolling_median_change": 0.0006131370564014214,
-      "rolling_mad": 0.0002558264346602107,
+      "rolling_median_change": 0.0004952995777202611,
+      "rolling_mad": 0.0002208583597106057,
       "effective_limit": 0.02
     },
     "vol20": {
-      "relative_change": 0.0011950730961299146,
+      "relative_change": 0.012515016828694263,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.018780066354798917,
-      "rolling_mad": 0.014033978666503168,
+      "rolling_median_change": 0.017424494468651547,
+      "rolling_mad": 0.013997637025131848,
       "effective_limit": 0.75
     },
     "mom12": {
-      "relative_change": 0.4227658071452802,
+      "relative_change": 0.39851833662014746,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.07022730845441746,
-      "rolling_mad": 0.055620544452586296,
-      "effective_limit": 0.75
+      "rolling_median_change": 0.0860654041364306,
+      "rolling_mad": 0.07147097142009942,
+      "effective_limit": 0.9437170611776237
     }
   },
-  "sessions_available": 251,
+  "sessions_available": 252,
   "policy": "absolute safety limits plus robust rolling baseline; never changes frozen model"
 }

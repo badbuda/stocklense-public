@@ -3,37 +3,37 @@
   "status": "PASS",
   "kind": "OBSERVED_ETF_HISTORICAL_PAIRED_RESAMPLING",
   "source_evidence_class": "TRADEABLE_ETF_HISTORICAL_PRICE_EXECUTION_PROXY",
-  "source_price_sha256": "85461cfebb25b2ed8f1f957ba727f970ad4249bdc1a1d8ea463595d501db1b51",
-  "full_nav_sha256": "f3e82c34ddba51c359383342357d6f635eba8b931f0d3b9874749cfb18888335",
+  "source_price_sha256": "3d5902072057071bcffddf25e9c368eb6096b07880eae215d8dc6bd4d1f34f0c",
+  "full_nav_sha256": "715e25742cd2f3065e4cd1f4953c61fd9bd44bc70afc624295e26a2485d66468",
   "period": {
     "start": "2010-02-11",
-    "end": "2026-12-14",
-    "sessions": 4236
+    "end": "2026-12-17",
+    "sessions": 4239
   },
-  "daily_relative_log_observations": 4236,
-  "original_relative_ending_wealth_ratio": 9.702999371790295,
-  "original_annualized_relative_log_growth": 0.14475123835861653,
-  "best_single_day_relative_log_return": 0.08683206562907847,
-  "worst_single_day_relative_log_return": -0.13879141161842815,
+  "daily_relative_log_observations": 4239,
+  "original_relative_ending_wealth_ratio": 9.807600031239563,
+  "original_annualized_relative_log_growth": 0.14537158659679522,
+  "best_single_day_relative_log_return": 0.08683139061074112,
+  "worst_single_day_relative_log_return": -0.13879138688770115,
   "paired_moving_block_bootstrap": {
     "21": {
       "block_sessions": 21,
       "replicates": 600,
       "annualized_relative_log_growth_pctiles": {
-        "p05": -0.010355103166566274,
-        "p50": 0.13506371201632664,
-        "p95": 0.2773102930406209
+        "p05": -0.00384334185110251,
+        "p50": 0.13336253822091707,
+        "p95": 0.28003229332179597
       },
-      "fraction_resamples_above_zero_NOT_P_VALUE": 0.9316666666666666,
+      "fraction_resamples_above_zero_NOT_P_VALUE": 0.9383333333333334,
       "scope": "IN_SAMPLE_PAIRED_BLOCK_RESAMPLING_NOT_HYPOTHESIS_TEST"
     },
     "63": {
       "block_sessions": 63,
       "replicates": 600,
       "annualized_relative_log_growth_pctiles": {
-        "p05": 0.015987726152271294,
-        "p50": 0.1439504898604314,
-        "p95": 0.28974846369441865
+        "p05": 0.006934047885480419,
+        "p50": 0.143951509855249,
+        "p95": 0.28417858919841144
       },
       "fraction_resamples_above_zero_NOT_P_VALUE": 0.9633333333333334,
       "scope": "IN_SAMPLE_PAIRED_BLOCK_RESAMPLING_NOT_HYPOTHESIS_TEST"
@@ -42,121 +42,121 @@
       "block_sessions": 126,
       "replicates": 600,
       "annualized_relative_log_growth_pctiles": {
-        "p05": 0.03757597671526639,
-        "p50": 0.16039918022849123,
-        "p95": 0.28870029260942964
+        "p05": 0.03360918881659617,
+        "p50": 0.16038030003534687,
+        "p95": 0.288558672671387
       },
-      "fraction_resamples_above_zero_NOT_P_VALUE": 0.9933333333333333,
+      "fraction_resamples_above_zero_NOT_P_VALUE": 0.9833333333333333,
       "scope": "IN_SAMPLE_PAIRED_BLOCK_RESAMPLING_NOT_HYPOTHESIS_TEST"
     }
   },
   "leave_one_calendar_year_out": [
     {
       "excluded_calendar_year": 2010,
-      "remaining_sessions": 4011,
-      "annualized_relative_log_growth": 0.1435096303034467
+      "remaining_sessions": 4014,
+      "annualized_relative_log_growth": 0.1441649744027166
     },
     {
       "excluded_calendar_year": 2011,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.17798914131427696
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.1786425004361877
     },
     {
       "excluded_calendar_year": 2012,
-      "remaining_sessions": 3986,
-      "annualized_relative_log_growth": 0.14540634922521695
+      "remaining_sessions": 3989,
+      "annualized_relative_log_growth": 0.14606547430475086
     },
     {
       "excluded_calendar_year": 2013,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.11846087344131098
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.11912487462154697
     },
     {
       "excluded_calendar_year": 2014,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.13474336258861055
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.13540462020214292
     },
     {
       "excluded_calendar_year": 2015,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.16174081735938203
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.16239728050224597
     },
     {
       "excluded_calendar_year": 2016,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.16534144771587886
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.16599715919364513
     },
     {
       "excluded_calendar_year": 2017,
-      "remaining_sessions": 3985,
-      "annualized_relative_log_growth": 0.11920902673266462
+      "remaining_sessions": 3988,
+      "annualized_relative_log_growth": 0.11987278633341576
     },
     {
       "excluded_calendar_year": 2018,
-      "remaining_sessions": 3985,
-      "annualized_relative_log_growth": 0.15799975490471313
+      "remaining_sessions": 3988,
+      "annualized_relative_log_growth": 0.1586568501306441
     },
     {
       "excluded_calendar_year": 2019,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.14440514581181263
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.14506472410420942
     },
     {
       "excluded_calendar_year": 2020,
-      "remaining_sessions": 3983,
-      "annualized_relative_log_growth": 0.12251633357175251
+      "remaining_sessions": 3986,
+      "annualized_relative_log_growth": 0.12317955931196567
     },
     {
       "excluded_calendar_year": 2021,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.13145294354778903
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.13211492673550526
     },
     {
       "excluded_calendar_year": 2022,
-      "remaining_sessions": 3985,
-      "annualized_relative_log_growth": 0.16859289537298733
+      "remaining_sessions": 3988,
+      "annualized_relative_log_growth": 0.16924795689213562
     },
     {
       "excluded_calendar_year": 2023,
-      "remaining_sessions": 3986,
-      "annualized_relative_log_growth": 0.1202063245860378
+      "remaining_sessions": 3989,
+      "annualized_relative_log_growth": 0.12086977251081439
     },
     {
       "excluded_calendar_year": 2024,
-      "remaining_sessions": 3984,
-      "annualized_relative_log_growth": 0.13795561501024695
+      "remaining_sessions": 3987,
+      "annualized_relative_log_growth": 0.1386163664361164
     },
     {
       "excluded_calendar_year": 2025,
-      "remaining_sessions": 3986,
-      "annualized_relative_log_growth": 0.15004011090657143
+      "remaining_sessions": 3989,
+      "annualized_relative_log_growth": 0.15069842753407237
     },
     {
       "excluded_calendar_year": 2026,
       "remaining_sessions": 3997,
-      "annualized_relative_log_growth": 0.16364280287697888
+      "annualized_relative_log_growth": 0.16364281141299367
     }
   ],
   "positive_day_concentration_sensitivity": {
     "1": {
-      "relative_growth_without_top_positive_sessions": 8.896011103656011,
-      "remaining_ann_relative_log_growth": 0.13885310455384095
+      "relative_growth_without_top_positive_sessions": 8.991918305813098,
+      "remaining_ann_relative_log_growth": 0.13947446796406676
     },
     "5": {
-      "relative_growth_without_top_positive_sessions": 6.597900006534313,
-      "remaining_ann_relative_log_growth": 0.11878469473379934
+      "relative_growth_without_top_positive_sessions": 6.6690279378557165,
+      "remaining_ann_relative_log_growth": 0.1194091582484161
     },
     "10": {
-      "relative_growth_without_top_positive_sessions": 4.902840192428338,
-      "remaining_ann_relative_log_growth": 0.09919512752445489
+      "relative_growth_without_top_positive_sessions": 4.955694131277299,
+      "remaining_ann_relative_log_growth": 0.09982239860575064
     },
     "21": {
-      "relative_growth_without_top_positive_sessions": 2.6908852646735206,
-      "remaining_ann_relative_log_growth": 0.06065587243035024
+      "relative_growth_without_top_positive_sessions": 2.7198969474449792,
+      "remaining_ann_relative_log_growth": 0.0612880316732852
     },
     "63": {
-      "relative_growth_without_top_positive_sessions": 0.3796107958489843,
-      "remaining_ann_relative_log_growth": -0.05599386904226138
+      "relative_growth_without_top_positive_sessions": 0.38370405208087915,
+      "remaining_ann_relative_log_growth": -0.055353272949365616
     }
   },
   "synthetic_leverage_used": false,
