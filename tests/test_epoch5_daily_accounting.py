@@ -317,7 +317,10 @@ def test_current_signal_evidence(monkeypatch, mode, expected):
     ("2026-12-18T21:00:00+00:00", True, "2026-12-21"),
     ("2026-12-18T21:59:59+00:00", True, "2026-12-21"),
     ("2026-12-18T22:00:00+00:00", False, "2026-12-21"),
-    ("2026-12-19T21:30:00+00:00", False, None),
+    ("2026-12-19T21:30:00+00:00", False, "2026-12-21"),
+    ("2026-12-20T21:30:00+00:00", False, "2026-12-21"),
+    ("2026-12-21T13:00:00+00:00", False, "2026-12-21"),
+    ("2026-12-25T21:30:00+00:00", False, "2026-12-28"),
     ("2026-12-24T18:15:00+00:00", True, "2026-12-28"),
 ])
 def test_non_authoritative_window(monkeypatch, at, pending, following):
@@ -346,3 +349,14 @@ def test_alarm_denial_does_not_hide_evidence():
     assert snap["alarm_read"] == "UNAVAILABLE"
     assert snap["pending_not_due"]["inventory_only"]["paper"] == "UNKNOWN"
     assert snap["next_session_inputs_only"]["signal"] == "UNKNOWN"
+
+
+def test_long_gap_never_drops_first_missing_session(monkeypatch):
+    from infra.aws import epoch5_daily_audit as a
+    dates = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15",
+             "2026-12-16", "2026-12-17", "2026-12-18"]
+    monkeypatch.setattr(a, "dependency_snapshot", lambda s3, day: {"session": day})
+    monkeypatch.setattr(a, "writer_counts", lambda cw, day: {})
+    assert [r["session"] for r in a.gap_evidence(None, None, dates)] == [dates[0], *dates[-4:]]
+    assert [r["session"] for r in a.gap_evidence(None, None, dates[:3])] == dates[:3]
+    assert a.gap_evidence(None, None, []) == []
