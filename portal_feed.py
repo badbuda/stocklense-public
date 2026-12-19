@@ -50,7 +50,7 @@ def build(report: dict) -> dict:
                     "to": float(entry["tqqq_adjusted_open"]),
                     "tc": float(entry["tqqq_adjusted_close"]),
                 }
-        if len(matched_prices) != len(rows):
+        if set(matched_prices) != {row["date"] for row in rows}:
             raise ValueError("YAHOO_PRICE_SNAPSHOT_SESSION_MISMATCH")
     compact = [
         {"date": r["date"], "s": round(r["stocklens_nav"], 2),
@@ -90,10 +90,15 @@ def build(report: dict) -> dict:
     return result
 
 
-def main() -> None:
+def publish(*, expected_session: str | None = None) -> None:
     raw = SOURCE.read_bytes()
     report = json.loads(raw)
     result = build(report)
+    if expected_session is not None:
+        if result["updated_session"] != expected_session:
+            raise ValueError("PORTAL_HISTORY_SESSION_MISMATCH")
+        if not result["observed_ohlc_available"]:
+            raise ValueError("PORTAL_HISTORY_OHLC_MISSING")
     result["report_content_sha256"] = hashlib.sha256(raw).hexdigest()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n",
@@ -101,6 +106,10 @@ def main() -> None:
     print(json.dumps({"status": "PASS", "rows": len(result["daily"]),
                       "end": result["updated_session"], "bytes": OUT.stat().st_size,
                       "uses_observed_etf": True, "broker_fills": False}))
+
+
+def main() -> None:
+    publish()
 
 
 if __name__ == "__main__":

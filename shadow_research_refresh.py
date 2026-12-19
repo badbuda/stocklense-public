@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from frozen_decision_parity_gate import compare
+from portal_feed import publish as publish_portal_history
 
 RESEARCH_PATH = Path("research/tradable_tqqq_execution_comparison.json")
 SIGNAL_PATH = Path("output/latest_signal.json")
@@ -55,7 +56,8 @@ def main() -> None:
         return json.loads(RESEARCH_PATH.read_text(encoding="utf-8"))
     def rebuild():
         subprocess.run([sys.executable, "tradable_tqqq_execution_comparison.py"], check=True)
-    reconcile(load_report, signal, rebuild, time.sleep)
+    verdict = reconcile(load_report, signal, rebuild, time.sleep)
+    publish_portal_history(expected_session=verdict["signal_asof"])
 
 
 if __name__ == "__main__":
