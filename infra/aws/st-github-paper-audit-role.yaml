@@ -70,6 +70,15 @@ Resources:
                 Condition:
                   StringLike:
                     s3:prefix: ['paper/*', 'paper/']
+              # Exact dated ST signal keys only. Required to distinguish an
+              # absent lag-1 signal from a blocked version inventory.
+              - Sid: STDailySignalVersionInventory
+                Effect: Allow
+                Action: s3:ListBucketVersions
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${StagingDataBucketName}'
+                Condition:
+                  StringLike:
+                    s3:prefix: ['signals/20??-??-??.json']
               - Sid: OnlySTArchivedSignalAndPaperBytes
                 Effect: Allow
                 Action: [s3:GetObject, s3:GetObjectVersion]
@@ -84,6 +93,15 @@ Resources:
                 Effect: Allow
                 Action: cloudwatch:DescribeAlarms
                 Resource: '*'
+              # GetMetricStatistics does not support a Lambda resource ARN.
+              # Region restriction; no metric writes, logs or resource mutation.
+              - Sid: ReadRegionalCloudWatchMetrics
+                Effect: Allow
+                Action: cloudwatch:GetMetricStatistics
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    aws:RequestedRegion: !Ref AWS::Region
 Outputs:
   GitHubSTPaperAcceptanceRoleArn:
     Description: GitHub Actions variable AWS_STOCKLENS_ST_AUDIT_ROLE_ARN
