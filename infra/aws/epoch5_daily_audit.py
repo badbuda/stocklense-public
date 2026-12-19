@@ -180,9 +180,11 @@ def writer_counts(cw, day):
 
 
 def gap_evidence(s3, cw, days):
-    # Bound extra queries to the last five due sessions. Original audit still fails.
+    # Keep the first missing session (root candidate) even for long gaps.
+    # Bound extra dependency queries to five total, without duplicate days.
     evidence = []
-    for day in days[-5:]:
+    selected = [days[0], *days[-4:]] if len(days) > 5 else days
+    for day in selected:
         try:
             row = dependency_snapshot(s3, day)
             row["writer_21_to_22_utc"] = writer_counts(cw, day)
@@ -322,6 +324,14 @@ def live_diagnostic(s3, cw, now):
             following = cal.next_session(day).date().isoformat()
             # Check availability for the next session, never infer a trade.
             result["next_session_inputs_only"] = dependency_snapshot(s3, following)
+        elif not cal.is_session(day):
+            # Weekend/holiday: the next trading session still depends on the
+            # latest completed exchange session. Do not wait for its close.
+            completed = latest_completed_contract(now)["session"]
+            following = cal.next_session(completed).date().isoformat()
+            result["next_session_inputs_only"] = dependency_snapshot(s3, following)
+        elif now < cal.session_open(day).to_pydatetime():
+            result["next_session_inputs_only"] = dependency_snapshot(s3, day)
     except Exception:
         result["session_read"] = "UNAVAILABLE"
     return result
