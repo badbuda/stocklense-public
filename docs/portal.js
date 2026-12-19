@@ -168,6 +168,8 @@ function renderGapReplay(){
 function renderEpoch5Cards(){
  const {status,rows}=state.epoch5;
  const entries=rows.filter(x=>x.paper_status==='SHA_BOUND_SINGLE_VENDOR_MODELED'&&x.paper);
+ const ready=status==='READY';
+ const unavailable=rows.filter(x=>['NO_RECEIPT','INVALID_OR_PARTIAL_EVIDENCE'].includes(x.paper_status)).length;
  const entry=entries.at(-1), p=entry?.paper;
  const signal=rows.filter(x=>x.signal).at(-1);
  put('paper-nav-label',p?'שווי Paper אחרון מתועד · Epoch 5 · '+entry.session_date:'Epoch 5 · '+(status==='LOGIN_REQUIRED'?'נתוני המודל אינם זמינים':status==='LOADING'?'טוען נתונים':status==='READY'?'אין רשומת Paper מאומתת':'קריאת AWS נכשלה'));
@@ -179,10 +181,11 @@ function renderEpoch5Cards(){
  put('kpi-nav-source',p?'Epoch 5 · '+entry.session_date+' · Paper מדומה ממקור יחיד':'Epoch 5 · אין שווי תיק מתועד');
  put('kpi-paper-change',p?'תשואה משווי התחלתי מדומה: '+percentage(p.equity/100000-1,2)+' · לא אומתה שרשרת מלאה':'אין תשואה מתועדת');
  if(byId('kpi-paper-change'))byId('kpi-paper-change').className='metric-delta muted';
- put('kpi-days',number(entries.length,0));
- put('prospective-count',number(entries.length,0));
- put('kpi-trades',number(entries.reduce((n,x)=>n+x.paper.trade_count,0),0)+' עסקאות Paper בחלון Epoch 5');
- put('staging-overview-status',p?'Epoch 5 · רשומה אחרונה '+entry.session_date+' · לא אימות רציפות מלאה': 'Epoch 5 · '+(status==='READY'?'אין רשומת Paper תקינה':'נתוני Paper אינם זמינים'));
+ put('kpi-days',ready?number(entries.length,0):'—');
+ put('prospective-count',ready?number(entries.length,0):'—');
+ put('kpi-trades',ready?number(entries.reduce((n,x)=>n+x.paper.trade_count,0),0)+' עסקאות Paper בחלון Epoch 5':'נתוני Paper אינם זמינים');
+ put('kpi-days-note',ready?(unavailable?number(unavailable,0)+' ימים ללא רשומת Paper תקינה בחלון. אין הוכחת רציפות מלאה.':'החלון אינו הוכחה לרציפות הספר המלא.'):(status==='LOADING'?'טוען נתוני Paper…':'לא ניתן לקבוע מספר ימי Paper.'));
+ put('staging-overview-status',p?'Epoch 5 · רשומה אחרונה '+entry.session_date+(unavailable?' · '+number(unavailable,0)+' ימים ללא רשומת Paper תקינה בחלון':'')+' · לא אימות רציפות מלאה': 'Epoch 5 · '+(ready?'אין רשומת Paper תקינה':status==='LOADING'?'טוען נתונים':'נתוני Paper אינם זמינים'));
  if(signal){
    put('hero-level','Epoch 5 · רמה '+number(signal.signal.level)+' · '+number(signal.signal.target_leverage)+'×');
    put('hero-state','Signal מודל מ-AWS · ללא הוראת ברוקר');
