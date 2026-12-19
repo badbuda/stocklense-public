@@ -16,7 +16,7 @@
       "status": "STATIC_RESEARCH_ONLY_NOT_OPERATIONAL_GREEN"
     },
     "frozen_shadow": {
-      "observed_signal_asof": "2026-11-18",
+      "observed_signal_asof": "2026-12-18",
       "status": "SOURCE_PRESENT_NOT_AWS_EXECUTION"
     },
     "historical_combination_research": {
@@ -30,8 +30,8 @@
     },
     "legacy_paper": {
       "accounting": "HISTORICAL_MODELLED_ONLY",
-      "calendar_days_behind_signal": 40,
-      "explicit_missed_execution_sessions": 28,
+      "calendar_days_behind_signal": 70,
+      "explicit_missed_execution_sessions": 49,
       "independent_broker_fills": false,
       "last_recorded_session": "2026-10-09",
       "status": "STALE",
@@ -65,16 +65,16 @@
       "total": 18
     }
   },
-  "generated_at_utc": "2026-11-24T19:46:55.621627+00:00",
+  "generated_at_utc": "2026-12-19T22:01:45.706444+00:00",
   "kind": "STOCKLENS_EVIDENCE_CLOSEOUT",
   "overall": "BLOCKED_OPERATIONAL_NOT_RESEARCH",
   "schema_version": 1,
   "source_sha256": {
     "combinations": "1987828f586d120e65e17eee0794ee2baf72741cb81fff7cb713e8edbcf45726",
-    "forward": "c377c0db2843b755cbb50b36fc137f139369561884e732a461d7a59cdf21fa5e",
+    "forward": "0ec5b18f2b0c8e369777309e2e6cb903e63b0ce603a69a6f2ea284379c172100",
     "paper": "c68a48a04bad35df80918f8de1a93ae442442c0141acfe446b7a0da0120bbd36",
-    "readiness": "340dddb28b3c89915a4bf63c7baa922fe6261bdc4ed6150785a56be44a33692e",
-    "signals": "2de42f8c78f2a0b6e80947ee7c76cad04a6f4c19d59d94d3733afd636f46c0e5"
+    "readiness": "69454845de4cbefc40194bae17ded09c5733b6f424a94175c13a340b6c89b0e5",
+    "signals": "751d12f883e34deb14ba8b6ea374fba67b8dba137c774f0d67a4c9719032a71b"
   },
   "work_items": [
     {
