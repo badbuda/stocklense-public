@@ -181,3 +181,20 @@ def test_production_browser_gate_compares_exact_deployed_data_and_code_hashes():
     assert "Paper is stale versus published signal" in browser
     assert "Historical ETF feed is stale" in browser
     assert "Risk cohort is stale" in browser
+
+
+
+def test_epoch5_window_missing_or_loading_is_not_zero_or_legacy_total():
+    html = Path("docs/portal.html").read_text(encoding="utf-8")
+    js = Path("docs/portal.js").read_text(encoding="utf-8")
+    for label in ("ימי Paper בספר הישן", "ארכיון GitHub בלבד · לא Epoch 5",
+                  "תשואת Paper בספר הישן", "ימי Paper בחלון Epoch 5",
+                  "רשומות מדומות זמינות · ללא אימות רציפות מלאה"):
+        assert label in html
+    cards = js.split("function renderEpoch5Cards(){", 1)[1].split("function renderAuthenticatedStaging(){", 1)[0]
+    assert "const ready=status==='READY'" in cards
+    for card in ("kpi-days", "prospective-count"):
+        assert f"put('{card}',ready?number(entries.length,0):'—')" in cards
+    assert "put('kpi-trades',ready?" in cards
+    assert "'NO_RECEIPT','INVALID_OR_PARTIAL_EVIDENCE'" in cards
+    assert "ימים ללא רשומת Paper תקינה בחלון" in cards
