@@ -87,3 +87,17 @@ def test_audits_use_same_due_session_even_when_dashboard_stalls():
         ("2026-11-27T14:15:00+00:00", "2026-11-25"),
     ]:
         assert latest_st_paper_due_session(datetime.fromisoformat(when)) == expected
+
+
+def test_gap_diagnostics_permissions_remain_read_only_and_st_scoped():
+    source = ROLE.read_text()
+    signal = source.split("Sid: STDailySignalVersionInventory", 1)[1].split("- Sid:", 1)[0]
+    assert "Action: s3:ListBucketVersions" in signal
+    assert "${StagingDataBucketName}" in signal
+    assert "s3:prefix: ['signals/20??-??-??.json']" in signal
+    assert "signals/*" not in signal
+    assert "stocklens-prod" not in signal
+    metrics = source.split("Sid: ReadRegionalCloudWatchMetrics", 1)[1].split("Outputs:", 1)[0]
+    assert "Action: cloudwatch:GetMetricStatistics" in metrics
+    assert "aws:RequestedRegion: !Ref AWS::Region" in metrics
+    assert "PutMetric" not in metrics and "logs:" not in metrics
