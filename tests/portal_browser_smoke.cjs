@@ -42,6 +42,8 @@ try{
  assert.match(currentSignal,/20\d\d-\d\d-\d\d/);
  assert.equal((await page.locator('.page.visible').getAttribute('data-view')),'overview');
  assert.equal(await page.locator('#kpi-nav').textContent(),'—');
+ assert.equal(await page.locator('#kpi-days').textContent(),'0','Successful empty fixture must show zero, not unknown');
+ assert.match(await page.locator('#kpi-days-note').textContent(),/14 ימים ללא רשומת Paper תקינה/);
  assert.match(await page.locator('#readiness-clarity').textContent(),/אין אישור למסחר אמיתי/);
  // Match the real portal's versioned readOptional() requests: a CDN can
  // have an old unversioned JSON edge object even when the main-source bytes
@@ -123,6 +125,8 @@ try{
  await page.locator('#epoch5-refresh').click();
  await page.waitForFunction(()=>document.querySelector('#paper-nav')?.textContent.includes('102,345'));
  assert.match(await page.locator('#kpi-nav').textContent(),/102,345/);
+ assert.equal(await page.locator('#kpi-days').textContent(),'1');
+ assert.match(await page.locator('#kpi-days-note').textContent(),/13 ימים ללא רשומת Paper תקינה/);
  assert.equal(await page.locator('#paper-shares').textContent(),'17');
  publicPaper=false;
  await page.locator('#epoch5-refresh').click();
@@ -197,8 +201,21 @@ try{
  await page.screenshot({path:'/tmp/stocklens-desktop-'+screenshotSuffix+'.png',fullPage:true});
  const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
  mobile.on('pageerror',e=>failures.push(e.message));
+ // The mobile case deliberately drives the fail-closed state instead of
+ // depending on mutable AWS availability/CORS at the local HTTP origin.
+ let mobilePublicReads=0;
+ await mobile.route('**/v1/public-model',route=>{
+   mobilePublicReads++;
+   return route.fulfill({status:503,contentType:'application/json',
+     headers:{'access-control-allow-origin':'*'},body:'{"unavailable":true}'});
+ });
  await mobile.goto(base+'/portal.html',{waitUntil:'networkidle',timeout:60000});
- await mobile.waitForFunction(()=>document.querySelector('#kpi-days')?.textContent!=='—',{timeout:25000});
+ await mobile.waitForFunction(()=>document.querySelector('#kpi-days-note')?.textContent.includes('לא ניתן לקבוע מספר ימי Paper'),null,{timeout:25000});
+ assert.ok(mobilePublicReads>0,'Mobile must exercise unavailable AWS public feed');
+ for(const id of ['kpi-days','prospective-count','kpi-nav']) {
+   assert.equal(await mobile.locator('#'+id).textContent(),'—','Unavailable mobile feed cannot be counted as zero');
+ }
+ assert.match(await mobile.locator('#staging-overview-status').textContent(),/נתוני Paper אינם זמינים/);
  await mobile.locator('#menu-toggle').click();
  assert.equal(await mobile.locator('#menu-toggle').getAttribute('aria-expanded'),'true');
  await mobile.locator('button[data-page=paper]').click();
