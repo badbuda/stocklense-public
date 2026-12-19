@@ -54,9 +54,9 @@
     <div class="readiness-title"><span class="readiness-stop">אין אישור למסחר אמיתי</span><strong>המערכת פועלת לניסוי ולתיעוד בלבד</strong></div>
     <div id="readiness-message" class="readiness-message">בודק את מסמכי מוכנות ההון, ההתאמה ל־LEAN, ויומן העסקאות המדומות…</div>
     <div class="readiness-stats">
-      <div><small>ימי Paper קדימה</small><b id="real-paper-sessions">—</b><span>יומן עסקאות מודל</span></div>
+      <div><small>ימי Paper בספר הישן</small><b id="real-paper-sessions">—</b><span>ארכיון GitHub בלבד · לא Epoch 5</span></div>
       <div><small>ימי מחקר נפרדים</small><b id="research-session-count">—</b><span>לא ימי מסחר בברוקר</span></div>
-      <div><small>תשואה מצטברת בתיק המדומה</small><b id="real-paper-return">—</b><span id="real-paper-baseline">מאז ההון ההתחלתי, כולל יום הכניסה</span></div>
+      <div><small>תשואת Paper בספר הישן</small><b id="real-paper-return">—</b><span id="real-paper-baseline">מאז ההון ההתחלתי, כולל יום הכניסה</span></div>
       <div><small>מצב אימות זהות המודל</small><b id="model-parity-state">—</b><span>מול נתוני המקור של LEAN</span></div>
     </div>
   </div>
@@ -68,7 +68,7 @@
       <p class="tax-signal-text" id="tax-hero-signal">איתות מס: בודק נתונים</p><div class="hero-bottom"><span id="hero-date">—</span><button class="hero-button" data-goto="paper">לצפייה בעסקאות ←</button></div>
     </div>
     <div class="info-card"><span class="mini-label">שווי תיק המסחר המדומה</span><b class="large-val" id="kpi-nav">—</b><small id="kpi-nav-source">ST Epoch 5 · טוען נתוני מודל</small><span class="metric-delta" id="kpi-paper-change">—</span><p>מבוסס על העסקאות המדומות שתועדו, לא על חשבון ברוקר.</p><button class="underlink" data-goto="paper">לפתיחת התיק ←</button></div>
-    <div class="info-card"><span class="mini-label">כמה ימי מסחר תיעדנו?</span><b class="large-val" id="kpi-days">—</b><span class="metric-delta muted" id="kpi-trades">—</span><p id="kpi-days-note">יום אחד אינו מספיק להערכת הצלחת השיטה.</p><button class="underlink" data-goto="evidence">אמינות הנתונים ←</button></div>
+    <div class="info-card"><span class="mini-label">ימי Paper בחלון Epoch 5</span><b class="large-val" id="kpi-days">—</b><span class="metric-delta muted" id="kpi-trades">—</span><p id="kpi-days-note">החלון אינו כולל בהכרח את כל ימי המסחר בספר.</p><button class="underlink" data-goto="evidence">אמינות הנתונים ←</button></div>
   </div>
   <div class="panel" id="gap-replay-panel"><div class="section-title"><div><h2>מה היה קורה בתקופה החסרה? — שחזור היסטורי</h2><p id="gap-replay-status" role="status">טוען נתוני מחקר…</p></div><span class="subtle-tag">HISTORICAL REPLAY · NOT PAPER</span></div><div class="metrics-strip"><div><small>שווי יחסי מתוך $100,000</small><strong id="gap-replay-equity">—</strong></div><div><small>תשואת StockLens</small><strong id="gap-replay-return">—</strong></div><div><small>תשואת QQQ באותה תקופה</small><strong id="gap-replay-qqq">—</strong></div><div><small>איזוני יעד במודל</small><strong id="gap-replay-moves">—</strong></div></div><div class="chart-area"><svg id="gap-replay-chart" role="img" aria-label="שחזור יחסי היסטורי StockLens מול QQQ" viewBox="0 0 820 250"></svg></div><p class="chart-caption">נרמול מסלול המודל ההיסטורי הקיים ל-$100,000 ב-9.10.2026; לא הרצה מחדש של תיק מזומן ולא המשך חשבונאי של הספר הישן. פתיחה יומית מותאמת, לא מילויי דקה. כחול StockLens, זהב QQQ. אין השלמה מעבר לתאריך המחירים האחרון.</p><button class="underlink" data-goto="paper">פירוט יומי בלשונית Paper ←</button></div>
   <div class="panel tax-panel" id="tax-overview-panel" aria-label="השפעת המס על תמונת המצב">
@@ -83,7 +83,7 @@
   <div class="panel"><div class="section-title"><div><h2>היסטוריה לעומת המציאות</h2><p>אלה שני סוגי ראיות שונים — אסור לערבב ביניהם.</p></div><button class="underlink" data-goto="performance">ניתוח מפורט ←</button></div><div class="comparables">
     <div><small>ביצוע היסטורי (מחירי ETF אמיתיים, ביצוע משוער)</small><b id="history-cagr">—</b><span>תשואה שנתית ממוצעת מחושבת (CAGR)</span></div>
     <div><small>הסיכון הגדול לאורך ההיסטוריה</small><b class="negative" id="history-dd">—</b><span>הירידה המרבית מהשיא לשפל</span></div>
-    <div><small>התיעוד קדימה</small><b id="prospective-count">—</b><span>מספר ימי מסחר מדומה שנבדקו בפועל</span></div>
+    <div><small>תיעוד Epoch 5 בחלון האחרון</small><b id="prospective-count">—</b><span>רשומות מדומות זמינות · ללא אימות רציפות מלאה</span></div>
   </div></div>
 </section>
 <section class="page" data-view="paper">
