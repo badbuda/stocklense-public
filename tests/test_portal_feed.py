@@ -78,3 +78,18 @@ def test_only_matching_hashed_raw_yahoo_tqqq_prices_are_consumed(tmp_path,monkey
     data["observed_price_snapshot"]["sha256"]="0"*64
     with pytest.raises(ValueError,match="YAHOO_PRICE_SNAPSHOT_HASH_DRIFT"):
         build(data)
+
+
+def test_reconciled_history_requires_session_and_prices_before_write(tmp_path, monkeypatch):
+    import json
+    from portal_feed import SOURCE, OUT, publish
+    monkeypatch.chdir(tmp_path)
+    SOURCE.parent.mkdir()
+    data = fixture()
+    SOURCE.write_text(json.dumps(data))
+    OUT.write_text("previous feed")
+    with pytest.raises(ValueError, match="PORTAL_HISTORY_SESSION_MISMATCH"):
+        publish(expected_session="2026-09-22")
+    with pytest.raises(ValueError, match="PORTAL_HISTORY_OHLC_MISSING"):
+        publish(expected_session="2026-09-21")
+    assert OUT.read_text() == "previous feed"
