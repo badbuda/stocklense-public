@@ -132,11 +132,11 @@ def _quote_payload(market):
                             "dividends","split_ratios")),
             "EPOCH5_MISSING_QUOTE_OR_ACTION_SYMBOL")
     for kind in ("prices_0931","prices_0932","closes"):
-        require(all(math.isfinite(float(x)) and float(x)>0
+        require(all(type(x) in (int,float) and math.isfinite(x) and x>0
                     for x in getattr(market,kind).values()),
                 "EPOCH5_PRICE_NOT_FINITE_POSITIVE")
     for kind in ("dividends","split_ratios"):
-        require(all(math.isfinite(float(x)) and float(x)>=0
+        require(all(type(x) in (int,float) and math.isfinite(x) and x>=0
                     for x in getattr(market,kind).values()),
                 "EPOCH5_ACTION_NONFINITE_OR_NEGATIVE")
     raw=store.canonical(quote)
