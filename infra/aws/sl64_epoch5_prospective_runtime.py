@@ -11,7 +11,9 @@ every receipt makes that limitation explicit. No broker APIs are ever used.
 """
 from __future__ import annotations
 
-from datetime import datetime,timedelta,timezone
+from datetime import date,datetime,timedelta,timezone
+from decimal import Decimal
+from numbers import Real
 import hashlib
 from copy import deepcopy
 import json
@@ -52,6 +54,67 @@ def session_from_clock(now):
             "EPOCH5_PROSPECTIVE_WINDOW_EXPIRED_NO_BACKFILL")
     store.validate_session(local)
     return local
+
+
+# Dated known distribution-risk sessions, not declared amounts or an
+# evergreen calendar. A zero here is ambiguous until issuer review; on other
+# dates provider-reported zero still is not independent action verification.
+# QQQ US 12/21: https://www.wallstreethorizon.com/QQQ-dividend-calendar
+# TQQQ 12/23 schedule: https://www.proshares.com/resources/distributions/distribution-schedule
+# Observed 2026-12-20. If a schedule changes, review and update this guard.
+EXPECTED_DISTRIBUTION_REVIEW = {"2026-12-21": "QQQ", "2026-12-23": "TQQQ"}
+
+
+def strict_session_market(prior, day, *, base_fetch=None, daily_fetch=None):
+    """Catch missing/NaN daily actions that the legacy model maps to zero.
+
+    Two requests to the SAME provider; no independent price or action proof.
+    Only the prospective ST path is changed, never frozen decision rules.
+    """
+    cal = xcals.get_calendar("XNYS")
+    require(cal.is_session(day) and cal.previous_session(day).date().isoformat() == prior,
+            "ST_MARKET_NONCONSECUTIVE_SESSION")
+    market = (base_fetch or model.fetch_execution_market)(prior, day)
+    require(type(market) is model.SessionMarket and market.session_date == day
+            and market.source == VENDOR, "ST_MARKET_NOT_YFINANCE_CURRENT_SESSION")
+    _quote_payload(market)
+    if daily_fetch is None:
+        import yfinance as yf
+        def daily_fetch(symbol):
+            return yf.Ticker(symbol).history(start=day,
+                end=(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
+                interval="1d", auto_adjust=False, actions=True, prepost=False)
+    for symbol in model.SYMBOLS:
+        frame = daily_fetch(symbol)
+        require(frame is not None and len(frame) == 1 and
+                {"Close", "Dividends", "Stock Splits"} <= set(frame.columns),
+                "ST_DAILY_ACTION_ROW_MISSING:"+symbol)
+        require(frame.columns.is_unique, "ST_DAILY_ACTION_DUPLICATE_COLUMN:"+symbol)
+        idx = frame.index[0]
+        require(getattr(idx, "tzinfo", None) is not None and
+                idx.tz_convert("America/New_York").date().isoformat() == day,
+                "ST_DAILY_ACTION_WRONG_SESSION:"+symbol)
+        for name in ("Close", "Dividends", "Stock Splits", "Capital Gains"):
+            if name not in frame.columns:
+                continue
+            v = frame[name].iloc[0]
+            require(isinstance(v, Real) and not isinstance(v, bool) and math.isfinite(v)
+                    and (v > 0 if name == "Close" else v >= 0),
+                    "ST_DAILY_ACTION_INVALID_VALUE:"+symbol)
+            if name == "Capital Gains":
+                require(v == 0, "ST_CAPITAL_GAINS_REVIEW_REQUIRED:"+symbol)
+        row = frame.iloc[0]
+        close, div, split = (float(row[k]) for k in ("Close", "Dividends", "Stock Splits"))
+        require(abs(Decimal(str(close))-Decimal(str(market.closes[symbol]))) <= Decimal("0.01"),
+                "ST_DAILY_MINUTE_CLOSE_DISAGREEMENT:"+symbol)
+        require(abs(div-market.dividends[symbol]) <= 1e-8 and
+                abs(split-market.split_ratios[symbol]) <= 1e-8
+                and (div == 0) == (market.dividends[symbol] == 0)
+                and (split == 0) == (market.split_ratios[symbol] == 0),
+                "ST_DAILY_ACTION_DISAGREEMENT:"+symbol)
+        if EXPECTED_DISTRIBUTION_REVIEW.get(day) == symbol:
+            require(div > 0, "ST_SCHEDULED_DISTRIBUTION_UNRESOLVED:"+symbol)
+    return market
 
 
 def _quote_payload(market):
@@ -299,7 +362,7 @@ def run_current_session(s3,*,now,market_fetch=None):
     prior,_,_,_=adapter._market_clock(session,now)
     # Verify all immutable inputs BEFORE network calls or new writes.
     _check_prior(s3,session,now)
-    fetch=market_fetch or model.fetch_execution_market
+    fetch=market_fetch or strict_session_market
     market=fetch(prior,session)
     require(market.session_date==session,
             "EPOCH5_MODEL_FETCH_RETURNED_WRONG_SESSION")
