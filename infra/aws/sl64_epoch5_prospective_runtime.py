@@ -92,6 +92,55 @@ def _quote_payload(market):
 
 
 
+def snapshot_actions(paper, quote):
+    """Recompute ex-date model credit from pre-trade holdings and pinned actions.
+
+    This is modeled cash accounting, not a broker payment/settlement claim.
+    Splits precede dividends in the frozen model. Reject fractional shares.
+    """
+    start, end, row = (paper.get(k) for k in ("start_state", "state", "row"))
+    require(all(type(x) is dict for x in (start, end, row)),
+            "PAPER_ACTION_STATE_MISSING")
+    before = start.get("shares")
+    require(type(before) is dict and set(before) == set(model.SYMBOLS) and
+            all(type(n) is int and n >= 0 for n in before.values()),
+            "PAPER_ACTION_START_SHARES_INVALID")
+    adjusted = dict(before)
+    for sym in model.SYMBOLS:
+        ratio = quote["split_ratios"][sym]
+        if ratio:
+            count = before[sym] * ratio
+            require(math.isfinite(count) and
+                    math.isclose(count, round(count), rel_tol=0, abs_tol=1e-9),
+                    "PAPER_ACTION_FRACTIONAL_SPLIT")
+            adjusted[sym] = round(count)
+    credit = sum(adjusted[s] * quote["dividends"][s] for s in model.SYMBOLS)
+    def amount(value):
+        return type(value) in (int, float) and math.isfinite(value) and value >= 0
+    cumulative = start.get("cumulative_dividends")
+    require(amount(credit) and amount(cumulative), "PAPER_ACTION_INVALID_CREDIT")
+    for value, expected in ((row.get("dividends_credited_session"), credit),
+                            (row.get("cumulative_dividends"), cumulative + credit),
+                            (end.get("cumulative_dividends"), cumulative + credit)):
+        require(amount(value) and math.isclose(value, expected, rel_tol=0, abs_tol=1e-5),
+                "PAPER_ACTION_DIVIDEND_CREDIT_MISMATCH")
+    # Independently reconcile the share transition even when a split is present.
+    shares = dict(adjusted)
+    for trade in paper["trades"]:
+        symbol, side, qty = trade.get("symbol"), trade.get("side"), trade.get("qty")
+        require(symbol in shares and side in ("BUY", "SELL") and
+                type(qty) is int and qty > 0, "PAPER_ACTION_TRADE_INVALID")
+        shares[symbol] += qty if side == "BUY" else -qty
+        require(shares[symbol] >= 0, "PAPER_ACTION_NEGATIVE_SHARES")
+    ending = end.get("shares")
+    require(type(ending) is dict and set(ending) == set(model.SYMBOLS) and
+            all(type(n) is int for n in ending.values()) and ending == shares and
+            all(type(row.get(s.lower()+"_shares")) is int and
+                row[s.lower()+"_shares"] == shares[s] for s in model.SYMBOLS),
+            "PAPER_ACTION_SHARE_TRANSITION_MISMATCH")
+    return adjusted
+
+
 def verify_receipt_quote_snapshot(paper, session):
     """Check stored selected inputs against digest and receipt; never attest a vendor.
 
@@ -140,6 +189,7 @@ def verify_receipt_quote_snapshot(paper, session):
                 trade.get("execution_session")==session and
                 trade.get("reference_price")==q[field][symbol],
                 "PAPER_QUOTE_SNAPSHOT_FILL_MISMATCH")
+    snapshot_actions(paper,q)
     return "SELECTED_INPUTS_DIGEST_AND_RECEIPT_MATCH_SINGLE_VENDOR"
 
 
@@ -171,7 +221,7 @@ def _check_prior(s3,session,now):
         s3,session,prior,priorclose,opening,approval)
     state,prev_paper,prev_continuity,bootstrap=adapter._previous_state(
         s3,session,FIRST)
-    return signal,prev_paper,prev_continuity,bootstrap
+    return signal,prev_paper,prev_continuity,bootstrap,state
 
 
 def resume_existing_paper_if_any(s3,session,now):
@@ -179,7 +229,7 @@ def resume_existing_paper_if_any(s3,session,now):
     paper=_read_or_absent(s3,store.key_for("sessions",session))
     if paper is None:
         return None
-    signal,prev_paper,prev_continuity,bootstrap=_check_prior(s3,session,now)
+    signal,prev_paper,prev_continuity,bootstrap,prior_state=_check_prior(s3,session,now)
     g=adapter._verified(s3,store.key_for("genesis"))
     require(g["payload"].get("book")==store.EPOCH and
             g["payload"].get("first_session")==FIRST and
@@ -205,6 +255,7 @@ def resume_existing_paper_if_any(s3,session,now):
             and p.get("prior_continuity_sha256")==(
                 prev_continuity["sha256"] if prev_continuity else None),
             "EXISTING_PAPER_PRIOR_CHAIN_DRIFT")
+    require(p.get("start_state")==prior_state,"EXISTING_PAPER_START_STATE_DRIFT")
     snapshot_status=verify_receipt_quote_snapshot(p,session)
     # This reference is deliberately deterministic and based on stored
     # Paper version/hash. A 500 after the Paper write cannot double-trade.
