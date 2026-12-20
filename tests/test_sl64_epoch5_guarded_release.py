@@ -463,3 +463,60 @@ def test_quote_snapshot_faults(fault,error):
     elif fault=="hash_format": ev["quotes_and_actions_sha256"]="z"*64
     with pytest.raises(runtime.ProspectivePaperBlocked,match=error):
         runtime.verify_receipt_quote_snapshot(paper,"2026-11-20")
+
+
+def _action_receipt(split=0., dividend=.75):
+    from copy import deepcopy
+    from stocklens import paper as economic
+    state = economic.new_state()
+    state["shares"] = {"QQQ": 10, "TQQQ": 5}
+    state["cash"] = 97000.
+    state["cumulative_dividends"] = 2.
+    start = deepcopy(state)
+    day = "2026-11-20"
+    quotes = market(day)
+    quotes = SessionMarket(day, quotes.prices_0931, quotes.prices_0932,
+        quotes.closes, {"QQQ": dividend, "TQQQ": .25},
+        {"QQQ": split, "TQQQ": 0.}, source="YFINANCE_1M_RAW")
+    sig = {"latest": {"asof_date": "2026-11-19", "qqq_weight": 0.,
+                      "tqqq_weight": 0., "level": 0, "target_leverage": 0.,
+                      "defense_active": False}, "action": "NO_CHANGE"}
+    actions = economic._apply_corporate_actions(state, quotes)
+    trades = economic.rebalance_if_required(state, sig, quotes, False)
+    row = economic.mark_session(state, sig, quotes, trades, actions, False)
+    return {"start_state": start, "state": state, "row": row, "trades": trades,
+            "session": day, "market_evidence": runtime._quote_payload(quotes)}
+
+
+@pytest.mark.parametrize("ratio,credit", [(0., 8.75), (2., 16.25)])
+def test_pinned_dividend_credit_and_split_before_sell(ratio, credit):
+    from infra.aws.epoch5_daily_audit import reconcile
+    p = _action_receipt(split=ratio)
+    assert p["row"]["dividends_credited_session"] == credit
+    assert p["row"]["cumulative_dividends"] == credit + 2.
+    assert runtime.verify_receipt_quote_snapshot(p, p["session"]) == "SELECTED_INPUTS_DIGEST_AND_RECEIPT_MATCH_SINGLE_VENDOR"
+    reconcile(p)
+
+
+@pytest.mark.parametrize("fault", ["credit", "row_total", "state_total", "quote_div",
+                                    "quote_split", "fractional", "trade_qty", "ending_shares",
+                                    "start_shares", "boolean_credit"])
+def test_action_receipt_drift_rejected_even_after_rehash(fault):
+    from infra.aws.epoch5_daily_audit import reconcile
+    p = _action_receipt()
+    q = p["market_evidence"]["selected_quote_snapshot"]
+    if fault == "credit": p["row"]["dividends_credited_session"] += 1.
+    if fault == "row_total": p["row"]["cumulative_dividends"] += 1.
+    if fault == "state_total": p["state"]["cumulative_dividends"] += 1.
+    if fault == "quote_div": q["dividends"]["QQQ"] += .1
+    if fault == "quote_split": q["split_ratios"]["QQQ"] = 2.
+    if fault == "fractional": q["split_ratios"]["QQQ"] = .125
+    if fault == "trade_qty": p["trades"][0]["qty"] += 1
+    if fault == "ending_shares": p["state"]["shares"]["QQQ"] += 1
+    if fault == "start_shares": p["start_state"]["shares"]["QQQ"] = True
+    if fault == "boolean_credit": p["row"]["dividends_credited_session"] = True
+    p["market_evidence"]["quotes_and_actions_sha256"] = store.digest(store.canonical(q))
+    with pytest.raises(runtime.ProspectivePaperBlocked, match="PAPER_ACTION_"):
+        runtime.verify_receipt_quote_snapshot(p, p["session"])
+    with pytest.raises(runtime.ProspectivePaperBlocked, match="PAPER_ACTION_"):
+        reconcile(p)
