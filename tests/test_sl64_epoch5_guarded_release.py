@@ -520,3 +520,19 @@ def test_action_receipt_drift_rejected_even_after_rehash(fault):
         runtime.verify_receipt_quote_snapshot(p, p["session"])
     with pytest.raises(runtime.ProspectivePaperBlocked, match="PAPER_ACTION_"):
         reconcile(p)
+
+
+def test_crash_retry_never_finalizes_receipt_with_changed_start_state():
+    s3,p = _snapshot_receipt()
+    pk=store.key_for("sessions","2026-11-20")
+    ck=store.key_for("continuity","2026-11-20")
+    del s3.items[ck]
+    p["start_state"]["cash"] += 1
+    data=store.canonical(p)
+    _,v,when,meta=s3.items[pk]
+    s3.items[pk]=(data,v,when,dict(meta,sha256=store.digest(data)))
+    writes=list(s3.writes)
+    with pytest.raises(runtime.ProspectivePaperBlocked,match="EXISTING_PAPER_START_STATE_DRIFT"):
+        runtime.run_current_session(s3,now="2026-11-20T23:45:00Z",
+            market_fetch=lambda *_: pytest.fail("must not refetch"))
+    assert ck not in s3.items and s3.writes == writes
