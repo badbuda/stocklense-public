@@ -360,3 +360,11 @@ def test_long_gap_never_drops_first_missing_session(monkeypatch):
     assert [r["session"] for r in a.gap_evidence(None, None, dates)] == [dates[0], *dates[-4:]]
     assert [r["session"] for r in a.gap_evidence(None, None, dates[:3])] == dates[:3]
     assert a.gap_evidence(None, None, []) == []
+
+
+@pytest.mark.parametrize("field", ["cumulative_fees", "cumulative_slippage_cost", "cumulative_dividends"])
+def test_legacy_end_state_cash_accounting_cannot_drift(field):
+    p = sample()
+    p["state"][field] += 1
+    with pytest.raises(ValueError):
+        reconcile(p)

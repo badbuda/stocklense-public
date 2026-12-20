@@ -25,6 +25,13 @@ def reconcile(paper):
     start, row, end = paper["start_state"], paper["row"], paper["state"]
     cash = start["cash"] + row["dividends_credited_session"]
     shares = dict(start["shares"])
+    # Legacy hash-only receipts cannot prove action amounts. For newer receipts
+    # bind the ex-date credit and split-adjusted holdings to selected inputs.
+    evidence = paper.get("market_evidence") or {}
+    if "selected_quote_snapshot" in evidence:
+        from infra.aws import sl64_epoch5_prospective_runtime as runtime
+        runtime.verify_receipt_quote_snapshot(paper, paper["session"])
+        shares = runtime.snapshot_actions(paper, evidence["selected_quote_snapshot"])
     fees, slippage = start["cumulative_fees"], start["cumulative_slippage_cost"]
     turnover = 0.
     check(row["fee_bps"] == 2 and row["slippage_bps"] == 10, "RECEIPT_COST_POLICY")
@@ -51,8 +58,8 @@ def reconcile(paper):
         shares[symbol] += sign * qty
         fees += fee
         slippage += cost
-    # Split ratios are not stored in these receipts. Any unexplained share move
-    # needs raw corporate-action evidence and cannot be inferred from ending shares.
+    # No split inference from ending holdings. Only full archived selected
+    # snapshots permit a split-adjusted share transition.
     check(shares == end["shares"] == {"QQQ": row["qqq_shares"], "TQQQ": row["tqqq_shares"]},
           "SHARES_REQUIRE_RECONCILIATION")
     check(row["trade_count_session"] == len(paper["trades"]), "SESSION_TRADE_COUNT")
@@ -61,6 +68,12 @@ def reconcile(paper):
     money(cash, end["cash"], "END_CASH")
     money(fees, row["cumulative_fees"], "FEES")
     money(slippage, row["cumulative_slippage_cost"], "SLIPPAGE")
+    money(fees, end["cumulative_fees"], "END_FEES")
+    money(slippage, end["cumulative_slippage_cost"], "END_SLIPPAGE")
+    cumulative = start["cumulative_dividends"] + row["dividends_credited_session"]
+    check(row["dividends_credited_session"] >= 0, "NEGATIVE_CASH_DISTRIBUTION")
+    money(cumulative, row["cumulative_dividends"], "DIVIDEND_TOTAL")
+    money(cumulative, end["cumulative_dividends"], "END_DIVIDEND_TOTAL")
     nav = cash + shares["QQQ"] * row["qqq_close"] + shares["TQQQ"] * row["tqqq_close"]
     money(nav, row["equity"], "NAV")
     money(nav, end["last_equity"], "END_NAV")

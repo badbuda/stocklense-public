@@ -11,7 +11,9 @@ every receipt makes that limitation explicit. No broker APIs are ever used.
 """
 from __future__ import annotations
 
-from datetime import datetime,timedelta,timezone
+from datetime import date,datetime,timedelta,timezone
+from decimal import Decimal
+from numbers import Real
 import hashlib
 from copy import deepcopy
 import json
@@ -54,6 +56,67 @@ def session_from_clock(now):
     return local
 
 
+# Dated known distribution-risk sessions, not declared amounts or an
+# evergreen calendar. A zero here is ambiguous until issuer review; on other
+# dates provider-reported zero still is not independent action verification.
+# QQQ US 12/21: https://www.wallstreethorizon.com/QQQ-dividend-calendar
+# TQQQ 12/23 schedule: https://www.proshares.com/resources/distributions/distribution-schedule
+# Observed 2026-12-20. If a schedule changes, review and update this guard.
+EXPECTED_DISTRIBUTION_REVIEW = {"2026-12-21": "QQQ", "2026-12-23": "TQQQ"}
+
+
+def strict_session_market(prior, day, *, base_fetch=None, daily_fetch=None):
+    """Catch missing/NaN daily actions that the legacy model maps to zero.
+
+    Two requests to the SAME provider; no independent price or action proof.
+    Only the prospective ST path is changed, never frozen decision rules.
+    """
+    cal = xcals.get_calendar("XNYS")
+    require(cal.is_session(day) and cal.previous_session(day).date().isoformat() == prior,
+            "ST_MARKET_NONCONSECUTIVE_SESSION")
+    market = (base_fetch or model.fetch_execution_market)(prior, day)
+    require(type(market) is model.SessionMarket and market.session_date == day
+            and market.source == VENDOR, "ST_MARKET_NOT_YFINANCE_CURRENT_SESSION")
+    _quote_payload(market)
+    if daily_fetch is None:
+        import yfinance as yf
+        def daily_fetch(symbol):
+            return yf.Ticker(symbol).history(start=day,
+                end=(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
+                interval="1d", auto_adjust=False, actions=True, prepost=False)
+    for symbol in model.SYMBOLS:
+        frame = daily_fetch(symbol)
+        require(frame is not None and len(frame) == 1 and
+                {"Close", "Dividends", "Stock Splits"} <= set(frame.columns),
+                "ST_DAILY_ACTION_ROW_MISSING:"+symbol)
+        require(frame.columns.is_unique, "ST_DAILY_ACTION_DUPLICATE_COLUMN:"+symbol)
+        idx = frame.index[0]
+        require(getattr(idx, "tzinfo", None) is not None and
+                idx.tz_convert("America/New_York").date().isoformat() == day,
+                "ST_DAILY_ACTION_WRONG_SESSION:"+symbol)
+        for name in ("Close", "Dividends", "Stock Splits", "Capital Gains"):
+            if name not in frame.columns:
+                continue
+            v = frame[name].iloc[0]
+            require(isinstance(v, Real) and not isinstance(v, bool) and math.isfinite(v)
+                    and (v > 0 if name == "Close" else v >= 0),
+                    "ST_DAILY_ACTION_INVALID_VALUE:"+symbol)
+            if name == "Capital Gains":
+                require(v == 0, "ST_CAPITAL_GAINS_REVIEW_REQUIRED:"+symbol)
+        row = frame.iloc[0]
+        close, div, split = (float(row[k]) for k in ("Close", "Dividends", "Stock Splits"))
+        require(abs(Decimal(str(close))-Decimal(str(market.closes[symbol]))) <= Decimal("0.01"),
+                "ST_DAILY_MINUTE_CLOSE_DISAGREEMENT:"+symbol)
+        require(abs(div-market.dividends[symbol]) <= 1e-8 and
+                abs(split-market.split_ratios[symbol]) <= 1e-8
+                and (div == 0) == (market.dividends[symbol] == 0)
+                and (split == 0) == (market.split_ratios[symbol] == 0),
+                "ST_DAILY_ACTION_DISAGREEMENT:"+symbol)
+        if EXPECTED_DISTRIBUTION_REVIEW.get(day) == symbol:
+            require(div > 0, "ST_SCHEDULED_DISTRIBUTION_UNRESOLVED:"+symbol)
+    return market
+
+
 def _quote_payload(market):
     require(type(market) is model.SessionMarket
             and market.source==VENDOR,
@@ -69,11 +132,11 @@ def _quote_payload(market):
                             "dividends","split_ratios")),
             "EPOCH5_MISSING_QUOTE_OR_ACTION_SYMBOL")
     for kind in ("prices_0931","prices_0932","closes"):
-        require(all(math.isfinite(float(x)) and float(x)>0
+        require(all(type(x) in (int,float) and math.isfinite(x) and x>0
                     for x in getattr(market,kind).values()),
                 "EPOCH5_PRICE_NOT_FINITE_POSITIVE")
     for kind in ("dividends","split_ratios"):
-        require(all(math.isfinite(float(x)) and float(x)>=0
+        require(all(type(x) in (int,float) and math.isfinite(x) and x>=0
                     for x in getattr(market,kind).values()),
                 "EPOCH5_ACTION_NONFINITE_OR_NEGATIVE")
     raw=store.canonical(quote)
@@ -90,6 +153,55 @@ def _quote_payload(market):
         "synthetic_quotes":False,
     }
 
+
+
+def snapshot_actions(paper, quote):
+    """Recompute ex-date model credit from pre-trade holdings and pinned actions.
+
+    This is modeled cash accounting, not a broker payment/settlement claim.
+    Splits precede dividends in the frozen model. Reject fractional shares.
+    """
+    start, end, row = (paper.get(k) for k in ("start_state", "state", "row"))
+    require(all(type(x) is dict for x in (start, end, row)),
+            "PAPER_ACTION_STATE_MISSING")
+    before = start.get("shares")
+    require(type(before) is dict and set(before) == set(model.SYMBOLS) and
+            all(type(n) is int and n >= 0 for n in before.values()),
+            "PAPER_ACTION_START_SHARES_INVALID")
+    adjusted = dict(before)
+    for sym in model.SYMBOLS:
+        ratio = quote["split_ratios"][sym]
+        if ratio:
+            count = before[sym] * ratio
+            require(math.isfinite(count) and
+                    math.isclose(count, round(count), rel_tol=0, abs_tol=1e-9),
+                    "PAPER_ACTION_FRACTIONAL_SPLIT")
+            adjusted[sym] = round(count)
+    credit = sum(adjusted[s] * quote["dividends"][s] for s in model.SYMBOLS)
+    def amount(value):
+        return type(value) in (int, float) and math.isfinite(value) and value >= 0
+    cumulative = start.get("cumulative_dividends")
+    require(amount(credit) and amount(cumulative), "PAPER_ACTION_INVALID_CREDIT")
+    for value, expected in ((row.get("dividends_credited_session"), credit),
+                            (row.get("cumulative_dividends"), cumulative + credit),
+                            (end.get("cumulative_dividends"), cumulative + credit)):
+        require(amount(value) and math.isclose(value, expected, rel_tol=0, abs_tol=1e-5),
+                "PAPER_ACTION_DIVIDEND_CREDIT_MISMATCH")
+    # Independently reconcile the share transition even when a split is present.
+    shares = dict(adjusted)
+    for trade in paper["trades"]:
+        symbol, side, qty = trade.get("symbol"), trade.get("side"), trade.get("qty")
+        require(symbol in shares and side in ("BUY", "SELL") and
+                type(qty) is int and qty > 0, "PAPER_ACTION_TRADE_INVALID")
+        shares[symbol] += qty if side == "BUY" else -qty
+        require(shares[symbol] >= 0, "PAPER_ACTION_NEGATIVE_SHARES")
+    ending = end.get("shares")
+    require(type(ending) is dict and set(ending) == set(model.SYMBOLS) and
+            all(type(n) is int for n in ending.values()) and ending == shares and
+            all(type(row.get(s.lower()+"_shares")) is int and
+                row[s.lower()+"_shares"] == shares[s] for s in model.SYMBOLS),
+            "PAPER_ACTION_SHARE_TRANSITION_MISMATCH")
+    return adjusted
 
 
 def verify_receipt_quote_snapshot(paper, session):
@@ -140,6 +252,7 @@ def verify_receipt_quote_snapshot(paper, session):
                 trade.get("execution_session")==session and
                 trade.get("reference_price")==q[field][symbol],
                 "PAPER_QUOTE_SNAPSHOT_FILL_MISMATCH")
+    snapshot_actions(paper,q)
     return "SELECTED_INPUTS_DIGEST_AND_RECEIPT_MATCH_SINGLE_VENDOR"
 
 
@@ -171,7 +284,7 @@ def _check_prior(s3,session,now):
         s3,session,prior,priorclose,opening,approval)
     state,prev_paper,prev_continuity,bootstrap=adapter._previous_state(
         s3,session,FIRST)
-    return signal,prev_paper,prev_continuity,bootstrap
+    return signal,prev_paper,prev_continuity,bootstrap,state
 
 
 def resume_existing_paper_if_any(s3,session,now):
@@ -179,7 +292,7 @@ def resume_existing_paper_if_any(s3,session,now):
     paper=_read_or_absent(s3,store.key_for("sessions",session))
     if paper is None:
         return None
-    signal,prev_paper,prev_continuity,bootstrap=_check_prior(s3,session,now)
+    signal,prev_paper,prev_continuity,bootstrap,prior_state=_check_prior(s3,session,now)
     g=adapter._verified(s3,store.key_for("genesis"))
     require(g["payload"].get("book")==store.EPOCH and
             g["payload"].get("first_session")==FIRST and
@@ -205,6 +318,7 @@ def resume_existing_paper_if_any(s3,session,now):
             and p.get("prior_continuity_sha256")==(
                 prev_continuity["sha256"] if prev_continuity else None),
             "EXISTING_PAPER_PRIOR_CHAIN_DRIFT")
+    require(p.get("start_state")==prior_state,"EXISTING_PAPER_START_STATE_DRIFT")
     snapshot_status=verify_receipt_quote_snapshot(p,session)
     # This reference is deliberately deterministic and based on stored
     # Paper version/hash. A 500 after the Paper write cannot double-trade.
@@ -248,7 +362,7 @@ def run_current_session(s3,*,now,market_fetch=None):
     prior,_,_,_=adapter._market_clock(session,now)
     # Verify all immutable inputs BEFORE network calls or new writes.
     _check_prior(s3,session,now)
-    fetch=market_fetch or model.fetch_execution_market
+    fetch=market_fetch or strict_session_market
     market=fetch(prior,session)
     require(market.session_date==session,
             "EPOCH5_MODEL_FETCH_RETURNED_WRONG_SESSION")

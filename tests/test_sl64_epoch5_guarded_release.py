@@ -463,3 +463,154 @@ def test_quote_snapshot_faults(fault,error):
     elif fault=="hash_format": ev["quotes_and_actions_sha256"]="z"*64
     with pytest.raises(runtime.ProspectivePaperBlocked,match=error):
         runtime.verify_receipt_quote_snapshot(paper,"2026-11-20")
+
+
+def _action_receipt(split=0., dividend=.75):
+    from copy import deepcopy
+    from stocklens import paper as economic
+    state = economic.new_state()
+    state["shares"] = {"QQQ": 10, "TQQQ": 5}
+    state["cash"] = 97000.
+    state["cumulative_dividends"] = 2.
+    start = deepcopy(state)
+    day = "2026-11-20"
+    quotes = market(day)
+    quotes = SessionMarket(day, quotes.prices_0931, quotes.prices_0932,
+        quotes.closes, {"QQQ": dividend, "TQQQ": .25},
+        {"QQQ": split, "TQQQ": 0.}, source="YFINANCE_1M_RAW")
+    sig = {"latest": {"asof_date": "2026-11-19", "qqq_weight": 0.,
+                      "tqqq_weight": 0., "level": 0, "target_leverage": 0.,
+                      "defense_active": False}, "action": "NO_CHANGE"}
+    actions = economic._apply_corporate_actions(state, quotes)
+    trades = economic.rebalance_if_required(state, sig, quotes, False)
+    row = economic.mark_session(state, sig, quotes, trades, actions, False)
+    return {"start_state": start, "state": state, "row": row, "trades": trades,
+            "session": day, "market_evidence": runtime._quote_payload(quotes)}
+
+
+@pytest.mark.parametrize("ratio,credit", [(0., 8.75), (2., 16.25)])
+def test_pinned_dividend_credit_and_split_before_sell(ratio, credit):
+    from infra.aws.epoch5_daily_audit import reconcile
+    p = _action_receipt(split=ratio)
+    assert p["row"]["dividends_credited_session"] == credit
+    assert p["row"]["cumulative_dividends"] == credit + 2.
+    assert runtime.verify_receipt_quote_snapshot(p, p["session"]) == "SELECTED_INPUTS_DIGEST_AND_RECEIPT_MATCH_SINGLE_VENDOR"
+    reconcile(p)
+
+
+@pytest.mark.parametrize("fault", ["credit", "row_total", "state_total", "quote_div",
+                                    "quote_split", "fractional", "trade_qty", "ending_shares",
+                                    "start_shares", "boolean_credit"])
+def test_action_receipt_drift_rejected_even_after_rehash(fault):
+    from infra.aws.epoch5_daily_audit import reconcile
+    p = _action_receipt()
+    q = p["market_evidence"]["selected_quote_snapshot"]
+    if fault == "credit": p["row"]["dividends_credited_session"] += 1.
+    if fault == "row_total": p["row"]["cumulative_dividends"] += 1.
+    if fault == "state_total": p["state"]["cumulative_dividends"] += 1.
+    if fault == "quote_div": q["dividends"]["QQQ"] += .1
+    if fault == "quote_split": q["split_ratios"]["QQQ"] = 2.
+    if fault == "fractional": q["split_ratios"]["QQQ"] = .125
+    if fault == "trade_qty": p["trades"][0]["qty"] += 1
+    if fault == "ending_shares": p["state"]["shares"]["QQQ"] += 1
+    if fault == "start_shares": p["start_state"]["shares"]["QQQ"] = True
+    if fault == "boolean_credit": p["row"]["dividends_credited_session"] = True
+    p["market_evidence"]["quotes_and_actions_sha256"] = store.digest(store.canonical(q))
+    with pytest.raises(runtime.ProspectivePaperBlocked, match="PAPER_ACTION_"):
+        runtime.verify_receipt_quote_snapshot(p, p["session"])
+    with pytest.raises(runtime.ProspectivePaperBlocked, match="PAPER_ACTION_"):
+        reconcile(p)
+
+
+def test_crash_retry_never_finalizes_receipt_with_changed_start_state():
+    s3,p = _snapshot_receipt()
+    pk=store.key_for("sessions","2026-11-20")
+    ck=store.key_for("continuity","2026-11-20")
+    del s3.items[ck]
+    p["start_state"]["cash"] += 1
+    data=store.canonical(p)
+    _,v,when,meta=s3.items[pk]
+    s3.items[pk]=(data,v,when,dict(meta,sha256=store.digest(data)))
+    writes=list(s3.writes)
+    with pytest.raises(runtime.ProspectivePaperBlocked,match="EXISTING_PAPER_START_STATE_DRIFT"):
+        runtime.run_current_session(s3,now="2026-11-20T23:45:00Z",
+            market_fetch=lambda *_: pytest.fail("must not refetch"))
+    assert ck not in s3.items and s3.writes == writes
+
+
+def _daily_action_frame(symbol, day, div=0., split=0.):
+    import pandas as pd
+    return pd.DataFrame({"Close": [100. if symbol == "QQQ" else 50.],
+                         "Dividends": [div], "Stock Splits": [split]},
+                        index=pd.DatetimeIndex([day], tz="America/New_York"))
+
+
+@pytest.mark.parametrize("fault,error", [
+    ("empty","ROW_MISSING"), ("missing","ROW_MISSING"), ("nan","INVALID_VALUE"),
+    ("bool","INVALID_VALUE"), ("negative","INVALID_VALUE"), ("duplicate","DUPLICATE_COLUMN"),
+    ("date","WRONG_SESSION"), ("price","CLOSE_DISAGREEMENT"),
+    ("dividend","ACTION_DISAGREEMENT"), ("split","ACTION_DISAGREEMENT"),
+    ("tiny","ACTION_DISAGREEMENT"), ("capital","CAPITAL_GAINS_REVIEW_REQUIRED"),
+])
+def test_strict_st_market_never_treats_missing_or_ambiguous_actions_as_zero(fault,error):
+    import pandas as pd
+    day, prior = "2026-12-18", "2026-12-17"
+    def daily(symbol):
+        f = _daily_action_frame(symbol,day)
+        if fault == "empty": return f.iloc[:0]
+        if fault == "missing": return f.drop(columns="Dividends")
+        if fault == "nan": return f.assign(Dividends=float("nan"))
+        if fault == "bool": return f.assign(Dividends=False)
+        if fault == "negative": return f.assign(Dividends=-.01)
+        if fault == "duplicate": return pd.concat([f,f[["Dividends"]]],axis=1)
+        if fault == "date": return _daily_action_frame(symbol,prior)
+        if fault == "price": return f.assign(Close=f.Close+.02)
+        if fault == "dividend": return f.assign(Dividends=.1)
+        if fault == "split": return f.assign(**{"Stock Splits":2.})
+        if fault == "tiny": return f.assign(Dividends=1e-10)
+        if fault == "capital": return f.assign(**{"Capital Gains":.1})
+        return f
+    with pytest.raises(runtime.ProspectivePaperBlocked,match=error):
+        runtime.strict_session_market(prior,day,base_fetch=lambda *_:market(day),daily_fetch=daily)
+
+
+@pytest.mark.parametrize("prior,day,symbol", [
+    ("2026-12-18","2026-12-21","QQQ"), ("2026-12-22","2026-12-23","TQQQ")
+])
+def test_scheduled_distribution_review_requires_observed_positive_amount(prior,day,symbol):
+    m=market(day)
+    with pytest.raises(runtime.ProspectivePaperBlocked,match="ST_SCHEDULED_DISTRIBUTION_UNRESOLVED:"+symbol):
+        runtime.strict_session_market(prior,day,base_fetch=lambda *_:m,
+            daily_fetch=lambda s:_daily_action_frame(s,day))
+    # Synthetic example only; never presume the scheduled distribution amount.
+    m.dividends[symbol]=.25
+    assert runtime.strict_session_market(prior,day,base_fetch=lambda *_:m,
+        daily_fetch=lambda s:_daily_action_frame(s,day,m.dividends[s]))==m
+
+
+def test_normal_session_can_have_valid_provider_reported_zero_action():
+    day="2026-12-18"
+    m=market(day)
+    assert runtime.strict_session_market("2026-12-17",day,base_fetch=lambda *_:m,
+        daily_fetch=lambda s:_daily_action_frame(s,day))==m
+
+
+def test_default_st_path_uses_strict_vendor_validation_before_new_write(monkeypatch):
+    s3,_,_=setup()
+    before=list(s3.writes)
+    called=[]
+    def strict(prior,day):
+        called.append((prior,day))
+        raise runtime.ProspectivePaperBlocked("ST_DAILY_ACTION_ROW_MISSING:QQQ")
+    monkeypatch.setattr(runtime,"strict_session_market",strict)
+    with pytest.raises(runtime.ProspectivePaperBlocked,match="ST_DAILY_ACTION_ROW_MISSING"):
+        runtime.run_current_session(s3,now="2026-11-20T23:40:00Z")
+    assert called==[("2026-11-19","2026-11-20")] and s3.writes==before
+
+
+@pytest.mark.parametrize("field,value", [("prices_0931", True), ("closes", "100"), ("dividends", False), ("split_ratios", "0")])
+def test_live_quote_snapshot_rejects_non_numeric_typed_inputs(field,value):
+    m=market()
+    getattr(m,field)["QQQ"]=value
+    with pytest.raises(runtime.ProspectivePaperBlocked, match="EPOCH5_(PRICE|ACTION)"):
+        runtime._quote_payload(m)
