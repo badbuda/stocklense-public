@@ -536,3 +536,73 @@ def test_crash_retry_never_finalizes_receipt_with_changed_start_state():
         runtime.run_current_session(s3,now="2026-11-20T23:45:00Z",
             market_fetch=lambda *_: pytest.fail("must not refetch"))
     assert ck not in s3.items and s3.writes == writes
+
+
+def _daily_action_frame(symbol, day, div=0., split=0.):
+    import pandas as pd
+    return pd.DataFrame({"Close": [100. if symbol == "QQQ" else 50.],
+                         "Dividends": [div], "Stock Splits": [split]},
+                        index=pd.DatetimeIndex([day], tz="America/New_York"))
+
+
+@pytest.mark.parametrize("fault,error", [
+    ("empty","ROW_MISSING"), ("missing","ROW_MISSING"), ("nan","INVALID_VALUE"),
+    ("bool","INVALID_VALUE"), ("negative","INVALID_VALUE"), ("duplicate","DUPLICATE_COLUMN"),
+    ("date","WRONG_SESSION"), ("price","CLOSE_DISAGREEMENT"),
+    ("dividend","ACTION_DISAGREEMENT"), ("split","ACTION_DISAGREEMENT"),
+    ("tiny","ACTION_DISAGREEMENT"), ("capital","CAPITAL_GAINS_REVIEW_REQUIRED"),
+])
+def test_strict_st_market_never_treats_missing_or_ambiguous_actions_as_zero(fault,error):
+    import pandas as pd
+    day, prior = "2026-12-18", "2026-12-17"
+    def daily(symbol):
+        f = _daily_action_frame(symbol,day)
+        if fault == "empty": return f.iloc[:0]
+        if fault == "missing": return f.drop(columns="Dividends")
+        if fault == "nan": return f.assign(Dividends=float("nan"))
+        if fault == "bool": return f.assign(Dividends=False)
+        if fault == "negative": return f.assign(Dividends=-.01)
+        if fault == "duplicate": return pd.concat([f,f[["Dividends"]]],axis=1)
+        if fault == "date": return _daily_action_frame(symbol,prior)
+        if fault == "price": return f.assign(Close=f.Close+.02)
+        if fault == "dividend": return f.assign(Dividends=.1)
+        if fault == "split": return f.assign(**{"Stock Splits":2.})
+        if fault == "tiny": return f.assign(Dividends=1e-10)
+        if fault == "capital": return f.assign(**{"Capital Gains":.1})
+        return f
+    with pytest.raises(runtime.ProspectivePaperBlocked,match=error):
+        runtime.strict_session_market(prior,day,base_fetch=lambda *_:market(day),daily_fetch=daily)
+
+
+@pytest.mark.parametrize("prior,day,symbol", [
+    ("2026-12-18","2026-12-21","QQQ"), ("2026-12-22","2026-12-23","TQQQ")
+])
+def test_scheduled_distribution_review_requires_observed_positive_amount(prior,day,symbol):
+    m=market(day)
+    with pytest.raises(runtime.ProspectivePaperBlocked,match="ST_SCHEDULED_DISTRIBUTION_UNRESOLVED:"+symbol):
+        runtime.strict_session_market(prior,day,base_fetch=lambda *_:m,
+            daily_fetch=lambda s:_daily_action_frame(s,day))
+    # Synthetic example only; never presume the scheduled distribution amount.
+    m.dividends[symbol]=.25
+    assert runtime.strict_session_market(prior,day,base_fetch=lambda *_:m,
+        daily_fetch=lambda s:_daily_action_frame(s,day,m.dividends[s]))==m
+
+
+def test_normal_session_can_have_valid_provider_reported_zero_action():
+    day="2026-12-18"
+    m=market(day)
+    assert runtime.strict_session_market("2026-12-17",day,base_fetch=lambda *_:m,
+        daily_fetch=lambda s:_daily_action_frame(s,day))==m
+
+
+def test_default_st_path_uses_strict_vendor_validation_before_new_write(monkeypatch):
+    s3,_,_=setup()
+    before=list(s3.writes)
+    called=[]
+    def strict(prior,day):
+        called.append((prior,day))
+        raise runtime.ProspectivePaperBlocked("ST_DAILY_ACTION_ROW_MISSING:QQQ")
+    monkeypatch.setattr(runtime,"strict_session_market",strict)
+    with pytest.raises(runtime.ProspectivePaperBlocked,match="ST_DAILY_ACTION_ROW_MISSING"):
+        runtime.run_current_session(s3,now="2026-11-20T23:40:00Z")
+    assert called==[("2026-11-19","2026-11-20")] and s3.writes==before
