@@ -606,3 +606,11 @@ def test_default_st_path_uses_strict_vendor_validation_before_new_write(monkeypa
     with pytest.raises(runtime.ProspectivePaperBlocked,match="ST_DAILY_ACTION_ROW_MISSING"):
         runtime.run_current_session(s3,now="2026-11-20T23:40:00Z")
     assert called==[("2026-11-19","2026-11-20")] and s3.writes==before
+
+
+@pytest.mark.parametrize("field,value", [("prices_0931", True), ("closes", "100"), ("dividends", False), ("split_ratios", "0")])
+def test_live_quote_snapshot_rejects_non_numeric_typed_inputs(field,value):
+    m=market()
+    getattr(m,field)["QQQ"]=value
+    with pytest.raises(runtime.ProspectivePaperBlocked, match="EPOCH5_(PRICE|ACTION)"):
+        runtime._quote_payload(m)
