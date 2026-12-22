@@ -1,27 +1,27 @@
 {
   "kind": "HISTORICAL_REPLAY_NOT_PROSPECTIVE",
   "frozen_model": "StockLens 8.0",
-  "sessions": 252,
-  "first_date": "2025-12-18",
-  "last_date": "2026-12-18",
+  "sessions": 251,
+  "first_date": "2025-12-22",
+  "last_date": "2026-12-21",
   "state_transitions": 7,
   "defense_sessions": 0,
   "level_counts": {
-    "1": 40,
+    "1": 41,
     "2": 18,
-    "3": 194
+    "3": 192
   },
-  "dataset_sha256": "82018dfbf7de46317319bc423f70c2e03deb3504fa95fcd9787efb6f994d6d6d",
+  "dataset_sha256": "2f6f741af35e14bc896949f0d1f4bd25fa3181034561b1ee3245ff5cc882ba2b",
   "source_audit": {
     "source": "YFINANCE_QQQ_AUTO_ADJUSTED",
-    "raw_rows": 4772,
-    "completed_rows": 4772,
+    "raw_rows": 4773,
+    "completed_rows": 4773,
     "feature_window_sessions": 253,
-    "feature_window_sha256": "8cb93233808dcc80e5839234e805d476d1b855a7e142c7cd5f872d4bfaf24c53",
-    "raw_last_date": "2026-12-18",
-    "last_completed_date": "2026-12-18",
+    "feature_window_sha256": "295a00cb38bb98794c5f076521b332e45a42abb76d677f5e9b88094b63bb9399",
+    "raw_last_date": "2026-12-21",
+    "last_completed_date": "2026-12-21",
     "dropped_incomplete_current_session": false,
-    "ny_time_at_validation": "2026-12-18T21:34:46.582730-05:00",
+    "ny_time_at_validation": "2026-12-21T23:15:43.586415-05:00",
     "safe_after_ny_time": "18:00"
   }
 }

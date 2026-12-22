@@ -2,6 +2,62 @@
   "schema_version": 1,
   "items": [
     {
+      "short_sha": "93b13c3",
+      "date": "2026-12-20T09:23:22+02:00",
+      "title": "SL-13 verify pinned corporate actions and starting state before continuity (#272)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "bca169e",
+      "date": "2026-12-20T00:16:33+02:00",
+      "title": "SL-18 browser E2E: deterministic Paper unavailable, empty and partial states (#271)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "42ed2bb",
+      "date": "2026-12-19T22:12:49Z",
+      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "3b04645",
+      "date": "2026-12-20T00:12:32+02:00",
+      "title": "SL-18 distinguish active Paper window from legacy archive and missing evidence (#270)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "de0a795",
+      "date": "2026-12-20T00:06:04+02:00",
+      "title": "SL-13 Preserve first missing session and diagnose next opening during weekends (#269)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "575053b",
+      "date": "2026-12-19T22:01:47Z",
+      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "a20106e",
+      "date": "2026-12-20T00:01:24+02:00",
+      "title": "SL-18 Build portal history from the reconciled observed ETF snapshot (#268)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "ad2ded2",
+      "date": "2026-12-19T02:34:57Z",
+      "title": "shadow: record prospective evidence 2026-12-18",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "b9e664b",
       "date": "2026-12-18T23:27:27+02:00",
       "title": "SL-13 Report active alarms and pending ST dependencies even when the verified ledger stops (#267)",
@@ -26,68 +82,68 @@
       "short_sha": "27afa42",
       "date": "2026-12-18T09:33:23+02:00",
       "title": "SL-13 Inspect every due Epoch5 pair after the first missing session (#264)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "ef1a266",
-      "date": "2026-12-17T17:57:48+02:00",
-      "title": "SL-13: integrate CI-green gap projection with verified anchor tooling (#261)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "a1a2660",
-      "date": "2026-12-17T17:53:55+02:00",
-      "title": "SL-11 SL-13: verify exact deployed Signal wrapper and immutable recovery anchor (#259)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "7417919",
-      "date": "2026-12-17T17:43:18+02:00",
-      "title": "SL-11: fail visibly on final ST Signal deferral and verify archive readback (#258)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "40ba230",
-      "date": "2026-12-17T17:30:48+02:00",
-      "title": "SL-11: audit current ST signal retry schedule without changing legacy or PROD (#257)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "74e4571",
-      "date": "2026-12-17T15:05:48+02:00",
-      "title": "SL-13 SL-43 Preserve verified prefix on missing ST receipt pair (#256)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "41ece13",
-      "date": "2026-12-17T12:36:07+02:00",
-      "title": "SL-13 SL-43 Identify missing ST receipts using restricted version inventory (#255)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "666fa3a",
-      "date": "2026-12-16T12:41:48+02:00",
-      "title": "SL-27 SL-51 Verify daily ETF prices against Nasdaq and reproduce the Paper research comparison (#254)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "1d2ea57",
-      "date": "2026-12-16T12:40:13+02:00",
-      "title": "Merge pull request #253 from badbuda/research/sl16-sl48-dec16-overlay-batch",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }
   ],
   "high_signal_items": [
     {
+      "short_sha": "93b13c3",
+      "date": "2026-12-20T09:23:22+02:00",
+      "title": "SL-13 verify pinned corporate actions and starting state before continuity (#272)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "bca169e",
+      "date": "2026-12-20T00:16:33+02:00",
+      "title": "SL-18 browser E2E: deterministic Paper unavailable, empty and partial states (#271)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "42ed2bb",
+      "date": "2026-12-19T22:12:49Z",
+      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "3b04645",
+      "date": "2026-12-20T00:12:32+02:00",
+      "title": "SL-18 distinguish active Paper window from legacy archive and missing evidence (#270)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "de0a795",
+      "date": "2026-12-20T00:06:04+02:00",
+      "title": "SL-13 Preserve first missing session and diagnose next opening during weekends (#269)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "575053b",
+      "date": "2026-12-19T22:01:47Z",
+      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "a20106e",
+      "date": "2026-12-20T00:01:24+02:00",
+      "title": "SL-18 Build portal history from the reconciled observed ETF snapshot (#268)",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
+      "short_sha": "ad2ded2",
+      "date": "2026-12-19T02:34:57Z",
+      "title": "shadow: record prospective evidence 2026-12-18",
+      "kind": "PROJECT",
+      "impact": "Repository change; CI validation is separate."
+    },
+    {
       "short_sha": "b9e664b",
       "date": "2026-12-18T23:27:27+02:00",
       "title": "SL-13 Report active alarms and pending ST dependencies even when the verified ledger stops (#267)",
@@ -114,83 +170,27 @@
       "title": "SL-13 Inspect every due Epoch5 pair after the first missing session (#264)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "ef1a266",
-      "date": "2026-12-17T17:57:48+02:00",
-      "title": "SL-13: integrate CI-green gap projection with verified anchor tooling (#261)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "a1a2660",
-      "date": "2026-12-17T17:53:55+02:00",
-      "title": "SL-11 SL-13: verify exact deployed Signal wrapper and immutable recovery anchor (#259)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "7417919",
-      "date": "2026-12-17T17:43:18+02:00",
-      "title": "SL-11: fail visibly on final ST Signal deferral and verify archive readback (#258)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "40ba230",
-      "date": "2026-12-17T17:30:48+02:00",
-      "title": "SL-11: audit current ST signal retry schedule without changing legacy or PROD (#257)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "74e4571",
-      "date": "2026-12-17T15:05:48+02:00",
-      "title": "SL-13 SL-43 Preserve verified prefix on missing ST receipt pair (#256)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "41ece13",
-      "date": "2026-12-17T12:36:07+02:00",
-      "title": "SL-13 SL-43 Identify missing ST receipts using restricted version inventory (#255)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "666fa3a",
-      "date": "2026-12-16T12:41:48+02:00",
-      "title": "SL-27 SL-51 Verify daily ETF prices against Nasdaq and reproduce the Paper research comparison (#254)",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
-    },
-    {
-      "short_sha": "1d2ea57",
-      "date": "2026-12-16T12:40:13+02:00",
-      "title": "Merge pull request #253 from badbuda/research/sl16-sl48-dec16-overlay-batch",
-      "kind": "PROJECT",
-      "impact": "Repository change; CI validation is separate."
     }
   ],
   "recent_summary": [
     {
-      "short_sha": "b9e664b",
-      "date": "2026-12-18T23:27:27+02:00",
-      "title": "SL-13 Report active alarms and pending ST dependencies even when the verified ledger stops (#267)",
+      "short_sha": "93b13c3",
+      "date": "2026-12-20T09:23:22+02:00",
+      "title": "SL-13 verify pinned corporate actions and starting state before continuity (#272)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "342d9a3",
-      "date": "2026-12-18T10:20:50+02:00",
-      "title": "SL-13 Diagnose missing lag-1 signals and predecessor pairs before market acquisition (#266)",
+      "short_sha": "bca169e",
+      "date": "2026-12-20T00:16:33+02:00",
+      "title": "SL-18 browser E2E: deterministic Paper unavailable, empty and partial states (#271)",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     },
     {
-      "short_sha": "01350a4",
-      "date": "2026-12-18T10:14:31+02:00",
-      "title": "SL-13 Diagnose missing lag-1 signals and predecessor pairs before market acquisition (#265)",
+      "short_sha": "42ed2bb",
+      "date": "2026-12-19T22:12:49Z",
+      "title": "ops: publish source-hashed blocked-or-ready evidence closeout",
       "kind": "PROJECT",
       "impact": "Repository change; CI validation is separate."
     }

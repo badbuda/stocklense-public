@@ -78,68 +78,68 @@
   "data_availability": {
     "^VIX": {
       "first": "2010-02-11",
-      "last": "2026-12-18",
-      "observations": 4243
+      "last": "2026-12-21",
+      "observations": 4244
     },
     "^VIX3M": {
       "first": "2010-02-11",
-      "last": "2026-12-18",
-      "observations": 4240
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "^VVIX": {
       "first": "2010-02-11",
-      "last": "2026-12-18",
-      "observations": 4231
+      "last": "2026-12-21",
+      "observations": 4232
     },
     "^SKEW": {
       "first": "2010-02-11",
-      "last": "2026-12-18",
-      "observations": 4178
+      "last": "2026-12-21",
+      "observations": 4179
     },
     "HYG": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "LQD": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "TLT": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "UUP": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "GLD": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "QQQ": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "QQQE": {
       "first": "2012-03-21",
-      "last": "2026-12-17",
-      "observations": 3708
+      "last": "2026-12-21",
+      "observations": 3710
     },
     "SPY": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     },
     "RSP": {
       "first": "2010-02-11",
-      "last": "2026-12-17",
-      "observations": 4239
+      "last": "2026-12-21",
+      "observations": 4241
     }
   },
   "breadth_contract": {
@@ -154,12 +154,12 @@
       "name": "baseline",
       "signal": null,
       "cap": 3.0,
-      "end_equity": 19914420.483210478,
-      "cagr": 0.36923739004986644,
-      "max_drawdown": -0.49743721049504686,
+      "end_equity": 20344717.111494407,
+      "cagr": 0.3706949857977757,
+      "max_drawdown": -0.49743700571570326,
       "intervention_sessions": 0,
-      "estimated_turnover_cost": 161124.22815117013,
-      "sessions": 4238,
+      "estimated_turnover_cost": 161123.84225432322,
+      "sessions": 4240,
       "vs_baseline": {
         "cagr_delta": 0.0,
         "maxdd_improvement": 0.0,
@@ -170,15 +170,15 @@
       "name": "vix_stress",
       "signal": "vix",
       "cap": 2.0,
-      "end_equity": 15279718.43561859,
-      "cagr": 0.3478738148284435,
-      "max_drawdown": -0.4962908953939501,
+      "end_equity": 15609870.2597834,
+      "cagr": 0.349322445997561,
+      "max_drawdown": -0.49629084970566884,
       "intervention_sessions": 147,
-      "estimated_turnover_cost": 370919.433049825,
-      "sessions": 4238,
+      "estimated_turnover_cost": 370918.5230228705,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.02136357522142296,
-        "maxdd_improvement": 0.001146315101096751,
+        "cagr_delta": -0.021372539800214696,
+        "maxdd_improvement": 0.001146156010034427,
         "pareto_improves_both": false
       }
     },
@@ -186,15 +186,15 @@
       "name": "vix_term_backwardation",
       "signal": "term",
       "cap": 2.0,
-      "end_equity": 17308165.888627253,
-      "cagr": 0.35788420013679545,
-      "max_drawdown": -0.47940846179661234,
+      "end_equity": 17682150.754095666,
+      "cagr": 0.35933707366529477,
+      "max_drawdown": -0.47940825444966584,
       "intervention_sessions": 105,
-      "estimated_turnover_cost": 374008.3176962318,
-      "sessions": 4238,
+      "estimated_turnover_cost": 374007.49736780656,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.011353189913070993,
-        "maxdd_improvement": 0.018028748698434516,
+        "cagr_delta": -0.01135791213248094,
+        "maxdd_improvement": 0.018028751266037424,
         "pareto_improves_both": false
       }
     },
@@ -202,15 +202,15 @@
       "name": "credit_stress",
       "signal": "credit",
       "cap": 2.0,
-      "end_equity": 14572660.594051635,
-      "cagr": 0.34408834070025174,
-      "max_drawdown": -0.5194298521962697,
+      "end_equity": 14887520.878124604,
+      "cagr": 0.34553528681623136,
+      "max_drawdown": -0.5194296108127869,
       "intervention_sessions": 213,
-      "estimated_turnover_cost": 211525.8526128841,
-      "sessions": 4238,
+      "estimated_turnover_cost": 211525.09098581277,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.025149049349614705,
-        "maxdd_improvement": -0.021992641701222837,
+        "cagr_delta": -0.025159698981544354,
+        "maxdd_improvement": -0.021992605097083673,
         "pareto_improves_both": false
       }
     },
@@ -218,14 +218,14 @@
       "name": "participation_deterioration",
       "signal": "participation",
       "cap": 2.0,
-      "end_equity": 18676631.74883796,
-      "cagr": 0.36403161802053585,
-      "max_drawdown": -0.49743721049504686,
+      "end_equity": 19080179.9675302,
+      "cagr": 0.36548703786257275,
+      "max_drawdown": -0.49743700571570326,
       "intervention_sessions": 169,
-      "estimated_turnover_cost": 421971.5418716266,
-      "sessions": 4238,
+      "estimated_turnover_cost": 421970.4659548133,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.005205772029330591,
+        "cagr_delta": -0.005207947935202961,
         "maxdd_improvement": 0.0,
         "pareto_improves_both": false
       }
@@ -234,15 +234,15 @@
       "name": "options_tail_stress",
       "signal": "options",
       "cap": 2.0,
-      "end_equity": 16888314.650427226,
-      "cagr": 0.3559062903409729,
-      "max_drawdown": -0.49743721049504674,
+      "end_equity": 17253235.01244872,
+      "cagr": 0.3573583675535208,
+      "max_drawdown": -0.4974370057157034,
       "intervention_sessions": 55,
-      "estimated_turnover_cost": 566082.4303436569,
-      "sessions": 4238,
+      "estimated_turnover_cost": 566081.3537172009,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.013331099708893568,
-        "maxdd_improvement": 1.1102230246251565e-16,
+        "cagr_delta": -0.013336618244254916,
+        "maxdd_improvement": -1.1102230246251565e-16,
         "pareto_improves_both": false
       }
     },
@@ -250,31 +250,31 @@
       "name": "cross_asset_stress",
       "signal": "cross_asset",
       "cap": 2.0,
-      "end_equity": 19934350.153947562,
-      "cagr": 0.3693186920561795,
-      "max_drawdown": -0.49743721049504674,
+      "end_equity": 20365091.77925022,
+      "cagr": 0.3707763788575742,
+      "max_drawdown": -0.4974370057157035,
       "intervention_sessions": 53,
-      "estimated_turnover_cost": 265015.4322357812,
-      "sessions": 4238,
+      "estimated_turnover_cost": 265014.95115155214,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": 8.13020063130665e-05,
-        "maxdd_improvement": 1.1102230246251565e-16,
-        "pareto_improves_both": true
+        "cagr_delta": 8.139305979848466e-05,
+        "maxdd_improvement": -2.220446049250313e-16,
+        "pareto_improves_both": false
       }
     },
     {
       "name": "vol_of_vol_stress",
       "signal": "vol_of_vol",
       "cap": 2.0,
-      "end_equity": 15915563.58319248,
-      "cagr": 0.3511398575679998,
-      "max_drawdown": -0.49743721049504674,
+      "end_equity": 16259454.339928485,
+      "cagr": 0.3525898727474013,
+      "max_drawdown": -0.49743700571570326,
       "intervention_sessions": 62,
-      "estimated_turnover_cost": 257651.32192388133,
-      "sessions": 4238,
+      "estimated_turnover_cost": 257650.69803097137,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.01809753248186663,
-        "maxdd_improvement": 1.1102230246251565e-16,
+        "cagr_delta": -0.018105113050374433,
+        "maxdd_improvement": 0.0,
         "pareto_improves_both": false
       }
     },
@@ -282,12 +282,12 @@
       "name": "momentum_deterioration",
       "signal": "momentum",
       "cap": 2.0,
-      "end_equity": 19914420.483210478,
-      "cagr": 0.36923739004986644,
-      "max_drawdown": -0.49743721049504686,
+      "end_equity": 20344717.111494407,
+      "cagr": 0.3706949857977757,
+      "max_drawdown": -0.49743700571570326,
       "intervention_sessions": 0,
-      "estimated_turnover_cost": 161124.22815117013,
-      "sessions": 4238,
+      "estimated_turnover_cost": 161123.84225432322,
+      "sessions": 4240,
       "vs_baseline": {
         "cagr_delta": 0.0,
         "maxdd_improvement": 0.0,
@@ -298,15 +298,15 @@
       "name": "ensemble_2of8_cap2",
       "signal": "ensemble2",
       "cap": 2.0,
-      "end_equity": 15202180.195562068,
-      "cagr": 0.34746682560524667,
-      "max_drawdown": -0.4931453288066924,
+      "end_equity": 15530668.406478781,
+      "cagr": 0.3489153446590336,
+      "max_drawdown": -0.4931455900475271,
       "intervention_sessions": 128,
-      "estimated_turnover_cost": 424712.113968995,
-      "sessions": 4238,
+      "estimated_turnover_cost": 424711.3107471558,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.021770564444619778,
-        "maxdd_improvement": 0.004291881688354482,
+        "cagr_delta": -0.02177964113874209,
+        "maxdd_improvement": 0.004291415668176146,
         "pareto_improves_both": false
       }
     },
@@ -314,15 +314,15 @@
       "name": "ensemble_3of8_cap125",
       "signal": "ensemble3",
       "cap": 1.25,
-      "end_equity": 17631763.287613492,
-      "cagr": 0.35937809946112,
-      "max_drawdown": -0.5056234292803607,
+      "end_equity": 18012745.51425333,
+      "cagr": 0.3608316228355557,
+      "max_drawdown": -0.5056230607004264,
       "intervention_sessions": 62,
-      "estimated_turnover_cost": 347079.7884945145,
-      "sessions": 4238,
+      "estimated_turnover_cost": 347079.0480784234,
+      "sessions": 4240,
       "vs_baseline": {
-        "cagr_delta": -0.009859290588746461,
-        "maxdd_improvement": -0.008186218785313892,
+        "cagr_delta": -0.009863362962220013,
+        "maxdd_improvement": -0.008186054984723135,
         "pareto_improves_both": false
       }
     }
@@ -347,11 +347,11 @@
         "name": "baseline",
         "signal": null,
         "cap": 3.0,
-        "end_equity": 1076283.734746191,
-        "cagr": 0.48709304232201656,
-        "max_drawdown": -0.40776364462343273,
+        "end_equity": 1076283.8015456737,
+        "cagr": 0.48709305773607414,
+        "max_drawdown": -0.4077636829107656,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 3790.865361751957,
+        "estimated_turnover_cost": 3790.865755768196,
         "sessions": 1508,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -363,15 +363,15 @@
         "name": "vix_stress",
         "signal": "vix",
         "cap": 2.0,
-        "end_equity": 1024459.1482411505,
-        "cagr": 0.4748873248879748,
-        "max_drawdown": -0.3978640627477116,
+        "end_equity": 1024459.3499299191,
+        "cagr": 0.47488737338090203,
+        "max_drawdown": -0.39786393357603345,
         "intervention_sessions": 36,
-        "estimated_turnover_cost": 10967.693298565036,
+        "estimated_turnover_cost": 10967.692587528778,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": -0.012205717434041752,
-          "maxdd_improvement": 0.009899581875721153,
+          "cagr_delta": -0.012205684355172108,
+          "maxdd_improvement": 0.009899749334732144,
           "pareto_improves_both": false
         }
       },
@@ -379,15 +379,15 @@
         "name": "vix_term_backwardation",
         "signal": "term",
         "cap": 2.0,
-        "end_equity": 1024321.9757533912,
-        "cagr": 0.4748543420547997,
-        "max_drawdown": -0.4208983049182735,
+        "end_equity": 1024323.5350488133,
+        "cagr": 0.4748547170047439,
+        "max_drawdown": -0.4208985303715026,
         "intervention_sessions": 17,
-        "estimated_turnover_cost": 7342.325728172694,
+        "estimated_turnover_cost": 7342.33553764552,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": -0.012238700267216851,
-          "maxdd_improvement": -0.013134660294840783,
+          "cagr_delta": -0.012238340731330233,
+          "maxdd_improvement": -0.01313484746073701,
           "pareto_improves_both": false
         }
       },
@@ -395,15 +395,15 @@
         "name": "credit_stress",
         "signal": "credit",
         "cap": 2.0,
-        "end_equity": 997190.3370624942,
-        "cagr": 0.46825707274714135,
-        "max_drawdown": -0.39547168474203676,
+        "end_equity": 997188.7248108445,
+        "cagr": 0.4682566762959872,
+        "max_drawdown": -0.3954720996063692,
         "intervention_sessions": 105,
-        "estimated_turnover_cost": 14150.346218161416,
+        "estimated_turnover_cost": 14150.3364541454,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": -0.01883596957487521,
-          "maxdd_improvement": 0.012291959881395975,
+          "cagr_delta": -0.018836381440086924,
+          "maxdd_improvement": 0.012291583304396392,
           "pareto_improves_both": false
         }
       },
@@ -411,11 +411,11 @@
         "name": "participation_deterioration",
         "signal": "participation",
         "cap": 2.0,
-        "end_equity": 1076283.734746191,
-        "cagr": 0.48709304232201656,
-        "max_drawdown": -0.40776364462343273,
+        "end_equity": 1076283.8015456737,
+        "cagr": 0.48709305773607414,
+        "max_drawdown": -0.4077636829107656,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 3790.865361751957,
+        "estimated_turnover_cost": 3790.865755768196,
         "sessions": 1508,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -427,11 +427,11 @@
         "name": "options_tail_stress",
         "signal": "options",
         "cap": 2.0,
-        "end_equity": 1076283.734746191,
-        "cagr": 0.48709304232201656,
-        "max_drawdown": -0.40776364462343273,
+        "end_equity": 1076283.8015456737,
+        "cagr": 0.48709305773607414,
+        "max_drawdown": -0.4077636829107656,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 3790.865361751957,
+        "estimated_turnover_cost": 3790.865755768196,
         "sessions": 1508,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -443,15 +443,15 @@
         "name": "cross_asset_stress",
         "signal": "cross_asset",
         "cap": 2.0,
-        "end_equity": 1023876.8318610245,
-        "cagr": 0.4747472828029271,
-        "max_drawdown": -0.40776364462343284,
+        "end_equity": 1023877.245545485,
+        "cagr": 0.4747473823140318,
+        "max_drawdown": -0.4077636829107659,
         "intervention_sessions": 23,
-        "estimated_turnover_cost": 5214.862671072117,
+        "estimated_turnover_cost": 5214.864478931616,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": -0.01234575951908945,
-          "maxdd_improvement": -1.1102230246251565e-16,
+          "cagr_delta": -0.012345675422042346,
+          "maxdd_improvement": -3.3306690738754696e-16,
           "pareto_improves_both": false
         }
       },
@@ -459,15 +459,15 @@
         "name": "vol_of_vol_stress",
         "signal": "vol_of_vol",
         "cap": 2.0,
-        "end_equity": 1068193.5980723193,
-        "cagr": 0.4852203625251186,
-        "max_drawdown": -0.41257897419708534,
+        "end_equity": 1068193.9812550612,
+        "cagr": 0.4852204515024392,
+        "max_drawdown": -0.4125792105034425,
         "intervention_sessions": 5,
-        "estimated_turnover_cost": 5507.419488557044,
+        "estimated_turnover_cost": 5507.421913968632,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": -0.0018726797968979803,
-          "maxdd_improvement": -0.004815329573652605,
+          "cagr_delta": -0.0018726062336349436,
+          "maxdd_improvement": -0.004815527592676894,
           "pareto_improves_both": false
         }
       },
@@ -475,11 +475,11 @@
         "name": "momentum_deterioration",
         "signal": "momentum",
         "cap": 2.0,
-        "end_equity": 1076283.734746191,
-        "cagr": 0.48709304232201656,
-        "max_drawdown": -0.40776364462343273,
+        "end_equity": 1076283.8015456737,
+        "cagr": 0.48709305773607414,
+        "max_drawdown": -0.4077636829107656,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 3790.865361751957,
+        "estimated_turnover_cost": 3790.865755768196,
         "sessions": 1508,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -491,15 +491,15 @@
         "name": "ensemble_2of8_cap2",
         "signal": "ensemble2",
         "cap": 2.0,
-        "end_equity": 1054126.088447908,
-        "cagr": 0.4819357395960393,
-        "max_drawdown": -0.415677982124497,
+        "end_equity": 1054126.2651142643,
+        "cagr": 0.48193578107455015,
+        "max_drawdown": -0.4156779516201118,
         "intervention_sessions": 19,
-        "estimated_turnover_cost": 6669.65905229235,
+        "estimated_turnover_cost": 6669.659920477832,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": -0.005157302725977253,
-          "maxdd_improvement": -0.007914337501064295,
+          "cagr_delta": -0.005157276661523991,
+          "maxdd_improvement": -0.007914268709346195,
           "pareto_improves_both": false
         }
       },
@@ -507,15 +507,15 @@
         "name": "ensemble_3of8_cap125",
         "signal": "ensemble3",
         "cap": 1.25,
-        "end_equity": 1098592.7687362519,
-        "cagr": 0.492196990768603,
-        "max_drawdown": -0.4161848098132226,
+        "end_equity": 1098593.0368349953,
+        "cagr": 0.49219705158443916,
+        "max_drawdown": -0.41618519437773205,
         "intervention_sessions": 7,
-        "estimated_turnover_cost": 7613.733290163881,
+        "estimated_turnover_cost": 7613.735636008975,
         "sessions": 1508,
         "vs_baseline": {
-          "cagr_delta": 0.005103948446586459,
-          "maxdd_improvement": -0.008421165189789859,
+          "cagr_delta": 0.005103993848365018,
+          "maxdd_improvement": -0.008421511466966458,
           "pareto_improves_both": false
         }
       }
@@ -525,11 +525,11 @@
         "name": "baseline",
         "signal": null,
         "cap": 3.0,
-        "end_equity": 320832.12690875825,
-        "cagr": 0.2630891459920015,
-        "max_drawdown": -0.49743721049504686,
+        "end_equity": 320832.07174255553,
+        "cagr": 0.263089102478512,
+        "max_drawdown": -0.4974370057157034,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 2766.0418951586453,
+        "estimated_turnover_cost": 2766.041450696338,
         "sessions": 1258,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -541,15 +541,15 @@
         "name": "vix_stress",
         "signal": "vix",
         "cap": 2.0,
-        "end_equity": 311932.7159898369,
-        "cagr": 0.2559903789692062,
-        "max_drawdown": -0.4920655833446964,
+        "end_equity": 311932.5631253032,
+        "cagr": 0.25599025565110045,
+        "max_drawdown": -0.49206588923828265,
         "intervention_sessions": 64,
-        "estimated_turnover_cost": 6692.942288832195,
+        "estimated_turnover_cost": 6692.939064787682,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.007098767022795327,
-          "maxdd_improvement": 0.005371627150350444,
+          "cagr_delta": -0.007098846827411576,
+          "maxdd_improvement": 0.005371116477420723,
           "pareto_improves_both": false
         }
       },
@@ -557,15 +557,15 @@
         "name": "vix_term_backwardation",
         "signal": "term",
         "cap": 2.0,
-        "end_equity": 292503.2003955552,
-        "cagr": 0.23991070050174756,
-        "max_drawdown": -0.47940846179661245,
+        "end_equity": 292502.91954821645,
+        "cagr": 0.2399104619816912,
+        "max_drawdown": -0.47940825444966595,
         "intervention_sessions": 46,
-        "estimated_turnover_cost": 4848.754561227203,
+        "estimated_turnover_cost": 4848.7521941362,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.02317844549025394,
-          "maxdd_improvement": 0.018028748698434405,
+          "cagr_delta": -0.023178640496820835,
+          "maxdd_improvement": 0.018028751266037424,
           "pareto_improves_both": false
         }
       },
@@ -573,15 +573,15 @@
         "name": "credit_stress",
         "signal": "credit",
         "cap": 2.0,
-        "end_equity": 250426.20416593,
-        "cagr": 0.20192250002754686,
-        "max_drawdown": -0.5194298521962692,
+        "end_equity": 250426.39614829546,
+        "cagr": 0.20192268463640572,
+        "max_drawdown": -0.5194296108127872,
         "intervention_sessions": 48,
-        "estimated_turnover_cost": 3685.2318236307283,
+        "estimated_turnover_cost": 3685.2331078048196,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.06116664596445465,
-          "maxdd_improvement": -0.021992641701222393,
+          "cagr_delta": -0.0611664178421063,
+          "maxdd_improvement": -0.021992605097083784,
           "pareto_improves_both": false
         }
       },
@@ -589,14 +589,14 @@
         "name": "participation_deterioration",
         "signal": "participation",
         "cap": 2.0,
-        "end_equity": 327818.95834011224,
-        "cagr": 0.26855278701656426,
-        "max_drawdown": -0.49743721049504686,
+        "end_equity": 327818.82229824713,
+        "cagr": 0.2685526815434509,
+        "max_drawdown": -0.4974370057157034,
         "intervention_sessions": 16,
-        "estimated_turnover_cost": 2812.812836197193,
+        "estimated_turnover_cost": 2812.811974311645,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": 0.00546364102456276,
+          "cagr_delta": 0.005463579064938884,
           "maxdd_improvement": 0.0,
           "pareto_improves_both": true
         }
@@ -605,14 +605,14 @@
         "name": "options_tail_stress",
         "signal": "options",
         "cap": 2.0,
-        "end_equity": 304595.918167941,
-        "cagr": 0.25001521739820065,
-        "max_drawdown": -0.49743721049504663,
+        "end_equity": 304596.02728463267,
+        "cagr": 0.2500153071156641,
+        "max_drawdown": -0.49743700571570315,
         "intervention_sessions": 13,
-        "estimated_turnover_cost": 5967.170010933508,
+        "estimated_turnover_cost": 5967.171492355718,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.013073928593800854,
+          "cagr_delta": -0.013073795362847918,
           "maxdd_improvement": 2.220446049250313e-16,
           "pareto_improves_both": false
         }
@@ -621,11 +621,11 @@
         "name": "cross_asset_stress",
         "signal": "cross_asset",
         "cap": 2.0,
-        "end_equity": 320832.12690875825,
-        "cagr": 0.2630891459920015,
-        "max_drawdown": -0.49743721049504686,
+        "end_equity": 320832.07174255553,
+        "cagr": 0.263089102478512,
+        "max_drawdown": -0.4974370057157034,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 2766.0418951586453,
+        "estimated_turnover_cost": 2766.041450696338,
         "sessions": 1258,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -637,14 +637,14 @@
         "name": "vol_of_vol_stress",
         "signal": "vol_of_vol",
         "cap": 2.0,
-        "end_equity": 279093.0711518249,
-        "cagr": 0.22830695570871007,
-        "max_drawdown": -0.49743721049504686,
+        "end_equity": 279093.0421296554,
+        "cagr": 0.2283069301179972,
+        "max_drawdown": -0.4974370057157034,
         "intervention_sessions": 46,
-        "estimated_turnover_cost": 6372.376064403024,
+        "estimated_turnover_cost": 6372.376251861473,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.034782190283291436,
+          "cagr_delta": -0.03478217236051484,
           "maxdd_improvement": 0.0,
           "pareto_improves_both": false
         }
@@ -653,11 +653,11 @@
         "name": "momentum_deterioration",
         "signal": "momentum",
         "cap": 2.0,
-        "end_equity": 320832.12690875825,
-        "cagr": 0.2630891459920015,
-        "max_drawdown": -0.49743721049504686,
+        "end_equity": 320832.07174255553,
+        "cagr": 0.263089102478512,
+        "max_drawdown": -0.4974370057157034,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 2766.0418951586453,
+        "estimated_turnover_cost": 2766.041450696338,
         "sessions": 1258,
         "vs_baseline": {
           "cagr_delta": 0.0,
@@ -669,15 +669,15 @@
         "name": "ensemble_2of8_cap2",
         "signal": "ensemble2",
         "cap": 2.0,
-        "end_equity": 260607.26728146375,
-        "cagr": 0.21155717856406708,
-        "max_drawdown": -0.49314532880669193,
+        "end_equity": 260607.1926686448,
+        "cagr": 0.21155710906715175,
+        "max_drawdown": -0.49314559004752734,
         "intervention_sessions": 62,
-        "estimated_turnover_cost": 5837.860550310769,
+        "estimated_turnover_cost": 5837.858518779771,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.05153196742793442,
-          "maxdd_improvement": 0.004291881688354926,
+          "cagr_delta": -0.05153199341136028,
+          "maxdd_improvement": 0.004291415668176035,
           "pareto_improves_both": false
         }
       },
@@ -685,15 +685,15 @@
         "name": "ensemble_3of8_cap125",
         "signal": "ensemble3",
         "cap": 1.25,
-        "end_equity": 306871.88954329176,
-        "cagr": 0.2518809914571889,
-        "max_drawdown": -0.5056234292803607,
+        "end_equity": 306872.2729165062,
+        "cagr": 0.2518813048017243,
+        "max_drawdown": -0.5056230607004264,
         "intervention_sessions": 32,
-        "estimated_turnover_cost": 6987.599952769143,
+        "estimated_turnover_cost": 6987.606839590955,
         "sessions": 1258,
         "vs_baseline": {
-          "cagr_delta": -0.011208154534812609,
-          "maxdd_improvement": -0.008186218785313892,
+          "cagr_delta": -0.0112077976767877,
+          "maxdd_improvement": -0.008186054984723024,
           "pareto_improves_both": false
         }
       }
@@ -703,12 +703,12 @@
         "name": "baseline",
         "signal": null,
         "cap": 3.0,
-        "end_equity": 458936.89722128387,
-        "cagr": 0.4702205434080069,
-        "max_drawdown": -0.4733897999645449,
+        "end_equity": 468854.4741136001,
+        "cagr": 0.4765976358369006,
+        "max_drawdown": -0.47338977258616555,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 2721.5824893484646,
-        "sessions": 993,
+        "estimated_turnover_cost": 2721.582976866042,
+        "sessions": 995,
         "vs_baseline": {
           "cagr_delta": 0.0,
           "maxdd_improvement": 0.0,
@@ -719,15 +719,15 @@
         "name": "vix_stress",
         "signal": "vix",
         "cap": 2.0,
-        "end_equity": 398288.15808975755,
-        "cagr": 0.418445781795304,
-        "max_drawdown": -0.49629089539395,
+        "end_equity": 406895.0121374784,
+        "cagr": 0.4247392956146425,
+        "max_drawdown": -0.4962908497056693,
         "intervention_sessions": 19,
-        "estimated_turnover_cost": 7145.047987561845,
-        "sessions": 993,
+        "estimated_turnover_cost": 7145.046989046888,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.05177476161270289,
-          "maxdd_improvement": -0.022901095429405105,
+          "cagr_delta": -0.051858340222258104,
+          "maxdd_improvement": -0.022901077119503732,
           "pareto_improves_both": false
         }
       },
@@ -735,15 +735,15 @@
         "name": "vix_term_backwardation",
         "signal": "term",
         "cap": 2.0,
-        "end_equity": 436808.5858419963,
-        "cagr": 0.45195775082059675,
-        "max_drawdown": -0.47338979996454456,
+        "end_equity": 446247.910665841,
+        "cagr": 0.45830593082901405,
+        "max_drawdown": -0.4733897725861659,
         "intervention_sessions": 22,
-        "estimated_turnover_cost": 7498.648533565163,
-        "sessions": 993,
+        "estimated_turnover_cost": 7498.648327509298,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.018262792587410148,
-          "maxdd_improvement": 3.3306690738754696e-16,
+          "cagr_delta": -0.01829170500788657,
+          "maxdd_improvement": -3.3306690738754696e-16,
           "pareto_improves_both": false
         }
       },
@@ -751,15 +751,15 @@
         "name": "credit_stress",
         "signal": "credit",
         "cap": 2.0,
-        "end_equity": 420266.52827692794,
-        "cagr": 0.43784849958590843,
-        "max_drawdown": -0.4734260684204028,
+        "end_equity": 429348.499743173,
+        "cagr": 0.44417404649960646,
+        "max_drawdown": -0.4734260409652318,
         "intervention_sessions": 32,
-        "estimated_turnover_cost": 4033.12188177351,
-        "sessions": 993,
+        "estimated_turnover_cost": 4033.1228624870937,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.03237204382209846,
-          "maxdd_improvement": -3.626845585791294e-05,
+          "cagr_delta": -0.03242358933729417,
+          "maxdd_improvement": -3.626837906622882e-05,
           "pareto_improves_both": false
         }
       },
@@ -767,15 +767,15 @@
         "name": "participation_deterioration",
         "signal": "participation",
         "cap": 2.0,
-        "end_equity": 421238.0974198271,
-        "cagr": 0.43868854249575606,
-        "max_drawdown": -0.459559812605556,
+        "end_equity": 430341.0408264289,
+        "cagr": 0.44501543350360095,
+        "max_drawdown": -0.45955979529664504,
         "intervention_sessions": 153,
-        "estimated_turnover_cost": 8532.53484198089,
-        "sessions": 993,
+        "estimated_turnover_cost": 8532.536949317106,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.031532000912250835,
-          "maxdd_improvement": 0.013829987358988882,
+          "cagr_delta": -0.03158220233329967,
+          "maxdd_improvement": 0.013829977289520512,
           "pareto_improves_both": false
         }
       },
@@ -783,15 +783,15 @@
         "name": "options_tail_stress",
         "signal": "options",
         "cap": 2.0,
-        "end_equity": 409944.8032939061,
-        "cagr": 0.4288332414493965,
-        "max_drawdown": -0.49473685719868743,
+        "end_equity": 418803.6791349139,
+        "cagr": 0.4351440255905381,
+        "max_drawdown": -0.49473680863493497,
         "intervention_sessions": 42,
-        "estimated_turnover_cost": 11645.615349001237,
-        "sessions": 993,
+        "estimated_turnover_cost": 11645.617161852015,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.0413873019586104,
-          "maxdd_improvement": -0.02134705723414254,
+          "cagr_delta": -0.041453610246362516,
+          "maxdd_improvement": -0.02134703604876942,
           "pareto_improves_both": false
         }
       },
@@ -799,14 +799,14 @@
         "name": "cross_asset_stress",
         "signal": "cross_asset",
         "cap": 2.0,
-        "end_equity": 475221.19125346275,
-        "cagr": 0.48324428152589016,
-        "max_drawdown": -0.47338979996454533,
+        "end_equity": 485490.75572935794,
+        "cagr": 0.4896416385203888,
+        "max_drawdown": -0.473389772586166,
         "intervention_sessions": 29,
-        "estimated_turnover_cost": 5274.8176266684495,
-        "sessions": 993,
+        "estimated_turnover_cost": 5274.81884955362,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": 0.013023738117883266,
+          "cagr_delta": 0.013044002683488154,
           "maxdd_improvement": -4.440892098500626e-16,
           "pareto_improves_both": false
         }
@@ -815,14 +815,14 @@
         "name": "vol_of_vol_stress",
         "signal": "vol_of_vol",
         "cap": 2.0,
-        "end_equity": 443765.1671756655,
-        "cagr": 0.4577721571621578,
-        "max_drawdown": -0.47338979996454544,
+        "end_equity": 453354.8043605814,
+        "cagr": 0.46412957998762083,
+        "max_drawdown": -0.4733897725861661,
         "intervention_sessions": 10,
-        "estimated_turnover_cost": 4692.45314968668,
-        "sessions": 993,
+        "estimated_turnover_cost": 4692.453020694392,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.012448386245849097,
+          "cagr_delta": -0.012468055849279791,
           "maxdd_improvement": -5.551115123125783e-16,
           "pareto_improves_both": false
         }
@@ -831,12 +831,12 @@
         "name": "momentum_deterioration",
         "signal": "momentum",
         "cap": 2.0,
-        "end_equity": 458936.89722128387,
-        "cagr": 0.4702205434080069,
-        "max_drawdown": -0.4733897999645449,
+        "end_equity": 468854.4741136001,
+        "cagr": 0.4765976358369006,
+        "max_drawdown": -0.47338977258616555,
         "intervention_sessions": 0,
-        "estimated_turnover_cost": 2721.5824893484646,
-        "sessions": 993,
+        "estimated_turnover_cost": 2721.582976866042,
+        "sessions": 995,
         "vs_baseline": {
           "cagr_delta": 0.0,
           "maxdd_improvement": 0.0,
@@ -847,15 +847,15 @@
         "name": "ensemble_2of8_cap2",
         "signal": "ensemble2",
         "cap": 2.0,
-        "end_equity": 420111.6926903868,
-        "cagr": 0.43771449088460956,
-        "max_drawdown": -0.4810121588302625,
+        "end_equity": 429190.438036838,
+        "cagr": 0.44403992179367036,
+        "max_drawdown": -0.48101211895551166,
         "intervention_sessions": 28,
-        "estimated_turnover_cost": 9215.806247882127,
-        "sessions": 993,
+        "estimated_turnover_cost": 9215.810988125111,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.03250605252339733,
-          "maxdd_improvement": -0.0076223588657176045,
+          "cagr_delta": -0.03255771404323027,
+          "maxdd_improvement": -0.007622346369346111,
           "pareto_improves_both": false
         }
       },
@@ -863,15 +863,15 @@
         "name": "ensemble_3of8_cap125",
         "signal": "ensemble3",
         "cap": 1.25,
-        "end_equity": 431534.5061401945,
-        "cagr": 0.44750332500930834,
-        "max_drawdown": -0.4733897999645452,
+        "end_equity": 440859.94034240535,
+        "cagr": 0.45384443682708486,
+        "max_drawdown": -0.47338977258616566,
         "intervention_sessions": 9,
-        "estimated_turnover_cost": 5954.103427182245,
-        "sessions": 993,
+        "estimated_turnover_cost": 5954.104549133464,
+        "sessions": 995,
         "vs_baseline": {
-          "cagr_delta": -0.022717218398698558,
-          "maxdd_improvement": -3.3306690738754696e-16,
+          "cagr_delta": -0.02275319900981576,
+          "maxdd_improvement": -1.1102230246251565e-16,
           "pareto_improves_both": false
         }
       }

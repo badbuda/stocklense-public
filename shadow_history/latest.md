@@ -1,6 +1,6 @@
 # StockLens 8.0 Shadow Signal
 
-**As of completed QQQ close:** 2026-12-18  
+**As of completed QQQ close:** 2026-12-21  
 **Action:** NO_CHANGE  
 **Changed vs prior session:** NO
 
@@ -15,11 +15,11 @@
 
 ## Features
 
-- QQQ adjusted close: **677.9000**
-- SMA50: **678.1330**
-- SMA200: **686.3508**
-- VOL20 annualized: **44.31%**
-- MOM12: **13.44%**
+- QQQ adjusted close: **677.9900**
+- SMA50: **675.5122**
+- SMA200: **685.5617**
+- VOL20 annualized: **38.34%**
+- MOM12: **12.03%**
 
 ## Frozen execution plan
 
@@ -33,11 +33,11 @@ If the target changed:
 
 ## Data audit
 
-- Rows: 4772
+- Rows: 4773
 - First date: 2008-01-02
-- Last date: 2026-12-18
+- Last date: 2026-12-21
 - Source: QQQ adjusted daily data
-- Raw last date: 2026-12-18
-- Last completed date used: 2026-12-18
+- Raw last date: 2026-12-21
+- Last completed date used: 2026-12-21
 - Dropped incomplete current session: **False**
-- NY validation time: 2026-12-18T21:34:39.619082-05:00
+- NY validation time: 2026-12-21T23:15:36.625983-05:00
