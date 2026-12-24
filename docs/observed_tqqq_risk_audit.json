@@ -2,104 +2,104 @@
   "schema_version": 1,
   "kind": "OBSERVED_ETF_NAV_PATH_RISK_DIAGNOSTIC",
   "status": "PASS",
-  "source_report_sha256": "cdaa01eb95009b336e35c408507295976eb1e8498d726d65a2a85d69b95ca382",
+  "source_report_sha256": "592a13fe48f0b043c4a7595c2185dc385363cad9a5ec27141912df786bc4bf24",
   "evidence_scope": "OBSERVED_QQQ_TQQQ_DAILY_OPEN_EXECUTION_PROXY",
   "no_synthetic_leverage": true,
   "no_broker_fills_claimed": true,
   "period": {
     "start": "2010-02-11",
-    "end": "2026-12-21",
-    "sessions": 4241
+    "end": "2026-12-23",
+    "sessions": 4243
   },
   "full_path": {
-    "stocklens_max_drawdown": -0.49076079416407026,
-    "qqq_max_drawdown": -0.35117852129039606,
-    "stocklens_cagr": 0.3604076859933518,
-    "qqq_cagr": 0.18780678483994317
+    "stocklens_max_drawdown": -0.4907606094311662,
+    "qqq_max_drawdown": -0.3511785966767894,
+    "stocklens_cagr": 0.36014807823465067,
+    "qqq_cagr": 0.18766452849848836
   },
   "rolling_windows": {
     "21_sessions": {
-      "window_count": 201,
-      "stocklens_beats_qqq": 117,
+      "window_count": 202,
+      "stocklens_beats_qqq": 118,
       "stocklens_loses_qqq": 84,
       "worst_stocklens_window": {
         "start": "2020-02-18",
         "end": "2020-03-18",
-        "stocklens_return": -0.44835365239920955,
-        "qqq_return": -0.2476356130375924,
-        "relative_return_pp": -20.071803936161714
+        "stocklens_return": -0.44835258802404754,
+        "qqq_return": -0.24763536745143244,
+        "relative_return_pp": -20.07172205726151
       },
-      "worst_relative_return_pp": -21.545458092852442,
+      "worst_relative_return_pp": -21.54540091518957,
       "interpretation": "Overlapping observed ETF NAV windows; not independent holdouts or statistical proof."
     },
     "63_sessions": {
-      "window_count": 199,
+      "window_count": 200,
       "stocklens_beats_qqq": 130,
-      "stocklens_loses_qqq": 69,
+      "stocklens_loses_qqq": 70,
       "worst_stocklens_window": {
         "start": "2010-04-14",
         "end": "2010-07-14",
-        "stocklens_return": -0.3648091871319794,
-        "qqq_return": -0.083609834493928,
-        "relative_return_pp": -28.11993526380514
+        "stocklens_return": -0.3648096425303258,
+        "qqq_return": -0.08360973164712149,
+        "relative_return_pp": -28.11999108832043
       },
-      "worst_relative_return_pp": -28.11993526380514,
+      "worst_relative_return_pp": -28.11999108832043,
       "interpretation": "Overlapping observed ETF NAV windows; not independent holdouts or statistical proof."
     },
     "126_sessions": {
-      "window_count": 196,
+      "window_count": 197,
       "stocklens_beats_qqq": 141,
-      "stocklens_loses_qqq": 55,
+      "stocklens_loses_qqq": 56,
       "worst_stocklens_window": {
         "start": "2021-12-15",
         "end": "2022-06-16",
-        "stocklens_return": -0.44137201599170683,
-        "qqq_return": -0.31475724528888593,
-        "relative_return_pp": -12.66147707028209
+        "stocklens_return": -0.44137192267649894,
+        "qqq_return": -0.31475702611442746,
+        "relative_return_pp": -12.661489656207149
       },
-      "worst_relative_return_pp": -29.550546527019083,
+      "worst_relative_return_pp": -29.55055388521053,
       "interpretation": "Overlapping observed ETF NAV windows; not independent holdouts or statistical proof."
     },
     "252_sessions": {
-      "window_count": 190,
+      "window_count": 191,
       "stocklens_beats_qqq": 132,
-      "stocklens_loses_qqq": 58,
+      "stocklens_loses_qqq": 59,
       "worst_stocklens_window": {
         "start": "2021-12-15",
         "end": "2022-12-15",
-        "stocklens_return": -0.44137201599170683,
-        "qqq_return": -0.29826769371551043,
-        "relative_return_pp": -14.310432227619641
+        "stocklens_return": -0.44137192267649894,
+        "qqq_return": -0.29826771154189824,
+        "relative_return_pp": -14.31042111346007
       },
-      "worst_relative_return_pp": -37.8635742061469,
+      "worst_relative_return_pp": -37.86349696235482,
       "interpretation": "Overlapping observed ETF NAV windows; not independent holdouts or statistical proof."
     },
     "756_sessions": {
-      "window_count": 166,
-      "stocklens_beats_qqq": 161,
+      "window_count": 167,
+      "stocklens_beats_qqq": 162,
       "stocklens_loses_qqq": 5,
       "worst_stocklens_window": {
         "start": "2010-04-14",
         "end": "2013-04-16",
-        "stocklens_return": 0.06975411076736848,
-        "qqq_return": 0.4373654140619998,
-        "relative_return_pp": -36.76113032946313
+        "stocklens_return": 0.06975143264936912,
+        "qqq_return": 0.4373651612914615,
+        "relative_return_pp": -36.76137286420924
       },
-      "worst_relative_return_pp": -36.76113032946313,
+      "worst_relative_return_pp": -36.76137286420924,
       "interpretation": "Overlapping observed ETF NAV windows; not independent holdouts or statistical proof."
     },
     "1260_sessions": {
-      "window_count": 142,
-      "stocklens_beats_qqq": 142,
+      "window_count": 143,
+      "stocklens_beats_qqq": 143,
       "stocklens_loses_qqq": 0,
       "worst_stocklens_window": {
         "start": "2015-03-17",
         "end": "2020-03-18",
-        "stocklens_return": 1.02812122609966,
-        "qqq_return": 0.7316572629662257,
-        "relative_return_pp": 29.646396313343427
+        "stocklens_return": 1.028136033977645,
+        "qqq_return": 0.731657788300978,
+        "relative_return_pp": 29.647824567666703
       },
-      "worst_relative_return_pp": 28.84749967787059,
+      "worst_relative_return_pp": 28.847056340562325,
       "interpretation": "Overlapping observed ETF NAV windows; not independent holdouts or statistical proof."
     }
   },
@@ -109,10 +109,10 @@
       "start": "2010-02-11",
       "end": "2010-12-31",
       "sessions": 225,
-      "stocklens_return": 0.38042983006010656,
-      "qqq_return": 0.25859772257535707,
-      "stocklens_max_drawdown": -0.4730318300563364,
-      "qqq_max_drawdown": -0.156059316073353,
+      "stocklens_return": 0.3804283454094244,
+      "qqq_return": 0.25859782428048295,
+      "stocklens_max_drawdown": -0.47303201337066236,
+      "qqq_max_drawdown": -0.15605945005428457,
       "stocklens_better": true
     },
     {
@@ -120,10 +120,10 @@
       "start": "2011-01-03",
       "end": "2011-12-30",
       "sessions": 252,
-      "stocklens_return": -0.27890064873906817,
-      "qqq_return": 0.018851920468125893,
-      "stocklens_max_drawdown": -0.42313693062030966,
-      "qqq_max_drawdown": -0.16096357571211928,
+      "stocklens_return": -0.27890108033787886,
+      "qqq_return": 0.018852478126930583,
+      "stocklens_max_drawdown": -0.4231374023831669,
+      "qqq_max_drawdown": -0.160963041305083,
       "stocklens_better": false
     },
     {
@@ -131,10 +131,10 @@
       "start": "2012-01-03",
       "end": "2012-12-31",
       "sessions": 250,
-      "stocklens_return": 0.3075646013969482,
-      "qqq_return": 0.15888389415623272,
-      "stocklens_max_drawdown": -0.31696885861951585,
-      "qqq_max_drawdown": -0.11636181775381482,
+      "stocklens_return": 0.3075642737586679,
+      "qqq_return": 0.1588837700226593,
+      "stocklens_max_drawdown": -0.3169686065131929,
+      "qqq_max_drawdown": -0.11636148600189711,
       "stocklens_better": true
     },
     {
@@ -142,10 +142,10 @@
       "start": "2013-01-02",
       "end": "2013-12-31",
       "sessions": 252,
-      "stocklens_return": 1.1731509685199502,
-      "qqq_return": 0.324202496804719,
-      "stocklens_max_drawdown": -0.17138190406680387,
-      "qqq_max_drawdown": -0.05852962199645151,
+      "stocklens_return": 1.1731490911654072,
+      "qqq_return": 0.32420169236383933,
+      "stocklens_max_drawdown": -0.17138144382079468,
+      "qqq_max_drawdown": -0.05853013588681866,
       "stocklens_better": true
     },
     {
@@ -153,10 +153,10 @@
       "start": "2014-01-02",
       "end": "2014-12-31",
       "sessions": 252,
-      "stocklens_return": 0.6047802245587619,
-      "qqq_return": 0.20121290441401118,
-      "stocklens_max_drawdown": -0.23285630101006882,
-      "qqq_max_drawdown": -0.08247699154354105,
+      "stocklens_return": 0.6047789921556743,
+      "qqq_return": 0.20121290409299109,
+      "stocklens_max_drawdown": -0.23285618130981955,
+      "qqq_max_drawdown": -0.08247658765508614,
       "stocklens_better": true
     },
     {
@@ -164,10 +164,10 @@
       "start": "2015-01-02",
       "end": "2015-12-31",
       "sessions": 252,
-      "stocklens_return": 0.0006615540906489414,
-      "qqq_return": 0.09764505501295884,
-      "stocklens_max_drawdown": -0.38535145284228545,
-      "qqq_max_drawdown": -0.13939813263051826,
+      "stocklens_return": 0.0006624108918118488,
+      "qqq_return": 0.09764495052345423,
+      "stocklens_max_drawdown": -0.3853511420243596,
+      "qqq_max_drawdown": -0.13939786213176653,
       "stocklens_better": false
     },
     {
@@ -175,10 +175,10 @@
       "start": "2016-01-04",
       "end": "2016-12-30",
       "sessions": 252,
-      "stocklens_return": -0.015668012166790923,
-      "qqq_return": 0.09405214573790421,
-      "stocklens_max_drawdown": -0.28666750685863895,
-      "qqq_max_drawdown": -0.12035394693588752,
+      "stocklens_return": -0.01566725582004047,
+      "qqq_return": 0.09405237878680794,
+      "stocklens_max_drawdown": -0.28666793778307875,
+      "qqq_max_drawdown": -0.12035365495755224,
       "stocklens_better": false
     },
     {
@@ -186,10 +186,10 @@
       "start": "2017-01-03",
       "end": "2017-12-29",
       "sessions": 251,
-      "stocklens_return": 1.1179479577930254,
-      "qqq_return": 0.31484524870176034,
-      "stocklens_max_drawdown": -0.14575536555872748,
-      "qqq_max_drawdown": -0.048815863710101826,
+      "stocklens_return": 1.1179511375096043,
+      "qqq_return": 0.3148450052030982,
+      "stocklens_max_drawdown": -0.14575549537222732,
+      "qqq_max_drawdown": -0.048815520932660283,
       "stocklens_better": true
     },
     {
@@ -197,10 +197,10 @@
       "start": "2018-01-02",
       "end": "2018-12-31",
       "sessions": 251,
-      "stocklens_return": -0.09370942631612156,
-      "qqq_return": -0.018464372071926305,
-      "stocklens_max_drawdown": -0.3914183457991277,
-      "qqq_max_drawdown": -0.22795408930804062,
+      "stocklens_return": -0.09370970745345397,
+      "qqq_return": -0.018463766896412825,
+      "stocklens_max_drawdown": -0.39141880073241697,
+      "qqq_max_drawdown": -0.2279541461764768,
       "stocklens_better": false
     },
     {
@@ -208,10 +208,10 @@
       "start": "2019-01-02",
       "end": "2019-12-31",
       "sessions": 252,
-      "stocklens_return": 0.5983861442618659,
-      "qqq_return": 0.3840281833992307,
-      "stocklens_max_drawdown": -0.3020083535839312,
-      "qqq_max_drawdown": -0.1098264675113867,
+      "stocklens_return": 0.5983899553554111,
+      "qqq_return": 0.38402808432948987,
+      "stocklens_max_drawdown": -0.30200830073104823,
+      "qqq_max_drawdown": -0.10982637927833949,
       "stocklens_better": true
     },
     {
@@ -219,10 +219,10 @@
       "start": "2020-01-02",
       "end": "2020-12-31",
       "sessions": 253,
-      "stocklens_return": 1.2089516548542854,
-      "qqq_return": 0.45966665264255546,
-      "stocklens_max_drawdown": -0.48606698469978393,
-      "qqq_max_drawdown": -0.28558178445338056,
+      "stocklens_return": 1.2089575365631422,
+      "qqq_return": 0.4596673593995806,
+      "stocklens_max_drawdown": -0.4860659084273442,
+      "qqq_max_drawdown": -0.2855819570593272,
       "stocklens_better": true
     },
     {
@@ -230,10 +230,10 @@
       "start": "2021-01-04",
       "end": "2021-12-31",
       "sessions": 252,
-      "stocklens_return": 0.8339431177548764,
-      "qqq_return": 0.29243707998214097,
-      "stocklens_max_drawdown": -0.3016880961972058,
-      "qqq_max_drawdown": -0.10851212478525651,
+      "stocklens_return": 0.8339417886842473,
+      "qqq_return": 0.29243754114494647,
+      "stocklens_max_drawdown": -0.3016882449093419,
+      "qqq_max_drawdown": -0.10851228977739291,
       "stocklens_better": true
     },
     {
@@ -241,10 +241,10 @@
       "start": "2022-01-03",
       "end": "2022-12-30",
       "sessions": 251,
-      "stocklens_return": -0.45866914624244015,
-      "qqq_return": -0.33219088051263124,
-      "stocklens_max_drawdown": -0.45866914624244015,
-      "qqq_max_drawdown": -0.3482710495358007,
+      "stocklens_return": -0.45866890499056046,
+      "qqq_return": -0.33219079578216926,
+      "stocklens_max_drawdown": -0.45866890499056046,
+      "qqq_max_drawdown": -0.3482712777522482,
       "stocklens_better": false
     },
     {
@@ -252,10 +252,10 @@
       "start": "2023-01-03",
       "end": "2023-12-29",
       "sessions": 250,
-      "stocklens_return": 1.4949589690705332,
-      "qqq_return": 0.559074060617043,
-      "stocklens_max_drawdown": -0.32939442275527886,
-      "qqq_max_drawdown": -0.10779654218059598,
+      "stocklens_return": 1.4949598592625963,
+      "qqq_return": 0.5590741624037785,
+      "stocklens_max_drawdown": -0.32939443959740855,
+      "qqq_max_drawdown": -0.107796701470671,
       "stocklens_better": true
     },
     {
@@ -263,10 +263,10 @@
       "start": "2024-01-02",
       "end": "2024-12-31",
       "sessions": 252,
-      "stocklens_return": 0.6632964280012801,
-      "qqq_return": 0.27739246790466,
-      "stocklens_max_drawdown": -0.37249022895820316,
-      "qqq_max_drawdown": -0.13557491318934434,
+      "stocklens_return": 0.6632962361721495,
+      "qqq_return": 0.27739238560107804,
+      "stocklens_max_drawdown": -0.37249031616158657,
+      "qqq_max_drawdown": -0.13557473502236594,
       "stocklens_better": true
     },
     {
@@ -274,21 +274,21 @@
       "start": "2025-01-02",
       "end": "2025-12-31",
       "sessions": 250,
-      "stocklens_return": 0.2920898216094412,
-      "qqq_return": 0.2100886769807031,
-      "stocklens_max_drawdown": -0.4378960183096482,
-      "qqq_max_drawdown": -0.22767902922627237,
+      "stocklens_return": 0.29208872111637896,
+      "qqq_return": 0.21008855300208973,
+      "stocklens_max_drawdown": -0.4378956735303108,
+      "qqq_max_drawdown": -0.2276789377517735,
       "stocklens_better": true
     },
     {
       "year": 2026,
       "start": "2026-01-02",
-      "end": "2026-12-21",
-      "sessions": 244,
-      "stocklens_return": -0.006138497468393789,
-      "qqq_return": 0.11150374192970425,
-      "stocklens_max_drawdown": -0.45268639203914485,
-      "qqq_max_drawdown": -0.19904702243326466,
+      "end": "2026-12-23",
+      "sessions": 246,
+      "stocklens_return": -0.007663732297457315,
+      "qqq_return": 0.11030713106130596,
+      "stocklens_max_drawdown": -0.4526864625356001,
+      "qqq_max_drawdown": -0.19904702045815104,
       "stocklens_better": false
     }
   ],
@@ -297,20 +297,20 @@
       "start": "2020-02-03",
       "end": "2020-05-29",
       "sessions": 82,
-      "stocklens_return": -0.05640385554082883,
-      "qqq_return": 0.051609028410070756,
-      "stocklens_max_drawdown": -0.48606698469978393,
-      "qqq_max_drawdown": -0.28558178445338056,
+      "stocklens_return": -0.05640419877729097,
+      "qqq_return": 0.051608876269792825,
+      "stocklens_max_drawdown": -0.4860659084273441,
+      "qqq_max_drawdown": -0.2855819570593272,
       "stocklens_better": false
     },
     "2022_RATE_SHOCK": {
       "start": "2022-01-03",
       "end": "2022-12-30",
       "sessions": 251,
-      "stocklens_return": -0.45866914624244015,
-      "qqq_return": -0.33219088051263124,
-      "stocklens_max_drawdown": -0.45866914624244015,
-      "qqq_max_drawdown": -0.3482710495358007,
+      "stocklens_return": -0.45866890499056046,
+      "qqq_return": -0.33219079578216926,
+      "stocklens_max_drawdown": -0.45866890499056046,
+      "qqq_max_drawdown": -0.3482712777522482,
       "stocklens_better": false
     }
   },

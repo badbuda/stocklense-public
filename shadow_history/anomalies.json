@@ -3,41 +3,41 @@
   "alerts": [],
   "diagnostics": {
     "close": {
-      "relative_change": 0.0018780837466792154,
+      "relative_change": 0.012059366240943436,
       "absolute_limit": 0.15,
-      "rolling_median_change": 0.011035958784328706,
-      "rolling_mad": 0.006274074804696481,
+      "rolling_median_change": 0.011552592874136134,
+      "rolling_mad": 0.006542139030690203,
       "effective_limit": 0.15
     },
     "sma50": {
-      "relative_change": 0.0021263337245289466,
+      "relative_change": 0.0019292128541552331,
       "absolute_limit": 0.05,
-      "rolling_median_change": 0.0016192956819289879,
-      "rolling_mad": 0.000741246215755468,
+      "rolling_median_change": 0.0016624225899073983,
+      "rolling_mad": 0.0007508647544827679,
       "effective_limit": 0.05
     },
     "sma200": {
-      "relative_change": 0.0005934200488099894,
+      "relative_change": 0.0005293026786184629,
       "absolute_limit": 0.02,
-      "rolling_median_change": 0.0004952996864447518,
-      "rolling_mad": 0.0002196656441631322,
+      "rolling_median_change": 0.0004886966966277281,
+      "rolling_mad": 0.0002032793896354861,
       "effective_limit": 0.02
     },
     "vol20": {
-      "relative_change": 0.13474781550207246,
+      "relative_change": 0.02945395380432016,
       "absolute_limit": 0.75,
       "rolling_median_change": 0.01742444799329018,
-      "rolling_mad": 0.013149617796252108,
+      "rolling_mad": 0.013997477150007686,
       "effective_limit": 0.75
     },
     "mom12": {
-      "relative_change": 0.10495290975724492,
+      "relative_change": 0.08626603872802241,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.09798520704806105,
-      "rolling_mad": 0.07799206943379823,
-      "effective_limit": 1.03389004025364
+      "rolling_median_change": 0.10803366729660413,
+      "rolling_mad": 0.08416606282903312,
+      "effective_limit": 1.1180264212450015
     }
   },
-  "sessions_available": 251,
+  "sessions_available": 252,
   "policy": "absolute safety limits plus robust rolling baseline; never changes frozen model"
 }

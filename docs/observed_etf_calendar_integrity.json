@@ -1,9 +1,9 @@
 {
   "status": "PASS",
-  "observed_sessions": 4241,
-  "expected_exchange_sessions": 4241,
+  "observed_sessions": 4243,
+  "expected_exchange_sessions": 4243,
   "first_date": "2010-02-11",
-  "last_date": "2026-12-21",
+  "last_date": "2026-12-23",
   "missing_sessions": [],
   "unexpected_sessions": [],
   "bad_rows": [],
@@ -15,13 +15,13 @@
   "broker_fills_verified": false,
   "schema_version": 1,
   "kind": "OBSERVED_ETF_XNYS_CALENDAR_AND_PRICE_COHORT",
-  "source_sha256": "1f02d2d955d0d1fa139b87aa5dd6b8f8cd30db78f81316e0fd48f8a67cd91faf",
+  "source_sha256": "45431349804649ae4e7540094b661d8bbcb9d75f0efbbc54678a8bba4e7cfff9",
   "period": {
     "start": "2010-02-11",
-    "end": "2026-12-21",
-    "sessions": 4241
+    "end": "2026-12-23",
+    "sessions": 4243
   },
   "source": "DERIVED_YAHOO_ADJUSTED_DAILY_ETF_PRICE_SNAPSHOT",
-  "audited_at_utc": "2026-12-22T04:15:39.877230+00:00",
+  "audited_at_utc": "2026-12-24T03:27:30.381992+00:00",
   "warning": "Cohort completeness and format only. Independent provider, true point-in-time availability, corporate actions, 09:31/09:32 fills and broker order reconciliation remain unverified."
 }
