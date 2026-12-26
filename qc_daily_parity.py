@@ -60,14 +60,38 @@ def drift_decomposition(closes,dates,expected):
  variants["STANDARD_COMPLETED_CLOSE"]=score([[x.asof_date,float(x.target_leverage)] for x in decisions if "2009-09-01"<=x.asof_date<="2024-08-29"])
  return {"status":"DIAGNOSTIC_ONLY","variants":variants,"winner_selection":False,"model_mutation":False,"claim_boundary":"Cross-provider lifecycle timing diagnostic only; does not establish identical LEAN inputs or authorize retuning."}
 
+def frozen_reference_integrity(ref):
+    """Verify the pinned transition payload, not only its declared hash."""
+    if not isinstance(ref,dict):
+        return False
+    rows=ref.get("transitions")
+    if not isinstance(rows,list) or len(rows)!=67:
+        return False
+    if any(not isinstance(row,list) or len(row)!=2 or
+           not isinstance(row[0],str) or type(row[1]) not in (int,float)
+           for row in rows):
+        return False
+    canonical=json.dumps([[d,float(lev)] for d,lev in rows],separators=(",",":"))
+    digest=hashlib.sha256(canonical.encode()).hexdigest()
+    return (ref.get("sessions")==3774 and ref.get("transition_count")==67
+            and ref.get("transition_sha256")==digest
+            and digest=="5561588a3bcd8a416cc13320536d7d3ff51bdb6de418e4f2c31b85eaf2ac745b")
+
 def run():
  ref=json.loads(REF.read_text())
+ reference_integrity=frozen_reference_integrity(ref)
+ scope="YAHOO_ADJUSTED_DIAGNOSTIC_NOT_LEAN_INPUT_PARITY"
+ output=Path("shadow_history/qc_daily_parity.json")
+ output.parent.mkdir(exist_ok=True)
+ if not reference_integrity:
+  result={"status":"QC_REFERENCE_INTEGRITY_FAIL","reference_integrity":"FAIL","recomputation_scope":scope}
+  output.write_text(json.dumps(result,indent=2)+"\n")
+  raise RuntimeError("QC_REFERENCE_INTEGRITY_FAIL")
  try:
   df,audit=load_qqq_history()
  except Exception as exc:
-  result={"status":"DATA_PROVIDER_UNAVAILABLE","reference_integrity":"PASS","recomputation_scope":"YAHOO_ADJUSTED_DIAGNOSTIC_NOT_LEAN_INPUT_PARITY","error":type(exc).__name__+":"+str(exc)}
-  Path("shadow_history").mkdir(exist_ok=True)
-  Path("shadow_history/qc_daily_parity.json").write_text(json.dumps(result,indent=2)+"\n")
+  result={"status":"DATA_PROVIDER_UNAVAILABLE","reference_integrity":"PASS","recomputation_scope":scope,"error":type(exc).__name__+":"+str(exc)}
+  output.write_text(json.dumps(result,indent=2)+"\n")
   return result
  closes=df["Close"].astype(float).tolist()
  dates=df["Date"].dt.date.astype(str).tolist()
@@ -92,7 +116,6 @@ def run():
     "actual_features":diagnostics.get(actual_date),
     "features_on_expected_date":diagnostics.get(expected_date),
    })
- reference_integrity=(ref.get("sessions")==3774 and ref.get("transition_count")==67 and ref.get("transition_sha256")=="5561588a3bcd8a416cc13320536d7d3ff51bdb6de418e4f2c31b85eaf2ac745b")
  matched_transitions=sum(1 for i in range(min(len(trans),len(expected))) if trans[i]==expected[i])
  transition_match_rate=(matched_transitions/max(len(trans),len(expected))) if max(len(trans),len(expected)) else 1.0
  session_coverage=(len(rows)/ref["sessions"]) if ref["sessions"] else 0.0
@@ -127,14 +150,11 @@ def run():
    "claim_boundary":"Yahoo can independently reconstruct market-price inputs, but cannot establish original LEAN equity/cash/holdings/orders or identical-input parity."
   },
  }
- Path("shadow_history").mkdir(exist_ok=True)
- Path("shadow_history/qc_daily_parity.json").write_text(json.dumps(result,indent=2,default=str)+"\n")
  # Yahoo adjusted history is an independent provider, not the frozen LEAN input dataset.
- # Persist drift for audit, but do not treat cross-provider disagreement as a model failure.
- result["reference_integrity"]="PASS" if reference_integrity else "FAIL"
- result["recomputation_scope"]="YAHOO_ADJUSTED_DIAGNOSTIC_NOT_LEAN_INPUT_PARITY"
- if not reference_integrity:
-  raise RuntimeError("QC_REFERENCE_INTEGRITY_FAIL")
+ # Persist the complete contract; cross-provider disagreement is not identical-input parity.
+ result["reference_integrity"]="PASS"
+ result["recomputation_scope"]=scope
+ output.write_text(json.dumps(result,indent=2,default=str)+"\n")
  return result
 
 if __name__=="__main__":print(json.dumps(run(),indent=2,default=str))
