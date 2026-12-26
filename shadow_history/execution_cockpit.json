@@ -8,33 +8,33 @@
     "TQQQ": 1197
   },
   "target_positions": {
-    "QQQ": 125,
+    "QQQ": 124,
     "TQQQ": 149
   },
   "reference_prices": {
-    "QQQ": 677.260009765625,
+    "QQQ": 680.8400268554688,
     "TQQQ": 81.27999877929688
   },
   "orders": [
     {
-      "session": "2026-12-24",
+      "session": "2026-12-28",
       "symbol": "TQQQ",
       "side": "SELL",
       "quantity": 1048,
       "reason": "TARGET_REBALANCE",
       "target_leverage": 1.25,
-      "idempotency_key": "3015adcb37452e90cae7dc41d9b854e357ebc5a25d9ea1f69a56437658b367c6",
+      "idempotency_key": "b420b186289096398a5d0cba11fbe3a85cd88d9073b50e00a8b02d519c41fda6",
       "status": "PLANNED",
       "dry_run": true
     },
     {
-      "session": "2026-12-24",
+      "session": "2026-12-28",
       "symbol": "QQQ",
       "side": "BUY",
-      "quantity": 125,
+      "quantity": 124,
       "reason": "TARGET_REBALANCE",
       "target_leverage": 1.25,
-      "idempotency_key": "c9e50c97a09bb03b2b4801dc230dfb34cc9080ee2a4e90ef48425f2f6c76e83a",
+      "idempotency_key": "4a66ef349ff8f8846187e34707ad86cd79868a5715c166784fbd7832d3153c0f",
       "status": "PLANNED",
       "dry_run": true
     }
@@ -45,9 +45,9 @@
     "live_submission_authorized": false,
     "orders": [
       {
-        "order_id": "08c5dd4fd1b39aaf40e9",
-        "idempotency_key": "3015adcb37452e90cae7dc41d9b854e357ebc5a25d9ea1f69a56437658b367c6",
-        "session": "2026-12-24",
+        "order_id": "0f87bdc932ac378a3820",
+        "idempotency_key": "b420b186289096398a5d0cba11fbe3a85cd88d9073b50e00a8b02d519c41fda6",
+        "session": "2026-12-28",
         "symbol": "TQQQ",
         "side": "SELL",
         "quantity": 1048,
@@ -56,12 +56,12 @@
         "filled_quantity": 0
       },
       {
-        "order_id": "d5955e43c818f7cb317d",
-        "idempotency_key": "c9e50c97a09bb03b2b4801dc230dfb34cc9080ee2a4e90ef48425f2f6c76e83a",
-        "session": "2026-12-24",
+        "order_id": "69f6ae07fffc2fad3642",
+        "idempotency_key": "4a66ef349ff8f8846187e34707ad86cd79868a5715c166784fbd7832d3153c0f",
+        "session": "2026-12-28",
         "symbol": "QQQ",
         "side": "BUY",
-        "quantity": 125,
+        "quantity": 124,
         "status": "PLANNED",
         "broker_order_id": null,
         "filled_quantity": 0
@@ -73,9 +73,9 @@
     "differences": [
       {
         "symbol": "QQQ",
-        "expected": 125,
+        "expected": 124,
         "actual": 0,
-        "delta": -125
+        "delta": -124
       },
       {
         "symbol": "TQQQ",
@@ -96,21 +96,21 @@
   "execution_windows": {
     "sell": {
       "status": "UPCOMING",
-      "seconds_to_window": 39801,
-      "session": "2026-12-24",
+      "seconds_to_window": 213028,
+      "session": "2026-12-28",
       "side": "SELL",
-      "time_et": "2026-12-24T09:31:00-05:00",
-      "time_utc": "2026-12-24T14:31:00+00:00",
+      "time_et": "2026-12-28T09:31:00-05:00",
+      "time_utc": "2026-12-28T14:31:00+00:00",
       "market_timezone": "America/New_York",
       "calendar": "XNYS"
     },
     "buy": {
       "status": "UPCOMING",
-      "seconds_to_window": 39861,
-      "session": "2026-12-24",
+      "seconds_to_window": 213088,
+      "session": "2026-12-28",
       "side": "BUY",
-      "time_et": "2026-12-24T09:32:00-05:00",
-      "time_utc": "2026-12-24T14:32:00+00:00",
+      "time_et": "2026-12-28T09:32:00-05:00",
+      "time_utc": "2026-12-28T14:32:00+00:00",
       "market_timezone": "America/New_York",
       "calendar": "XNYS"
     }
@@ -120,21 +120,21 @@
     "windows": {
       "sell": {
         "status": "UPCOMING",
-        "seconds_to_window": 39801,
-        "session": "2026-12-24",
+        "seconds_to_window": 213028,
+        "session": "2026-12-28",
         "side": "SELL",
-        "time_et": "2026-12-24T09:31:00-05:00",
-        "time_utc": "2026-12-24T14:31:00+00:00",
+        "time_et": "2026-12-28T09:31:00-05:00",
+        "time_utc": "2026-12-28T14:31:00+00:00",
         "market_timezone": "America/New_York",
         "calendar": "XNYS"
       },
       "buy": {
         "status": "UPCOMING",
-        "seconds_to_window": 39861,
-        "session": "2026-12-24",
+        "seconds_to_window": 213088,
+        "session": "2026-12-28",
         "side": "BUY",
-        "time_et": "2026-12-24T09:32:00-05:00",
-        "time_utc": "2026-12-24T14:32:00+00:00",
+        "time_et": "2026-12-28T09:32:00-05:00",
+        "time_utc": "2026-12-28T14:32:00+00:00",
         "market_timezone": "America/New_York",
         "calendar": "XNYS"
       }

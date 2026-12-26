@@ -3,39 +3,39 @@
   "alerts": [],
   "diagnostics": {
     "close": {
-      "relative_change": 0.012059366240943436,
+      "relative_change": 0.00528603053217724,
       "absolute_limit": 0.15,
-      "rolling_median_change": 0.011552592874136134,
-      "rolling_mad": 0.006542139030690203,
+      "rolling_median_change": 0.012045630224667194,
+      "rolling_mad": 0.006224623725281611,
       "effective_limit": 0.15
     },
     "sma50": {
-      "relative_change": 0.0019292128541552331,
+      "relative_change": 0.0013925977629704496,
       "absolute_limit": 0.05,
-      "rolling_median_change": 0.0016624225899073983,
-      "rolling_mad": 0.0007508647544827679,
+      "rolling_median_change": 0.0017255544113982022,
+      "rolling_mad": 0.0007087445653807764,
       "effective_limit": 0.05
     },
     "sma200": {
-      "relative_change": 0.0005293026786184629,
+      "relative_change": 0.0005556865655736584,
       "absolute_limit": 0.02,
-      "rolling_median_change": 0.0004886966966277281,
-      "rolling_mad": 0.0002032793896354861,
+      "rolling_median_change": 0.0004886964714059045,
+      "rolling_mad": 0.00019971070707877958,
       "effective_limit": 0.02
     },
     "vol20": {
-      "relative_change": 0.02945395380432016,
+      "relative_change": 0.007507056512204465,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.01742444799329018,
-      "rolling_mad": 0.013997477150007686,
+      "rolling_median_change": 0.018780014500858106,
+      "rolling_mad": 0.014505184303820036,
       "effective_limit": 0.75
     },
     "mom12": {
-      "relative_change": 0.08626603872802241,
+      "relative_change": 0.006634897743342772,
       "absolute_limit": 0.75,
-      "rolling_median_change": 0.10803366729660413,
-      "rolling_mad": 0.08416606282903312,
-      "effective_limit": 1.1180264212450015
+      "rolling_median_change": 0.10803408770937833,
+      "rolling_mad": 0.0828535505383639,
+      "effective_limit": 1.102276694169745
     }
   },
   "sessions_available": 252,

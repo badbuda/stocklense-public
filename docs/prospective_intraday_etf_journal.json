@@ -1,18 +1,11 @@
 {
   "schema_version": 1,
-  "status": "CAPTURED_NEW_VERIFIED_SESSION",
+  "status": "NO_XNYS_SESSION_NO_CAPTURE",
   "source": "YFINANCE_OBSERVED_1MIN_RAW_OPEN",
   "observed_completed_sessions": 21,
-  "first_session": "2026-10-09",
-  "last_session": "2026-12-23",
   "journal_tail_sha256": "6b2a592920951265e1398c2754121524c86f31ae934d5580c7a443ddef2807f0",
-  "session_under_review": "2026-12-23",
-  "daily_0931_0932_quotes_observed": true,
-  "daily_0931_0932_minute_open_observed": true,
+  "session_under_review": "2026-12-25",
   "bid_ask_quotes_observed": false,
-  "legacy_quote_field_rows": 1,
   "broker_fills_observed": false,
-  "synthetic_quotes_used": false,
-  "live_trading_authorized": false,
-  "note": "YFinance 1-minute BAR OPEN prices, never NBBO bid/ask quotes or broker fills. Old hash-chain rows retain the legacy quotes key; no retroactive rewrite."
+  "live_trading_authorized": false
 }

@@ -3,17 +3,17 @@
   "status": "PASS",
   "transition_sessions": {
     "sessions": 7,
-    "mean_strategy_gross_return": -0.04879694756783424,
+    "mean_strategy_gross_return": -0.04879700748904764,
     "median_strategy_gross_return": -0.05336157336496905,
     "positive_share": 0.2857142857142857,
-    "gross_return_sum": -0.34157863297483965
+    "gross_return_sum": -0.3415790524233335
   },
   "non_transition_sessions": {
-    "sessions": 243,
-    "mean_strategy_gross_return": 0.0020670893136915587,
-    "median_strategy_gross_return": 0.002489142736304295,
-    "positive_share": 0.5308641975308642,
-    "gross_return_sum": 0.5023027032270487
+    "sessions": 244,
+    "mean_strategy_gross_return": 0.001996323402157939,
+    "median_strategy_gross_return": 0.002418226735916934,
+    "positive_share": 0.5286885245901639,
+    "gross_return_sum": 0.4871029101265371
   },
   "transition_pairs": {
     "1.25->2": {
@@ -25,10 +25,10 @@
     },
     "1.25->3": {
       "sessions": 1,
-      "mean_strategy_gross_return": 0.03716499609310031,
-      "median_strategy_gross_return": 0.03716499609310031,
+      "mean_strategy_gross_return": 0.03716513008791,
+      "median_strategy_gross_return": 0.03716513008791,
       "positive_share": 1.0,
-      "gross_return_sum": 0.03716499609310031
+      "gross_return_sum": 0.03716513008791
     },
     "2->1.25": {
       "sessions": 1,
@@ -46,40 +46,40 @@
     },
     "3->1.25": {
       "sessions": 2,
-      "mean_strategy_gross_return": -0.12505619528186357,
-      "median_strategy_gross_return": -0.12505619528186357,
+      "mean_strategy_gross_return": -0.12505634759390122,
+      "median_strategy_gross_return": -0.12505634759390122,
       "positive_share": 0.0,
-      "gross_return_sum": -0.25011239056372714
+      "gross_return_sum": -0.25011269518780244
     },
     "3->2": {
       "sessions": 1,
-      "mean_strategy_gross_return": -0.098786956497939,
-      "median_strategy_gross_return": -0.098786956497939,
+      "mean_strategy_gross_return": -0.09878720531716723,
+      "median_strategy_gross_return": -0.09878720531716723,
       "positive_share": 0.0,
-      "gross_return_sum": -0.098786956497939
+      "gross_return_sum": -0.09878720531716723
     }
   },
   "transitions": [
     {
       "date": "2026-03-20",
-      "strategy_gross_return": -0.055444894949324364,
-      "qqq_return": -0.018481631649774788,
+      "strategy_gross_return": -0.05544519957339966,
+      "qqq_return": -0.01848173319113322,
       "transition": true,
       "from_exposure": 3.0,
       "to_exposure": 1.25
     },
     {
       "date": "2026-04-08",
-      "strategy_gross_return": 0.03716499609310031,
-      "qqq_return": 0.02973199687448025,
+      "strategy_gross_return": 0.03716513008791,
+      "qqq_return": 0.029732104070328003,
       "transition": true,
       "from_exposure": 1.25,
       "to_exposure": 3.0
     },
     {
       "date": "2026-06-23",
-      "strategy_gross_return": -0.098786956497939,
-      "qqq_return": -0.032928985499313,
+      "strategy_gross_return": -0.09878720531716723,
+      "qqq_return": -0.03292906843905574,
       "transition": true,
       "from_exposure": 3.0,
       "to_exposure": 2.0

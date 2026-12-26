@@ -2,16 +2,16 @@
   "schema_version": 2,
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "2312f0e6477c7519ec636c91425bfddbd35b8739",
+    "git_sha": "549e9e5002ecc6688f99bd682c7bec49a91901d9",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "c1a68c260c9a4d3889a5490c38efcb8b5bdad95b393e8c0c20390dcbd4511882",
+    "replay_rows_sha256": "034c77686fd6117c8727b6f96fe3c3e874bf1357cf9783faa6b43fa117b37631",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "5ecdf4a178da00190778fe7fdf6746b2578d1603e971b329a25d6b82889e558b"
+    "generation_id": "2d1b5830fce7ae0035e6174627d931cebe801a56c8a41c12fc195617e1570792"
   },
   "status": "PASS",
   "full_path": {
-    "compounded_gross_return": -0.02052412292326511,
+    "compounded_gross_return": -0.03544226205449541,
     "max_drawdown": -0.46262355078651507,
     "max_drawdown_peak_date": "2026-10-06",
     "max_drawdown_trough_date": "2026-11-20"
@@ -19,7 +19,7 @@
   "rolling_windows": [
     {
       "sessions": 21,
-      "window_count": 230,
+      "window_count": 231,
       "worst_return_window": {
         "compounded_gross_return": -0.3952267825283369,
         "max_drawdown": -0.3952267825283369,
@@ -39,7 +39,7 @@
     },
     {
       "sessions": 63,
-      "window_count": 188,
+      "window_count": 189,
       "worst_return_window": {
         "compounded_gross_return": -0.35471609034652274,
         "max_drawdown": -0.4626235507865152,
@@ -59,22 +59,22 @@
     },
     {
       "sessions": 126,
-      "window_count": 125,
+      "window_count": 126,
       "worst_return_window": {
-        "compounded_gross_return": -0.4202072754883971,
-        "max_drawdown": -0.46262355078651507,
+        "compounded_gross_return": -0.4202073378478889,
+        "max_drawdown": -0.4626235507865152,
         "max_drawdown_peak_date": "2026-10-06",
         "max_drawdown_trough_date": "2026-11-20",
         "start": "2026-06-16",
         "end": "2026-12-14"
       },
       "worst_drawdown_window": {
-        "compounded_gross_return": -0.2578519554105009,
+        "compounded_gross_return": -0.40713419579070353,
         "max_drawdown": -0.4626235507865154,
         "max_drawdown_peak_date": "2026-10-06",
         "max_drawdown_trough_date": "2026-11-20",
-        "start": "2026-06-11",
-        "end": "2026-12-09"
+        "start": "2026-05-29",
+        "end": "2026-11-25"
       }
     }
   ],

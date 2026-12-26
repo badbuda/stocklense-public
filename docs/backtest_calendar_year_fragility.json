@@ -2,45 +2,45 @@
   "schema_version": 2,
   "publication_identity": {
     "schema_version": 2,
-    "git_sha": "2312f0e6477c7519ec636c91425bfddbd35b8739",
+    "git_sha": "549e9e5002ecc6688f99bd682c7bec49a91901d9",
     "signal_asof": null,
     "replay_dataset_sha256": "db0889da31af43b1b75e005c1f4ab2cad421dfb55a6c55a77a223e0623950d95",
-    "replay_rows_sha256": "c1a68c260c9a4d3889a5490c38efcb8b5bdad95b393e8c0c20390dcbd4511882",
+    "replay_rows_sha256": "034c77686fd6117c8727b6f96fe3c3e874bf1357cf9783faa6b43fa117b37631",
     "simulator_contract_sha256": "80745a3640c6fe667a3c500571fb15abee1d532a5b720fb6efc8b52f291dfc68",
-    "generation_id": "5ecdf4a178da00190778fe7fdf6746b2578d1603e971b329a25d6b82889e558b"
+    "generation_id": "2d1b5830fce7ae0035e6174627d931cebe801a56c8a41c12fc195617e1570792"
   },
   "status": "PASS",
   "coverage": {
-    "start": "2025-12-23",
-    "end": "2026-12-21",
+    "start": "2025-12-24",
+    "end": "2026-12-23",
     "calendar_years": 2,
     "near_full_years_240_sessions": 1,
     "evidence_scope": "SHORT_REPLAY_ONLY",
     "warning": "Fewer than 3 near-full trading years are present; leave-one-year-out is descriptive and not evidence of long-horizon robustness."
   },
-  "full_compounded_gross_return": -0.02052412292326511,
+  "full_compounded_gross_return": -0.03544226205449541,
   "calendar_years": [
     {
       "year": "2025",
-      "sessions": 6,
-      "compounded_gross_return": -0.023931242429959254
+      "sessions": 5,
+      "compounded_gross_return": -0.037454905982683084
     },
     {
       "year": "2026",
-      "sessions": 244,
-      "compounded_gross_return": 0.0034906552230766774
+      "sessions": 246,
+      "compounded_gross_return": 0.0020909606632459887
     }
   ],
   "leave_one_year_out": [
     {
       "excluded_year": "2025",
-      "remaining_compounded_gross_return": 0.0034906552230766774,
-      "delta_vs_full": 0.024014778146341786
+      "remaining_compounded_gross_return": 0.0020909606632459887,
+      "delta_vs_full": 0.0375332227177414
     },
     {
       "excluded_year": "2026",
-      "remaining_compounded_gross_return": -0.023931242429959254,
-      "delta_vs_full": -0.003407119506694145
+      "remaining_compounded_gross_return": -0.037454905982683084,
+      "delta_vs_full": -0.002012643928187674
     }
   ],
   "semantics": "Calendar-year attribution and leave-one-year-out fragility diagnostic. Years are not selected for optimization; no CAGR or alpha inference from partial years.",

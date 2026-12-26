@@ -1,29 +1,29 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-24T03:27:40.081159+00:00",
-  "github_run_id": "51498997433",
-  "github_run_number": "232",
-  "git_sha": "2312f0e6477c7519ec636c91425bfddbd35b8739",
-  "publication_generation": "5ecdf4a178da00190778fe7fdf6746b2578d1603e971b329a25d6b82889e558b",
+  "generated_at_utc": "2026-12-26T03:20:34.126491+00:00",
+  "github_run_id": "51887714272",
+  "github_run_number": "234",
+  "git_sha": "549e9e5002ecc6688f99bd682c7bec49a91901d9",
+  "publication_generation": "2d1b5830fce7ae0035e6174627d931cebe801a56c8a41c12fc195617e1570792",
   "files": [
     {
       "path": "output/latest_signal.json",
-      "sha256": "7b986d2cdb7856bdce6bad5f8dc3877aa32fe298f425c037339495fb0b05cd59",
+      "sha256": "3aa9c699db2d2ad5a13140bfebc8a159a3d15a17cb9e0268cb1a7d6ec1712ffe",
       "bytes": 1922
     },
     {
       "path": "output/research_provenance.json",
-      "sha256": "4d57281a21f4d9da1f126ec42357a4194c1d83f7223ec92716be821a085b58fd",
-      "bytes": 889
+      "sha256": "bc1541348c7daf9dc858e3e47ba7ffdad94e720975e9ace97eab9f1f1286af5b",
+      "bytes": 888
     },
     {
       "path": "shadow_history/health.json",
-      "sha256": "3767f96d054fd31c2ca82c022d08a8d34bb020f6d971997fdeb7b60c2e8cad82",
+      "sha256": "6dec3fd8ceeb2a96ab573689aa0127ac28dac8f25a2470261fed60a1763b9d7c",
       "bytes": 186
     },
     {
       "path": "shadow_history/readiness.json",
-      "sha256": "b8a74570251728ad07cd26378043d9531fe1e5e46208cb2ef6a179fcf3b6b3d0",
+      "sha256": "94a6ab00a53faa9cf5f48843b129cbbe53d223aaa8955ce1b8ac5400d9ef8b28",
       "bytes": 779
     },
     {
@@ -38,12 +38,12 @@
     },
     {
       "path": "shadow_history/anomalies.json",
-      "sha256": "9f759fc89a15c2a49103fa024fae563867ec537db5945c3f8426b213d2b18a82",
-      "bytes": 1328
+      "sha256": "40e14c601525ce5eb61485aacc65be84f14d5cccb3114cbced00839e6a044fae",
+      "bytes": 1329
     },
     {
       "path": "shadow_history/data_provenance.json",
-      "sha256": "dad40522e280602dffc9624f1b6b9a7128b01ef26335bc9dcb9e61784ea78510",
+      "sha256": "212969288c65b896fe2919331f56e529d81b171991d416f3437b073d33699eb6",
       "bytes": 330
     },
     {
@@ -73,27 +73,27 @@
     },
     {
       "path": "shadow_history/execution_readiness.json",
-      "sha256": "18d112571bc8709a0928d0d061b8b0ac837f1581662e804bbfface3dc809b465",
+      "sha256": "3314b18e2f2cce0b74bde8f77e1d05c2b8eb66bee801b710fa95cd99a9b6fc6e",
       "bytes": 380
     },
     {
       "path": "research/prospective/registry.json",
-      "sha256": "1a9fa5e124a6b0b251d37515ef00cd604a2fba0a723601e04443d68d7bdf8202",
+      "sha256": "52f7a45aba06671125b4e9c2d4adb52dd81ddbe781e740bc7d717c75122da55e",
       "bytes": 1655
     },
     {
       "path": "docs/prospective_maturity.json",
-      "sha256": "e382ef8ac9d092b4484372e8209677244dc326563356121b197a73bfb49d497b",
+      "sha256": "456035d4f3b589cc5c8172898f360e76f2fc6cfcb146e523d7c150f45dc6debd",
       "bytes": 1885
     },
     {
       "path": "docs/capital_readiness.json",
-      "sha256": "b0e84b36ca0ce1eed616a261f53799586a22d06e4e3cd89ad183f265f67abac8",
+      "sha256": "7b7fa29c8075b4d865be3f4d826c705400d896f37d88eff646a739118c1b590b",
       "bytes": 3893
     },
     {
       "path": "shadow_history/incident_state.json",
-      "sha256": "4a34a29d8859a81772a5894b10cecc8a0960d00f7daa03ca1d983a4076942f17",
+      "sha256": "cf8d7dce8b45e022523b9845793ae06a04e0f287bae48cc63ace0cf0c0422dd3",
       "bytes": 274
     },
     {
@@ -103,8 +103,8 @@
     },
     {
       "path": "shadow_history/artifact_catalog.json",
-      "sha256": "70aa3dcbc5c0f61322de50f32fd00d28191e4239fa3ea55ab69aa591b998552d",
-      "bytes": 34921
+      "sha256": "f7406162e242f46917c4d1a1b6463bf93c7e3df5b331d2f0adf5128b4beb1434",
+      "bytes": 35327
     }
   ]
 }
