@@ -144,7 +144,7 @@
     "execution_realistic_rolling_distribution.py": "6deb38faa77b4c05f5624326e84887cc2d58e35d",
     "execution_realistic_rolling_stress_grid.py": "96540e47ca475176f4ba515ab95a71fe69ec05cd",
     "execution_scheduler.py": "9e8565e7a6400919794844a159ac2d8cf7160ea5",
-    "experiment_quality.py": "76e4d9753d8719df2c10ae45344643dcb2ca194b",
+    "experiment_quality.py": "8fd2878bfc2683554cfca374aa6619cfbf8acdc9",
     "export_frozen_qqq_reference.py": "3ef7c767afef313435bc9ead622e5ba74aa23994",
     "exposure_monitor.py": "100d42db0ef9862787a4f97b07a059935e70f734",
     "final_publication_manifest.py": "f5d1ab4e626563957d181aaf43feae0bf7af675d",
@@ -298,7 +298,7 @@
     "pulse_vol_step_release_stress.py": "a03acaf3bc8a90ad093ca271d29d1cb8ef34e386",
     "qc_733_observer_audit.py": "f83ae0cb0becf2bd95220c92fdfad9a9fd028617",
     "qc_chart_feature_acquisition.py": "3351bb0856300aad7af2637f9b2e5e4838e66547",
-    "qc_daily_parity.py": "ba7ea51246149a88da1fcb7956fd2df83ae59169",
+    "qc_daily_parity.py": "26859ad9211576a77bf65fa6c5c503e8a80a49ab",
     "qc_daily_state_guard.py": "aaa35cfa2f2b8fed3870695f8671a9fc33db80d0",
     "qc_execution_quote_audit.py": "0037eefc51d9f1932e867645b41e310eccfe4b3e",
     "qc_full_run_acquisition.py": "fbc24c5f7de0c97e491e22fe7181e4cef94795b6",
@@ -642,6 +642,7 @@
     "infra/aws/sl11_sl13_deployed_readonly.py": "3ba6481fc524e77e8a91aca3e69e20013faf1047",
     "tests/test_sl11_sl13_deployed_readonly.py": "83cbc5eb3764c9e092fa482640e28ea503272c78",
     "infra/aws/sl13_gap_hold_projection.py": "45bdc9191a698224c6a04eee016618fd48899dac",
-    "tests/test_sl13_gap_hold_projection.py": "a42ae7e10071a618b1bd4af670164c051159191c"
+    "tests/test_sl13_gap_hold_projection.py": "a42ae7e10071a618b1bd4af670164c051159191c",
+    "tests/test_qc_reference_contract.py": "d112010aaec013de7a45ceeaa3b43d91d8acd4c8"
   }
 }
