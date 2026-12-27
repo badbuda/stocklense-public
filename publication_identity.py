@@ -27,7 +27,7 @@ def identity(workbench_path="docs/workbench.json",evidence_path=None):
  source={
   "schema_version":2,
   "git_sha":_git_sha(),
-  "signal_asof":replay.get("signal_asof") or w.get("signal_asof"),
+  "signal_asof":(w.get("live") or {}).get("asof_date") or replay.get("signal_asof") or w.get("signal_asof"),
   "replay_dataset_sha256":replay.get("dataset_sha256"),
   "replay_rows_sha256":canonical_sha(rows),
   "simulator_contract_sha256":canonical_sha(contract),

@@ -80,6 +80,12 @@ jobs:
           python backtest_transition_neighborhood.py
           python prove_or_break.py
           python simulator_smoke.py
+          python dashboard_workbench.py
+          python workbench_evidence_manifest.py
+          rm -f docs/workbench_evidence_bundle.json
+          python workbench_selfcheck.py
+          python workbench_evidence_bundle.py
+          python workbench_selfcheck.py
 
       - name: Unit tests
         env:
@@ -499,10 +505,27 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
+          python dashboard_workbench.py
+          python backtest_robustness_runner.py
+          python backtest_adversarial.py
+          python backtest_regimes.py
+          python backtest_return_concentration.py
+          python backtest_topday_ablation.py
+          python backtest_calendar_year_fragility.py
+          python backtest_path_fragility.py
+          python backtest_recovery.py
+          python backtest_exposure_attribution.py
+          python backtest_transition_attribution.py
+          python backtest_transition_fragility.py
+          python backtest_transition_neighborhood.py
+          python prove_or_break.py
+          python simulator_smoke.py
+          python dashboard_workbench.py
           python workbench_evidence_manifest.py
           rm -f docs/workbench_evidence_bundle.json
           python workbench_selfcheck.py
           python workbench_evidence_bundle.py
+          python workbench_selfcheck.py
 
       - name: Evaluate completed-session freshness in the same daily run
         id: freshness
@@ -575,6 +598,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
         run: |
           python dashboard.py
+          python workbench_selfcheck.py
           python backtest_paper_gap.py
           python research_selection_inventory.py
           python observed_intraday_execution_gap.py
