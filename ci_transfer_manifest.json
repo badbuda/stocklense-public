@@ -26,7 +26,7 @@
     ".github/workflows/portal-decisions-deployment.yml": "5202433063b977b08a07b4b5fba93bcb36a31aff",
     ".github/workflows/portal-history-build.yml": "2d731559dde6f3116cc349379190e74417a1ece9",
     ".github/workflows/portal-operational-readiness.yml": "72ebe4b2cc9dc5e7fbf88fb30894c39b7464d150",
-    ".github/workflows/shadow.yml": "03cafbd201f4864379efc1e0eaeb3fa92ce905ed",
+    ".github/workflows/shadow.yml": "cd285a6d7d6dc73481c9dbec2df5d83404cd7026",
     ".github/workflows/st-3x-amplify-acceptance.yml": "8f1f5e33aeef673c373996e0ba9c1d64ce61a356",
     ".github/workflows/st-combo-amplify-acceptance.yml": "e40a54512ab00b52d8d4f56beb0a7b4d8349368c",
     ".github/workflows/st-paper-daily-readonly.yml": "229860babb62606127b67b3f2c464594c033a162",
@@ -98,7 +98,7 @@
     "dashboard_bundle_validate.py": "3ecdbfb337e17bb34578deb1c1d34ff0f84fa807",
     "dashboard_research_curves.py": "11602b8dada635d167cd5367890b1f2b563e7035",
     "dashboard_timeseries.py": "6236e8bb1d6381e52b0c8769ad0c0791ff8da3fd",
-    "dashboard_workbench.py": "4fbe8376e84a6b6994236f8c0f85f0e2cdad8519",
+    "dashboard_workbench.py": "cd65d2f6afced84554b34cb507e978b00dc49eb6",
     "dashboard.py": "d4bcac2675e37b30e6f28e0ab2911698c0e9a081",
     "data_provenance.py": "7b9f02b150e3313265fb5186d5994c17b79e9b2d",
     "data_quality_summary.py": "227c6c72c19d5622ccf2b0987364a7fbfcda1449",
@@ -290,7 +290,7 @@
     "public_feed_staging_guard.py": "bf2bcf0649db5b2b04306dbdfa41f59a897afb32",
     "PUBLIC_MIRROR.md": "79593cbea87272e589883a2dfb03ea1750cf0384",
     "publication_gate.py": "f264873f66872c28cffa08921c92635c570eb472",
-    "publication_identity.py": "e48a8fac1d5a9c8b5cfeb2c1d5574300ec6849e0",
+    "publication_identity.py": "542a5d54890591aa4d67f6a3ae6f58ebf6651b0a",
     "pulse_vol_component_attribution.py": "540cd31167b52128245addc2bfb1160ef4947807",
     "pulse_vol_failure_forensics.py": "5685f8575b47a887cd21eec92b8e757dc13c18f7",
     "pulse_vol_lag_component_forensics.py": "75dc16fef49ea5fe56d5e94379f6661e822d30a8",
@@ -559,10 +559,10 @@
     "vol60_falsification_megabatch.py": "450f125b99807a137580eaedf0e6f4d65cb38e1c",
     "vol60_sparse_orthogonal_megabatch.py": "b644aacdc5767d7dfe88f9912d87b5cd423d61ee",
     "volatility_drag_lmax_megabatch.py": "f5dac3d8f721bf6cbef069ccbe7a40e972e99b07",
-    "workbench_evidence_bundle.py": "a7b3ff254c1fe9e3a5e74e6759231217351691b0",
+    "workbench_evidence_bundle.py": "11cdcbb4719f2a976621ff2726139f4ed3575878",
     "workbench_evidence_health.py": "e851f30f24e758f6d719bfe66c7e1e6c2723103e",
     "workbench_evidence_manifest.py": "7e290add5dcb861b0d4bdbed81cc7e4308ff4683",
-    "workbench_selfcheck.py": "4f17be6d56ac7d3cc3637e1ef2b2af3ed9d880a8",
+    "workbench_selfcheck.py": "bef7ec526ceda753505b402f48faf7d62ea5d876",
     "yahoo_eod_scorecard.py": "137465f3ff4d9a2b8c164bf4321480c0ea0869fd",
     "yahoo_long_history.py": "e7e51b5c2f5697da5d583316638b98ec13e6114c",
     "infra/aws/st_paper_operational_blockers_readonly.py": "b796e7f2bfbf7b2f77fcb392a92a3734b1f64922",
@@ -643,6 +643,7 @@
     "tests/test_sl11_sl13_deployed_readonly.py": "83cbc5eb3764c9e092fa482640e28ea503272c78",
     "infra/aws/sl13_gap_hold_projection.py": "45bdc9191a698224c6a04eee016618fd48899dac",
     "tests/test_sl13_gap_hold_projection.py": "a42ae7e10071a618b1bd4af670164c051159191c",
-    "tests/test_qc_reference_contract.py": "d112010aaec013de7a45ceeaa3b43d91d8acd4c8"
+    "tests/test_qc_reference_contract.py": "d112010aaec013de7a45ceeaa3b43d91d8acd4c8",
+    "workbench_source_integrity.py": "91847a078fbbd76a672530f838a9fc980a125e3b"
   }
 }
